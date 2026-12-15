@@ -35,6 +35,7 @@ button{cursor:pointer}
 .tile.hit .ctag{background:var(--ink);color:var(--lime)}
 .field:focus{border-color:var(--cyan)}
 .psw::before{background:rgba(56,232,255,.5)}
+.btn.blk{color:#fff;background:#E5384F;border-color:#E5384F}.btn.blk:hover{background:#F0485F;border-color:#F0485F}
 </style>
 </head>
 <body>
@@ -306,7 +307,7 @@ function chatHTML(c){
  <div class="msgs" style="flex:1;display:flex;flex-direction:column;gap:10px;justify-content:flex-end;overflow:auto;max-height:340px">${c.msgs.map(m=>`<div style="align-self:${m.eu?'flex-end':'flex-start'};max-width:85%;padding:10px 14px;border-radius:14px;background:${m.eu?'var(--blue)':'var(--cream)'};color:${m.eu?'#fff':'var(--text)'};font-size:14px">${esc(m.t)}</div>`).join('')}</div>
  <div class="chips" style="gap:8px">${quick.map(t=>`<button class="chip" style="min-height:44px;padding:0 12px;font-size:12px" data-act="quick" data-id="${c.id}" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>
  <form data-form="send" data-id="${c.id}" style="display:flex;gap:10px"><label for="msg" style="position:absolute;left:-9999px">Mensagem</label><input id="msg" class="field" style="min-height:48px" placeholder="Escreve uma mensagem" autocomplete="off"><button class="btn pri" style="padding:0 16px" aria-label="Enviar" title="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg></button></form>
- <div style="display:flex;justify-content:center;gap:16px"><button class="btn" style="min-height:44px;border-color:transparent;font-size:13px;color:var(--mute)" data-act="report" data-sid="${c.sid}">Denunciar</button><button class="btn" style="min-height:44px;border-color:transparent;font-size:13px;color:var(--mute)" data-act="block" data-sid="${c.sid}">Bloquear</button></div></div>`}
+ <div style="display:flex;justify-content:center;gap:16px"><button class="btn" style="min-height:44px;border-color:transparent;font-size:13px;color:var(--mute)" data-act="report" data-sid="${c.sid}">Denunciar</button><button class="btn blk" style="min-height:44px;font-size:13px;gap:8px" data-act="block" data-sid="${c.sid}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Bloquear</button></div></div>`}
 const IC_EDIT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 function viewMesa(id){
  const s=sel(id);if(!s)return `<p>Mesa não encontrada. <a href="#sala">Voltar à sala</a></p>`;
