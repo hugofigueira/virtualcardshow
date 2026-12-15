@@ -536,6 +536,7 @@ function viewPerfil(){
  <aside style="flex:0 1 340px;display:flex;flex-direction:column;gap:24px"><div class="card" style="padding:28px;gap:14px;border-color:${me.cert?'var(--lime)':'var(--line)'}"><span class="note" style="font-weight:600">O teu plano</span><div><span class="ctag" style="font-size:14px;padding:8px 16px;${me.cert?'':'background:var(--s2);color:var(--text)'}">${me.cert?'★ Vendedor certificado':'Colecionador'}</span></div><div style="font:700 32px var(--display)">${me.cert?'5 €<span style="font-size:16px;font-weight:400;color:var(--mute)"> /mês</span>':'Grátis'}</div><p style="margin:0;color:var(--mute)">${me.cert?'Sem limite de cartas, selo ★, capa personalizada e destaque na sala.':'Até 50 cartas e foto de perfil.'}</p>${me.cert?'<a class="btn" href="#painel">Gerir plano</a>':'<a class="btn pri" style="font-family:var(--display)" href="#upgrade">Passar a certificado · 5 €/mês</a>'}</div>
  <div class="card" id="blk" style="padding:28px;gap:14px"><h2 style="font-size:18px">Utilizadores bloqueados</h2>${st.blocked.length?st.blocked.map(id=>{const b=sel(id);return `<div style="display:flex;align-items:center;gap:12px">${av(b.n,36)}<span style="flex:1;min-width:0"><b>${esc(b.n)}</b><br><span class="note">Mesa ${b.t} · ${esc(b.loc)}</span></span><button type="button" class="btn" style="min-height:44px;padding:0 14px" data-act="unblock" data-sid="${b.id}">Desbloquear</button></div>`}).join(''):'<p class="note" style="margin:0">Não bloqueaste ninguém.</p>'}<p class="note" style="margin:0">Quem bloqueias não te pode enviar mensagens e não vês a mesa dessa pessoa. Ela não é avisada.</p></div>
  <div class="card" style="padding:28px;gap:12px"><h2 style="font-size:18px">Conta</h2><button type="button" class="btn" data-act="logout">Terminar sessão</button><button type="button" class="btn" style="color:#FF8FA3;border-color:rgba(255,143,163,.4)" data-act="delacc">Eliminar conta</button></div></aside></div>`}
+
 function viewCriar(id){
  const k=id==='col'?'col':'cert';st.plan=k;const c=k==='cert';
  return `<a href="#planos" style="font-weight:600;min-height:44px;display:flex;align-items:center;margin-bottom:-16px">← Ver planos</a>
@@ -981,6 +982,7 @@ document.addEventListener('submit',e=>{
  if(f.dataset.form==='homeq'){st.q=document.getElementById('hq').value;st.game='Todas';st.shown=PAGE;location.hash='#sala';return}
  if(f.dataset.form==='perfil'){saveProfile();return}
  if(f.dataset.form==='report'){const m=f.querySelector('input[name=rmot]:checked');if(!m){document.getElementById('rerr').textContent='Escolhe um motivo.';return}const sid=st.rep,n=sel(sid).n;addReport({sid,by:sel(ME).n,at:'agora',mot:m.value,txt:document.getElementById('rtx').value.trim(),conv:st.convs.filter(c=>c.sid===sid).flatMap(c=>c.msgs.map(x=>({eu:x.eu,t:x.t})))});blockU(sid);st.rep=null;render();toast('Denúncia enviada. Bloqueaste '+n+'.');return}
+ 
  if(f.dataset.form==='upgrade'){doUpgrade();return}
  if(f.dataset.form==='login'){doLogin();return}
  if(f.dataset.form==='send'){const i=f.querySelector('input');const t=i.value;i.value='';send(f.dataset.id,t);const n=document.getElementById('msg');if(n)n.focus()}
