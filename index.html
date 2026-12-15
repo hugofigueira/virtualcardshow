@@ -58,7 +58,15 @@ button{cursor:pointer}
 
 #ftr{border-top:1px solid var(--line);margin:48px auto 0;max-width:1360px;box-sizing:border-box;padding:40px max(24px,5vw) 32px;display:flex;flex-direction:column;gap:28px}
 #ftr .fg{display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between}
-#ftr .fcol{display:flex;flex-direction:column;gap:6px;min-width:160px}#ftr h4{margin:0 0 6px;font:700 14px var(--display);color:var(--cyan);letter-spacing:.04em;text-transform:uppercase}
+#ftr .fcol{display:flex;flex-direction:column;gap:6px;min-width:160px}#ftr .flogo{display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none}
+#ftr .fm{position:relative;width:96px;height:78px}
+#ftr .fm span{position:absolute;bottom:0;width:44px;height:62px;border-radius:8px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(0,0,0,.45);background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;background-position:var(--p) var(--p)}
+#ftr .fm span:nth-child(1){left:2px;rotate:-14deg}#ftr .fm span:nth-child(2){right:2px;rotate:13deg}#ftr .fm span:nth-child(3){left:50%;margin-left:-24px;width:48px;height:68px;bottom:4px;z-index:1}
+#ftr .fm i{position:relative;box-sizing:border-box;width:22px;height:22px;border:3px solid var(--ink);border-radius:50%;display:block}
+#ftr .fm i::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:3px solid var(--ink);transform:translateY(-50%);-webkit-mask-image:linear-gradient(to right,#000 0 29%,transparent 29% 71%,#000 71%);mask-image:linear-gradient(to right,#000 0 29%,transparent 29% 71%,#000 71%)}
+#ftr .fm i::after{content:'';position:absolute;box-sizing:border-box;width:42%;height:42%;left:29%;top:29%;border:3px solid var(--ink);border-radius:50%}
+#ftr .flogo b{font:700 21px var(--display);letter-spacing:.1em;line-height:1;text-align:center;color:transparent;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;background-position:var(--p) var(--p)}
+#ftr h4{margin:0 0 6px;font:700 14px var(--display);color:var(--cyan);letter-spacing:.04em;text-transform:uppercase}
 #ftr a{color:var(--text);min-height:36px;display:inline-flex;align-items:center;text-decoration:none}#ftr a:hover{text-decoration:underline}
 .info h2{margin:28px 0 8px;font-size:22px}.info p,.info li{line-height:1.7;color:#DCDAF5;max-width:720px}.info ul{padding-left:22px;display:flex;flex-direction:column;gap:6px}
 .faq details{border:2px solid var(--line);border-radius:16px;padding:16px 20px;max-width:760px}.faq summary{font:600 17px var(--display);cursor:pointer}.faq details p{margin:12px 0 0;color:#DCDAF5;line-height:1.7}
@@ -430,7 +438,7 @@ function viewPainel(){
  return `<section style="display:flex;flex-direction:column;gap:28px">${head}<div id="pp" role="tabpanel" aria-labelledby="pt-${tab}" tabindex="0" style="outline:none">${body}</div></section>`}
 
 const INFO_NAV=[['sobre','Sobre'],['faq','Perguntas frequentes'],['seguranca','Dicas de segurança'],['termos','Termos de utilização'],['privacidade','Política de privacidade']];
-function footerHTML(){return `<div class="fg"><div class="fcol" style="max-width:320px"><b style="font-family:var(--display);font-size:18px">Virtual Cardshow</b><span class="note" style="line-height:1.6">O cardshow online dedicado ao Pokémon TCG. Sem comissões nas vendas.</span></div>
+function footerHTML(){return `<div class="fg"><div class="fcol" style="max-width:320px;align-items:center;text-align:center"><a class="flogo" href="#home" aria-label="Virtual Cardshow, início"><span class="fm" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></span><b>VIRTUAL CARDSHOW</b></a><span class="note" style="line-height:1.6">O cardshow online dedicado ao Pokémon TCG. Sem comissões nas vendas.</span></div>
  <div class="fcol"><h4>Explorar</h4><a href="#sala">A sala</a><a href="#planos">Planos</a>${st.logged?'':'<a href="#criar-col">Criar mesa grátis</a>'}</div>
  <div class="fcol"><h4>Ajuda</h4>${INFO_NAV.slice(0,3).map(([k,l])=>`<a href="#info-${k}">${l}</a>`).join('')}</div>
  <div class="fcol"><h4>Legal</h4>${INFO_NAV.slice(3).map(([k,l])=>`<a href="#info-${k}">${l}</a>`).join('')}</div></div>
