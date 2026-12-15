@@ -282,7 +282,7 @@ function viewSala(){
  <div style="font-weight:600" aria-live="polite">${sum}</div>
  <div id="grid" class="tg" style="${GRID}">${rows.slice(0,shown).map(tileHTML).join('')}</div>
  <div id="sent" class="note" style="text-align:center;padding:24px 0;min-height:60px" ${shown>=rows.length?'hidden':''}>A carregar mais mesas…</div>
- <div id="endmsg" class="note" style="text-align:center;padding:16px 0" ${shown>=rows.length&&rows.length>PAGE?'':'hidden'}>Chegaste ao fim: ${rows.length} mesas.</div></section>`}
+</section>`}
 let io=null,loading=false;
 function setupInfinite(){
  if(io){io.disconnect();io=null}
