@@ -68,6 +68,7 @@ button{cursor:pointer}
 #ftr .fm span::after{content:'';position:absolute;left:50%;top:50%;width:22px;height:2px;margin:-1px 0 0 -11px;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;background-position:var(--p) var(--p);-webkit-mask:linear-gradient(#000,#000) left/29% 100% no-repeat,linear-gradient(#000,#000) right/29% 100% no-repeat;mask:linear-gradient(#000,#000) left/29% 100% no-repeat,linear-gradient(#000,#000) right/29% 100% no-repeat}
 #ftr .fm i::before{inset:0;border-radius:50%;padding:2px}
 #ftr .fm i::after{width:42%;height:42%;left:29%;top:29%;border-radius:50%;padding:2px}
+#ftr .flt{display:flex;flex-direction:column;align-items:center;gap:6px}#ftr .flv{font:500 11px var(--display);letter-spacing:.32em;line-height:1;color:#fff;margin-right:-.32em}
 #ftr .flogo b{font:700 21px var(--display);letter-spacing:.1em;line-height:1;text-align:center;color:transparent;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;background-position:var(--p) var(--p)}
 #ftr h4{margin:0 0 6px;font:700 14px var(--display);color:var(--cyan);letter-spacing:.04em;text-transform:uppercase}
 #ftr a{color:var(--text);min-height:36px;display:inline-flex;align-items:center;text-decoration:none}#ftr a:hover{text-decoration:underline}
@@ -441,7 +442,7 @@ function viewPainel(){
  return `<section style="display:flex;flex-direction:column;gap:28px">${head}<div id="pp" role="tabpanel" aria-labelledby="pt-${tab}" tabindex="0" style="outline:none">${body}</div></section>`}
 
 const INFO_NAV=[['sobre','Sobre'],['faq','Perguntas frequentes'],['seguranca','Dicas de segurança'],['termos','Termos de utilização'],['privacidade','Política de privacidade']];
-function footerHTML(){return `<div class="fg"><div class="fcol" style="max-width:320px;align-items:center;text-align:center"><a class="flogo" href="#home" aria-label="Virtual Cardshow, início"><span class="fm" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></span><b>VIRTUAL CARDSHOW</b></a><span class="note" style="line-height:1.6">O cardshow que cabe no teu bolso.</span></div>
+function footerHTML(){return `<div class="fg"><div class="fcol" style="max-width:320px;align-items:center;text-align:center"><a class="flogo" href="#home" aria-label="Virtual Cardshow, início"><span class="fm" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></span><span class="flt"><span class="flv">VIRTUAL</span><b>CARDSHOW</b></span></a><span class="note" style="line-height:1.6">O cardshow que cabe no teu bolso.</span></div>
  <div class="fcol"><h4>Explorar</h4><a href="#sala">A sala</a><a href="#planos">Planos</a>${st.logged?'':'<a href="#criar-col">Criar mesa grátis</a>'}</div>
  <div class="fcol"><h4>Ajuda</h4>${INFO_NAV.slice(0,3).map(([k,l])=>`<a href="#info-${k}">${l}</a>`).join('')}</div>
  <div class="fcol"><h4>Legal</h4>${INFO_NAV.slice(3).map(([k,l])=>`<a href="#info-${k}">${l}</a>`).join('')}</div></div>
