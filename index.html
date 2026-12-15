@@ -58,7 +58,7 @@ button{cursor:pointer}
 
 #ftr{border-top:1px solid var(--line);margin-top:48px;padding:40px 0 32px;display:flex;flex-direction:column;gap:28px}
 #ftr .fg{display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between}
-#ftr .fc{display:flex;flex-direction:column;gap:6px;min-width:160px}#ftr h4{margin:0 0 6px;font:700 14px var(--display);color:var(--cyan);letter-spacing:.04em;text-transform:uppercase}
+#ftr .fcol{display:flex;flex-direction:column;gap:6px;min-width:160px}#ftr h4{margin:0 0 6px;font:700 14px var(--display);color:var(--cyan);letter-spacing:.04em;text-transform:uppercase}
 #ftr a{color:var(--text);min-height:36px;display:inline-flex;align-items:center;text-decoration:none}#ftr a:hover{text-decoration:underline}
 .info h2{margin:28px 0 8px;font-size:22px}.info p,.info li{line-height:1.7;color:#DCDAF5;max-width:720px}.info ul{padding-left:22px;display:flex;flex-direction:column;gap:6px}
 .faq details{border:2px solid var(--line);border-radius:16px;padding:16px 20px;max-width:760px}.faq summary{font:600 17px var(--display);cursor:pointer}.faq details p{margin:12px 0 0;color:#DCDAF5;line-height:1.7}
@@ -430,10 +430,10 @@ function viewPainel(){
  return `<section style="display:flex;flex-direction:column;gap:28px">${head}<div id="pp" role="tabpanel" aria-labelledby="pt-${tab}" tabindex="0" style="outline:none">${body}</div></section>`}
 
 const INFO_NAV=[['sobre','Sobre'],['faq','Perguntas frequentes'],['seguranca','Dicas de segurança'],['termos','Termos de utilização'],['privacidade','Política de privacidade']];
-function footerHTML(){return `<div class="fg"><div class="fc" style="max-width:320px"><b style="font-family:var(--display);font-size:18px">Virtual Cardshow</b><span class="note" style="line-height:1.6">O cardshow online dedicado ao Pokémon TCG. Sem comissões nas vendas.</span></div>
- <div class="fc"><h4>Explorar</h4><a href="#sala">A sala</a><a href="#planos">Planos</a>${st.logged?'':'<a href="#criar-col">Criar mesa grátis</a>'}</div>
- <div class="fc"><h4>Ajuda</h4>${INFO_NAV.slice(0,3).map(([k,l])=>`<a href="#info-${k}">${l}</a>`).join('')}</div>
- <div class="fc"><h4>Legal</h4>${INFO_NAV.slice(3).map(([k,l])=>`<a href="#info-${k}">${l}</a>`).join('')}</div></div>
+function footerHTML(){return `<div class="fg"><div class="fcol" style="max-width:320px"><b style="font-family:var(--display);font-size:18px">Virtual Cardshow</b><span class="note" style="line-height:1.6">O cardshow online dedicado ao Pokémon TCG. Sem comissões nas vendas.</span></div>
+ <div class="fcol"><h4>Explorar</h4><a href="#sala">A sala</a><a href="#planos">Planos</a>${st.logged?'':'<a href="#criar-col">Criar mesa grátis</a>'}</div>
+ <div class="fcol"><h4>Ajuda</h4>${INFO_NAV.slice(0,3).map(([k,l])=>`<a href="#info-${k}">${l}</a>`).join('')}</div>
+ <div class="fcol"><h4>Legal</h4>${INFO_NAV.slice(3).map(([k,l])=>`<a href="#info-${k}">${l}</a>`).join('')}</div></div>
  <p class="note" style="margin:0;max-width:820px;line-height:1.6;font-size:12px">Pokémon e os nomes das cartas são marcas de The Pokémon Company, Nintendo, Creatures e GAME FREAK. O Virtual Cardshow é um projeto independente, não afiliado nem aprovado por estas entidades. © 2026 Virtual Cardshow.</p>`}
 const FAQ=[['O que é o Virtual Cardshow?','É um cardshow online dedicado ao Pokémon TCG. Cada colecionador tem a sua mesa com as cartas que quer vender, e quem procura uma carta vê quem a tem e fala diretamente com o vendedor.'],
 ['Quanto custa?','Criar conta e ter mesa é grátis, até 50 cartas. Para cartas sem limite, selo ★, capa personalizada e destaque na sala, há o plano de vendedor certificado por 5 € por mês.'],
