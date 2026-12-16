@@ -248,7 +248,7 @@ const av=(n,z)=>{const s0=sellers.find(x=>x.n===n),img=s0&&s0.img,[a,b]=palFor(n
 const BRAND_BAN="background:radial-gradient(60% 120% at 8% 120%,rgba(56,232,255,.5),transparent 60%),radial-gradient(55% 120% at 92% -20%,rgba(255,79,216,.55),transparent 60%),radial-gradient(40% 90% at 52% 130%,rgba(215,255,62,.26),transparent 60%),radial-gradient(rgba(255,255,255,.1) 1.3px,transparent 1.6px) 0 0/22px 22px,linear-gradient(120deg,#1B1552,#0F0E2E 58%,#1A1250)";
 (()=>{const j=sellers.find(x=>x.id==='joao');if(j&&!j.binders){j.binders=[{id:'b1',n:'Cartas caras'},{id:'b2',n:'Duplicadas'}];j.stock.forEach(i=>{i.b=['c1','c4'].includes(i.cid)?'b1':['c5','c6'].includes(i.cid)?'b2':undefined})}const n=sellers.find(x=>x.id==='nuno');if(n&&!n.binders){n.binders=[{id:'n1',n:'Vintage'},{id:'n2',n:'Para troca'}];n.stock.forEach((i,k)=>{i.b=k%2?'n2':'n1'})}})();
 const banCSS=s=>{if(s.ban&&s.cert)return `background:url('${esc(s.ban)}') center/cover`;return BRAND_BAN};
-const st={notifs:[{id:'n1',k:'offer',t:'Marta fez uma oferta de 80€',s:'Umbreon VMAX',conv:'in1',unread:true},{id:'n2',k:'msg',t:'Nova mensagem de Rui',s:'Mewtwo EX',conv:'in2',unread:true},{id:'n3',k:'msg',t:'Nova mensagem de Inês',s:'Pikachu Promo',conv:'in3',unread:true}],nopen:false,mq:'',mlang:'Todos',mest:'Todos',mrar:'Todas',mset:'Todos',klang:'Todos',ctab:'info',cadv:false,cve:'Todos',cadd:false,chr:90,clang:'Todos',cset:'Todos',crar:'Todas',cest:'Todos',cpmin:'',cpmax:'',cq:'',csort:'nome',cshown:24,kest:'Todos',krar:'Todas',kset:'Todos',kpmin:'',kpmax:'',kb:'Todos',lang:'Todos',est:'Todos',mpmin:'',mpmax:'',logged:false,ready:false,vstock:'list',vmesa:'grid',sfe:'Todos',draft:[],dnote:null,linkRow:null,fset:SETS[0],fest:'Near Mint',email:'',pf:{bio:'',mao:true,envio:true,nmsg:true,promo:false},sort:'destaque',myloc:'Setúbal',shown:12,q:'',game:'Todas',set:'Todos',rar:'Todas',adv:false,pmin:'',pmax:'',mg:'Todas',on:true,thread:null,open:null,sq:'',plan:'cert',img:{avatar:null,banner:null},done:false,blocked:[],rep:null,reports:[],susp:[],autoSusp:{},af:'rever',favs:[],fonly:false,
+const st={notifs:[],nopen:false,mq:'',mlang:'Todos',mest:'Todos',mrar:'Todas',mset:'Todos',klang:'Todos',ctab:'info',cadv:false,cve:'Todos',cadd:false,chr:90,clang:'Todos',cset:'Todos',crar:'Todas',cest:'Todos',cpmin:'',cpmax:'',cq:'',csort:'nome',cshown:24,kest:'Todos',krar:'Todas',kset:'Todos',kpmin:'',kpmax:'',kb:'Todos',lang:'Todos',est:'Todos',mpmin:'',mpmax:'',logged:false,ready:false,vstock:'list',vmesa:'grid',sfe:'Todos',draft:[],dnote:null,linkRow:null,fset:SETS[0],fest:'Near Mint',email:'',pf:{bio:'',mao:true,envio:true,nmsg:true,promo:false},sort:'destaque',myloc:'Setúbal',shown:12,q:'',game:'Todas',set:'Todos',rar:'Todas',adv:false,pmin:'',pmax:'',mg:'Todas',on:true,thread:null,open:null,sq:'',plan:'cert',img:{avatar:null,banner:null},done:false,blocked:[],rep:null,reports:[],susp:[],autoSusp:{},af:'rever',favs:[],fonly:false,
 convs:[
 ]};
 let toastT;
@@ -279,15 +279,15 @@ const AUTO=3,isSusp=id=>st.susp.includes(id),openRep=sid=>st.reports.filter(r=>r
 function addReport(r){r.id='r'+(st.reports.length+1);r.st='aberta';st.reports.unshift(r);if(!isSusp(r.sid)&&openRep(r.sid)>=AUTO){st.susp.push(r.sid);st.autoSusp[r.sid]=true}}
 const REP_MOT=['Burla ou tentativa de burla','Spam ou publicidade','Comportamento abusivo','Conteúdo impróprio','Outro'];
 const unread=()=>st.convs.filter(c=>c.unread&&!isBl(c.sid)).length;
-function route(){const h=location.hash.slice(1)||'home';const [p,id]=[h.split('-')[0],h.split('-').slice(1).join('-')];const ok=['home','sala','cartas','carta','mesa','painel','planos','criar','upgrade','perfil','entrar','info'].includes(p)&&((st.logged&&sel(ME))||['home','sala','cartas','carta','mesa','planos','criar','entrar','info'].includes(p));return {p:ok?p:'home',id}}
-const NIC={offer:['#FF4FD8','€'],acc:['#38E8FF','✓'],ship:['#D7FF3E','↗'],rej:['#FF5C70','×'],msg:['#8C7DFF','✉']};
+function route(){const h=location.hash.slice(1)||'home';const [p,id]=[h.split('-')[0],h.split('-').slice(1).join('-')];const ok=['home','sala','cartas','carta','mesa','painel','mensagens','planos','criar','upgrade','perfil','entrar','info'].includes(p)&&((st.logged&&sel(ME))||['home','sala','cartas','carta','mesa','planos','criar','entrar','info'].includes(p));return {p:ok?p:'home',id}}
+const NIC={offer:['#FF4FD8','?'],acc:['#D7FF3E','✓'],ship:['#38E8FF','↗'],rej:['#FFC857','×'],msg:['#6C5CFF','✉']};
 const nUnread=()=>st.notifs.filter(n=>n.unread).length;
 function addNotif(k,t,sub,conv){st.notifs.unshift({id:'n'+Date.now()+Math.random(),k,t,s:sub,conv,unread:true})}
 function bellHTML(){const u=nUnread(),m=unread();return `<div class="hic"><a href="#mensagens" class="bell" aria-label="Mensagens${m?' ('+m+' por ler)':''}" ${route().p==='mensagens'?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>${m?`<span class="bd">${m}</span>`:''}</a><button type="button" class="bell" data-act="bell" aria-label="Notificações${u?' ('+u+' novas)':''}" aria-expanded="${!!st.nopen}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${u?`<span class="bd">${u}</span>`:''}</button>${notifPanel()}</div>`}
 function notifPanel(){if(!st.nopen)return '';return `<div class="npanel" role="dialog" aria-label="Notificações"><div class="nh"><b style="font-family:var(--display);font-size:18px">Notificações</b>${nUnread()?'<button type="button" class="btn" style="min-height:36px;padding:0 12px;font-size:13px;border-color:transparent;text-decoration:underline" data-act="nread">Marcar tudo como lido</button>':''}</div>${st.notifs.length?st.notifs.map(n=>{const [c,g]=NIC[n.k]||NIC.msg;return `<button type="button" class="nit${n.unread?' un':''}" data-act="nopen" data-id="${n.id}"><span class="nic" style="background:${c}" aria-hidden="true">${g}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px">${esc(n.t)}</b><span class="note">${esc(n.s||'')}</span></span>${n.unread?'<span aria-label="Nova" style="flex:none;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-top:6px"></span>':''}</button>`}).join(''):'<p class="note" style="padding:16px;margin:0">Sem novidades por agora.</p>'}</div>`}
 function header(r){
  const a=(h,l,p,x='')=>`<a href="#${h}" ${r.p===p?'aria-current="page"':''}>${l}${x}</a>`;
- return `<a class="logo" href="#home" aria-label="Virtual Cardshow, início"><span class="lc" aria-hidden="true"></span><span class="lt" aria-hidden="true"><span class="lv">VIRTUAL</span><b>CARDSHOW</b></span></a><button type="button" class="hb" data-act="menu" aria-expanded="${!!st.menu}" aria-controls="mnav" aria-label="${st.menu?'Fechar menu':'Abrir menu'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${st.menu?'<path d="M6 6l12 12M18 6L6 18"/>':'<path d="M4 7h16M4 12h16M4 17h16"/>'}</svg></button><nav id="mnav" class="nav${st.menu?' open':''}" aria-label="Principal">${a('sala','A sala','sala')}${a('cartas','Todas as cartas',r.p==='carta'?'carta':'cartas')}${a('planos','Planos','planos')}${st.logged?`<div class="nvb nvn${st.udd?' open':''}"><button type="button" class="me nvt nr-${planOf(sel(ME))}" data-act="udd" aria-haspopup="true" aria-expanded="${!!st.udd}"><span class="nvg">${esc((sel(ME)||{n:'…'}).n)}${bdg(sel(ME))} <i class="nvc" aria-hidden="true"></i></span></button><div class="udd"><a href="#painel" ${r.p==='painel'?'aria-current="page"':''}>A minha mesa</a><a href="#perfil" ${r.p==='perfil'?'aria-current="page"':''}>Perfil</a><button type="button" class="nvm" data-act="logout">Sair</button></div></div>`:''}</nav>${st.logged?''+`<div class="nvb nvh${st.udd?' open':''}"><button type="button" class="me nvt nr-${planOf(sel(ME))}" data-act="udd" aria-haspopup="true" aria-expanded="${!!st.udd}"><span class="nvg">${esc((sel(ME)||{n:'…'}).n)}${bdg(sel(ME))} <i class="nvc" aria-hidden="true"></i></span></button><div class="udd"><a href="#painel" ${r.p==='painel'?'aria-current="page"':''}>A minha mesa</a><a href="#perfil" ${r.p==='perfil'?'aria-current="page"':''}>Perfil</a><button type="button" class="nvm" data-act="logout">Sair</button></div></div>`:'<a class="btn pri entrar" href="#entrar">Entrar</a>'}`}
+ return `<a class="logo" href="#home" aria-label="Virtual Cardshow, início"><span class="lc" aria-hidden="true"></span><span class="lt" aria-hidden="true"><span class="lv">VIRTUAL</span><b>CARDSHOW</b></span></a><button type="button" class="hb" data-act="menu" aria-expanded="${!!st.menu}" aria-controls="mnav" aria-label="${st.menu?'Fechar menu':'Abrir menu'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${st.menu?'<path d="M6 6l12 12M18 6L6 18"/>':'<path d="M4 7h16M4 12h16M4 17h16"/>'}</svg></button><nav id="mnav" class="nav${st.menu?' open':''}" aria-label="Principal">${a('sala','A sala','sala')}${a('cartas','Todas as cartas',r.p==='carta'?'carta':'cartas')}${a('planos','Planos','planos')}${st.logged?`<div class="nvb nvn${st.udd?' open':''}"><button type="button" class="me nvt nr-${planOf(sel(ME))}" data-act="udd" aria-haspopup="true" aria-expanded="${!!st.udd}"><span class="nvg">${esc((sel(ME)||{n:'…'}).n)}${bdg(sel(ME))} <i class="nvc" aria-hidden="true"></i></span></button><div class="udd"><a href="#painel" ${r.p==='painel'?'aria-current="page"':''}>A minha mesa</a><a href="#perfil" ${r.p==='perfil'?'aria-current="page"':''}>Perfil</a><button type="button" class="nvm" data-act="logout">Sair</button></div></div>`:''}</nav>${st.logged?bellHTML()+`<div class="nvb nvh${st.udd?' open':''}"><button type="button" class="me nvt nr-${planOf(sel(ME))}" data-act="udd" aria-haspopup="true" aria-expanded="${!!st.udd}"><span class="nvg">${esc((sel(ME)||{n:'…'}).n)}${bdg(sel(ME))} <i class="nvc" aria-hidden="true"></i></span></button><div class="udd"><a href="#painel" ${r.p==='painel'?'aria-current="page"':''}>A minha mesa</a><a href="#perfil" ${r.p==='perfil'?'aria-current="page"':''}>Perfil</a><button type="button" class="nvm" data-act="logout">Sair</button></div></div>`:'<a class="btn pri entrar" href="#entrar">Entrar</a>'}`}
 const PAGE=12;
 function salaRows(){
  const q=st.q.trim().toLowerCase(),pmin=parseFloat(st.pmin),pmax=parseFloat(st.pmax),hasP=!isNaN(pmin)||!isNaN(pmax),filt=!!q||st.set!=='Todos'||st.rar!=='Todas'||st.lang!=='Todos'||st.est!=='Todos'||hasP;
@@ -459,7 +459,7 @@ const hm=t=>{const d=new Date(t||Date.now());return String(d.getHours()).padStar
 const dayKey=t=>{const d=new Date(t||Date.now());return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
 const dayLbl=t=>{const d=new Date(t||Date.now()),n=new Date(),a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b=new Date(n.getFullYear(),n.getMonth(),n.getDate()),df=Math.round((b-a)/864e5);return df===0?'Hoje':df===1?'Ontem':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
 (function(){const base=new Date();base.setHours(12,0,0,0);const off={in1:[0,40],in2:[0,15],in3:[1,0],ex1:[2,0],ex2:[3,0],ex3:[0,100],ex4:[5,0],ex5:[0,200]};st.convs.forEach(c=>{const o=off[c.id]||[0,0];c.msgs.forEach((m,i)=>{if(!m.ts)m.ts=base.getTime()-o[0]*864e5-(o[1]?o[1]*6e4:0)+i*5*6e4})})})();
-const lastTxt=c=>{const m=c.msgs[c.msgs.length-1];return m.t||(m.imgs?(m.imgs.length>1?m.imgs.length+' fotografias':'Fotografia'):'')};
+const lastTxt=c=>{const m=c.msgs[c.msgs.length-1]||{};return m.t||(m.imgs?(m.imgs.length>1?m.imgs.length+' fotografias':'Fotografia'):'')};
 function convTag(c){const d=c.deal,rec=d&&d.status==='pendente'&&((c.mine&&d.by==='buyer')||(!c.mine&&d.by==='seller'));
  if(rec)return ['pink','Oferta recebida · '+eur(d.amt),'M17.5 6.5a6.5 6.5 0 100 11M4 10h9M4 14h9'];
  if(d&&d.status==='aceite')return ['lime','Oferta aceite · '+eur(d.amt),'M5 12l5 5 9-10'];
@@ -501,7 +501,7 @@ function viewPainel(){
  const top=[...me.stock].sort((a,b)=>b.preco-a.preco).slice(0,5).map((i,k)=>({n:cat(i.cid).n,v:Math.round(58-k*9+i.preco/10)})).sort((a,b)=>b.v-a.v),tmax=top.length?top[0].v:1;
  const byE={};me.stock.forEach(i=>{byE[i.estado]=(byE[i.estado]||0)+i.qtd});
  const _rr={};me.stock.filter(i=>i.qtd>0).forEach(i=>{const c=cat(i.cid);if(!c.r)return;(_rr[c.r]=_rr[c.r]||[c,0])[1]+=i.qtd});const RAR_ROWS=Object.values(_rr).map(([c,n])=>[c.r,c,n]).sort((a,b)=>b[2]-a[2]);
- const kp=[[me.cert?total:`${total} <span style="font-size:18px;color:var(--mute)">/ 50</span>`,'cartas na mesa',me.cert?'&nbsp;':`${50-total>0?50-total:0} livres no plano`],[eur(val),'valor do stock','a preços atuais'],...(me.dea?[[vt,'visitas em 7 dias','+18% vs semana anterior (exemplo)']]:[])];
+ const kp=[[me.cert?total:`${total} <span style="font-size:18px;color:var(--mute)">/ 50</span>`,'cartas na mesa',me.cert?'&nbsp;':`${50-total>0?50-total:0} livres no plano`],[eur(val),'valor do stock','a preços atuais'],...(me.dea?[[vt,'visitas em 7 dias','+18% vs semana anterior (exemplo)']]:[]),[unread(),'mensagens por ler',unread()?'<a href="#mensagens">Responder agora</a>':'tudo em dia']];
  const resumo=`<div class="dash" style="display:flex;flex-direction:column;gap:24px">
   ${me.dea?'':me.cert?`<section class="card lockc" style="padding:24px;gap:16px;border-style:dashed;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between"><div style="flex:1 1 320px"><h2 style="font-size:18px">Dashboard completo</h2><p class="note" style="margin:6px 0 0;max-width:560px;line-height:1.6">Visitas à tua mesa e cartas mais vistas, para perceberes o que atrai compradores. Exclusivo do plano Dealer.</p></div><div>${lockLnk('Passar a Dealer · 9,99€/mês','#upgrade-dea')}</div></section>`:`<section class="card lockc" style="padding:24px;gap:16px;border-style:dashed;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between"><div style="flex:1 1 320px"><h2 style="font-size:18px">Um dashboard melhor</h2><p class="note" style="margin:6px 0 0;max-width:560px;line-height:1.6">Com o plano <b>Vendedor</b> ganhas o stock por estado e por raridade. Com o <b>Dealer</b> tens ainda as visitas à tua mesa e as cartas mais vistas.</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">${lockLnk('Passar a Vendedor · 4,99€/mês','#upgrade-ven')}${lockLnk('Passar a Dealer · 9,99€/mês','#upgrade-dea')}</div></section>`}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">${kp.map(([n,l,s])=>`<div class="card shine" style="padding:22px;gap:4px"><div class="note" style="font-weight:600">${l}</div><div style="font:700 30px var(--display)">${n}</div><div class="note">${s}</div></div>`).join('')}</div>
@@ -819,7 +819,7 @@ async function loadAll(){
   const me=ME&&sel(ME);
   if(me){st.pf={bio:me.bio,mao:me.mao,envio:me.envio,nmsg:me.nmsg,promo:me.promo};st.on=me.open!==false;if(CITIES[me.loc])st.myloc=me.loc}
  }catch(e){if(my!==loadSeq)return;console.error(e);toast('Não consegui carregar os dados. Tenta recarregar a página.')}
- if(my===loadSeq){st.ready=true;render()}
+ if(my===loadSeq){st.ready=true;render();if(ME){lastSig='';await loadMsgs();if(!rtCh)startRealtime()}else{stopRealtime();st.convs=[];st.notifs=[]}}
 }
 async function applySession(s,force){
  const id=s&&s.user?s.user.id:null;
@@ -991,11 +991,121 @@ function histFor(cid){if(PHIST[cid]!==undefined)return PHIST[cid];PHIST[cid]=nul
   PHIST[cid]=Object.keys(g).sort((a,b)=>a-b).map(k=>({t:+k,min:Math.min(...g[k]),avg:g[k].reduce((n,x)=>n+x,0)/g[k].length}));render()});
  return null}
 
+/* ===== Mensagens, ofertas, fotografias e notificações (fase 2) ===== */
+const SIGN={};let msgSeq=0,rtCh=null,rtT=null,pollT=null,lastSig='';
+const MERR={sem_acesso:'Não tens acesso a esta conversa.',valor_invalido:'Escreve um valor válido.',bloqueado:'Não é possível falar com este utilizador.',negocio_fechado:'Esta negociação já está fechada.',sem_oferta_para_negociar:'Não há nenhuma oferta para responder.',sem_oferta_para_responder:'Não há nenhuma oferta para responder.',sem_negocio_aceite:'Primeiro é preciso aceitar a oferta.',codigo_invalido:'O código CTT tem 6 a 40 letras ou números, sem espaços.',vazia:'Escreve uma mensagem ou junta uma fotografia.',demasiadas_fotos:'No máximo 4 fotografias por mensagem.',foto_invalida:'Fotografia inválida.',carta_indisponivel:'Esta carta já não está disponível.',propria_mesa:'Esta é a tua própria mesa.',sem_sessao:'Entra primeiro na tua conta.'};
+const mErr=e=>{const m=String((e&&e.message)||e||''),k=Object.keys(MERR).find(x=>m.indexOf(x)>=0);return k?MERR[k]:dbErr(e)};
+async function signPaths(paths){
+ const need=[...new Set(paths)].filter(p=>!SIGN[p]||SIGN[p].exp<Date.now());
+ if(!need.length)return;
+ const {data}=await SB.storage.from('chat').createSignedUrls(need,3600);
+ (data||[]).forEach(x=>{if(x.signedUrl)SIGN[x.path]={u:x.signedUrl,exp:Date.now()+3300000}});
+}
+function sysText(m,c,amt){
+ const me=m.sender_id===ME,[k,v]=[m.body.split(':')[0],m.body.slice(m.body.indexOf(':')+1)],a=eur(+v),sellerActs=m.sender_id===c.seller_id;
+ if(k==='offer')return me?(sellerActs?'Proposta enviada: ':'Oferta enviada: ')+a:(sellerActs?'O vendedor propôs '+a:'Ofereceram-te '+a);
+ if(k==='accept')return me?'Aceitaste '+(sellerActs?'a oferta':'a proposta')+' de '+a:(sellerActs?'O vendedor aceitou a oferta de '+a:'O comprador aceitou a proposta de '+a);
+ if(k==='reject')return me?'Recusaste '+(sellerActs?'a oferta':'a proposta')+' de '+a:(sellerActs?'O vendedor recusou a oferta de '+a:'O comprador recusou a proposta de '+a);
+ if(k==='ship')return me?'Envio confirmado'+(v?' · CTT '+v:''):'O vendedor enviou a carta'+(v?' · CTT '+v:'');
+ return m.body;
+}
+async function loadMsgs(){
+ if(!ME)return;const my=++msgSeq;
+ try{
+  const [cv,ms,dl,rd,nt]=await Promise.all([
+   SB.from('conversations').select('id,buyer_id,seller_id,stock_id,card_id,condition,price,last_message_at').order('last_message_at',{ascending:false}),
+   SB.from('messages').select('id,conv_id,sender_id,kind,body,image_paths,created_at').order('created_at',{ascending:true}).limit(3000),
+   SB.from('deals').select('conv_id,amount,status,by_role,track'),
+   SB.from('conversation_reads').select('conv_id,last_read_at').eq('user_id',ME),
+   SB.from('notifications').select('id,kind,text,sub,conv_id,unread,created_at').order('created_at',{ascending:false}).limit(50)]);
+  for(const r of [cv,ms,dl,rd,nt])if(r.error)throw r.error;
+  await signPaths([].concat(...ms.data.map(m=>m.image_paths||[])));
+  if(my!==msgSeq)return;
+  const rdm={};rd.data.forEach(r=>rdm[r.conv_id]=Date.parse(r.last_read_at));
+  const dlm={};dl.data.forEach(d=>dlm[d.conv_id]=d);
+  const bym={};ms.data.forEach(m=>(bym[m.conv_id]=bym[m.conv_id]||[]).push(m));
+  const convs=cv.data.map(c=>{
+   const other=c.buyer_id===ME?c.seller_id:c.buyer_id,o=sel(other),list=bym[c.id]||[],d=dlm[c.id],lr=rdm[c.id]||0;
+   return {id:c.id,sid:other,who:o?o.n:'Utilizador',cid:String(c.card_id),mine:c.seller_id===ME,price:c.price!=null?Number(c.price):null,
+    unread:list.some(m=>m.sender_id!==ME&&Date.parse(m.created_at)>lr),
+    msgs:list.map(m=>m.kind==='sys'?{ts:Date.parse(m.created_at),sys:true,t:sysText(m,c)}:{ts:Date.parse(m.created_at),eu:m.sender_id===ME,t:m.body||'',imgs:(m.image_paths&&m.image_paths.length)?m.image_paths.map(p=>SIGN[p]&&SIGN[p].u).filter(Boolean):undefined}),
+    deal:d?{amt:Number(d.amount),status:d.status,by:d.by_role,track:d.track||''}:undefined};
+  });
+  const notifs=nt.data.map(n=>({id:n.id,k:n.kind,t:n.text,s:n.sub||'',conv:n.conv_id,unread:n.unread}));
+  const sig=JSON.stringify([convs.map(c=>[c.id,c.unread,c.msgs.length,c.deal&&c.deal.status,c.deal&&c.deal.amt,c.deal&&c.deal.track,c.msgs.length&&c.msgs[c.msgs.length-1].ts]),notifs.map(n=>[n.id,n.unread])]);
+  const keep={};document.querySelectorAll('input[id],textarea[id]').forEach(i=>{if(i.type!=='file'&&i.value)keep[i.id]=i.value});
+  const foc=document.activeElement&&document.activeElement.id;
+  st.convs=convs;st.notifs=notifs;
+  if(sig===lastSig)return;lastSig=sig;
+  render();
+  Object.keys(keep).forEach(k=>{const i=document.getElementById(k);if(i&&!i.value)i.value=keep[k]});
+  if(foc){const f=document.getElementById(foc);if(f&&f.focus)f.focus()}
+  const cur=st.thread&&convs.find(c=>c.id===st.thread);
+  if(cur&&cur.unread&&route().p==='mensagens'&&!document.hidden)markReadLive(cur.id);
+ }catch(e){console.error(e)}
+}
+const MRK={};
+function markReadLive(id){const c=st.convs.find(x=>x.id===id),k=id+':'+(c?c.msgs.length:0);if(MRK[k])return;MRK[k]=1;if(c)c.unread=false;SB.rpc('mark_read',{p_conv:id}).then(()=>loadMsgs())}
+function startRealtime(){
+ stopRealtime();if(!ME)return;
+ const kick=()=>{clearTimeout(rtT);rtT=setTimeout(loadMsgs,350)};
+ try{rtCh=SB.channel('vc-msgs-'+ME);['messages','deals','notifications','conversations'].forEach(t=>rtCh.on('postgres_changes',{event:'*',schema:'public',table:t},kick));rtCh.subscribe()}catch(e){console.error(e)}
+ pollT=setInterval(()=>{if(!document.hidden)loadMsgs()},20000);
+}
+function stopRealtime(){if(rtCh){try{SB.removeChannel(rtCh)}catch(e){}rtCh=null}clearInterval(pollT);clearTimeout(rtT);lastSig='';msgSeq++}
+function dataUrlBlob(u){const p=u.split(','),m=/data:([^;]+)/.exec(p[0]),b=atob(p[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m?m[1]:'image/jpeg'})}
+async function sendLive(id,t,imgs){
+ imgs=imgs||[];t=(t||'').trim();if(!t&&!imgs.length)return;
+ try{
+  const paths=[];
+  for(const u of imgs){const p=id+'/'+crypto.randomUUID()+'.jpg',up=await SB.storage.from('chat').upload(p,dataUrlBlob(u),{contentType:'image/jpeg'});if(up.error)throw up.error;paths.push(p)}
+  const {error}=await SB.rpc('send_message',{p_conv:id,p_body:t,p_images:paths});
+  if(error)throw error;
+ }catch(e){toast(mErr(e));return}
+ lastSig='';await loadMsgs();
+}
+async function openChatLive(d,aside){
+ if(!st.logged){toast('Entra para enviar mensagens');location.hash='#entrar';return}
+ const sl=sel(d.sid);let stock=d.stock?+d.stock:0;
+ if(!stock&&sl){const it=sl.stock.filter(i=>i.cid===String(d.cid)&&i.qtd>0).sort((a,b)=>a.preco-b.preco)[0];if(it)stock=it.sid}
+ if(!stock){toast('Esta carta já não está disponível.');return}
+ const {data,error}=await SB.rpc('start_conversation',{p_stock:stock});
+ if(error){toast(mErr(error));return}
+ lastSig='';await loadMsgs();
+ st.card=null;
+ if(aside){st.open=data;render();return}
+ st.thread=data;st.mopen=true;markReadLive(data);
+ if(location.hash==='#mensagens')render();else location.hash='#mensagens';
+}
+async function rpcDeal(fn,args,okMsg){
+ const {error}=await SB.rpc(fn,args);
+ if(error){toast(mErr(error));return false}
+ st.negId=null;st.reo=null;lastSig='';
+ if(fn==='confirm_shipping')await loadAll();else await loadMsgs();
+ if(okMsg)toast(okMsg);return true;
+}
+function liveAct(d){
+ const g=i=>(document.getElementById(i)||{}).value;
+ switch(d.act){
+  case'ask':openChatLive(d,true);return true;
+  case'askc':openChatLive(d,false);return true;
+  case'makeoffer':{const v=parseFloat(String(g('of-'+d.id)).replace(',','.'));if(!(v>0)){toast('Escreve um valor válido.');return true}rpcDeal('make_offer',{p_conv:d.id,p_amount:v});return true}
+  case'osend':{const v=parseFloat(String(g('ng-'+d.id)).replace(',','.'));if(!(v>0)){toast('Escreve um valor válido.');return true}rpcDeal('make_offer',{p_conv:d.id,p_amount:v});return true}
+  case'oacc':rpcDeal('accept_offer',{p_conv:d.id});return true;
+  case'orej':rpcDeal('reject_offer',{p_conv:d.id});return true;
+  case'ship':rpcDeal('confirm_shipping',{p_conv:d.id,p_track:(g('tk-'+d.id)||'').trim().toUpperCase()},'Envio confirmado. A carta saiu do teu stock.');return true;
+  case'nread':st.notifs.forEach(n=>n.unread=false);render();SB.from('notifications').update({unread:false}).eq('user_id',ME).eq('unread',true).then(()=>{lastSig=''});return true;
+  case'nopen':{const n=st.notifs.find(x=>x.id===d.id);if(n){n.unread=false;SB.from('notifications').update({unread:false}).eq('id',n.id).then(()=>{});if(n.conv){st.thread=n.conv;st.mopen=true;markReadLive(n.conv)}}st.nopen=false;if(location.hash==='#mensagens')render();else location.hash='#mensagens';window.scrollTo(0,0);return true}
+  case'thread':{st.thread=d.id;st.mopen=true;window.scrollTo(0,0);markReadLive(d.id);render();return true}
+ }
+ return false;
+}
+
 function render(){
  const sy=window.scrollY,a=document.activeElement,aid=a&&a.id,ss=a&&a.selectionStart;
  const r=route();
  assignT();document.getElementById('hdr').innerHTML=header(r);document.getElementById('hdr').classList.toggle('mo',!!st.menu);document.body.style.overflow=st.menu?'hidden':'';
- const v=!st.ready?'<p class="note" style="padding:64px 0;text-align:center">A carregar…</p>':{home:viewHome,sala:viewSala,cartas:viewCartas,carta:()=>viewCarta(r.id),mesa:()=>viewMesa(r.id),painel:viewPainel,planos:viewPlanos,upgrade:()=>viewUpgrade(r.id),perfil:viewPerfil,entrar:viewEntrar,info:()=>viewInfo(r.id),criar:()=>viewCriar(r.id)}[r.p]();
+ const v=!st.ready?'<p class="note" style="padding:64px 0;text-align:center">A carregar…</p>':{home:viewHome,sala:viewSala,cartas:viewCartas,carta:()=>viewCarta(r.id),mesa:()=>viewMesa(r.id),painel:viewPainel,mensagens:viewMsgs,planos:viewPlanos,upgrade:()=>viewUpgrade(r.id),perfil:viewPerfil,entrar:viewEntrar,info:()=>viewInfo(r.id),criar:()=>viewCriar(r.id)}[r.p]();
  document.getElementById('app').innerHTML=v;document.getElementById('ftr').innerHTML=footerHTML();window.scrollTo(0,sy);
  document.title='Virtual Cardshow';
  if(aid){const e=document.getElementById(aid);if(e){e.focus();try{e.setSelectionRange(ss,ss)}catch(_){}}}
@@ -1065,7 +1175,7 @@ function viewCarta(id){
  </div></section>
  <section aria-label="Vendedores" style="display:flex;flex-direction:column;gap:8px"><div class="cvh"><h2 style="font-size:24px">Vendedores (${ns})</h2>${(()=>{const es=ESTADOS.map(e=>e[0]).filter(e=>o.some(x=>x.i.estado===e));if(es.length<2)return '';return `<div class="chips cvf" role="group" aria-label="Filtrar por estado">${['Todos',...es].map(e=>`<button type="button" class="chip" aria-pressed="${(es.includes(st.cve)?st.cve:'Todos')===e}" data-act="cve" data-v="${e}">${e}</button>`).join('')}</div>`})()}</div>${st.logged?'':'<span class="note">Queres vender esta carta? <a href="#entrar">Entra para a adicionar ao teu stock</a>.</span>'}<ul class="cvl cvpg">${(()=>{if(!st.logged)return '';const me=sel(ME),ix=me.stock.map((i,n)=>[i,n]).filter(x=>x[0].cid===cid);const head=`<a class="cvs" href="#painel">${av(me.n,44)}<span style="min-width:0"><b class="cvt">${esc(me.n)}${bdg(me)} <span class="cvme">tu</span></b><span class="note">${esc(me.loc||'')}</span></span></a>`;
  if(!ix.length)return `<li class="cvr cvown">${head}<span class="cvm">${estSel()}<span class="note">0 un.</span></span><span class="cvp"></span><span class="cvq"><button type="button" class="btn" disabled aria-label="Menos uma">−</button><button type="button" class="btn pri" data-act="cadd" data-cid="${cid}" aria-label="Adicionar ao meu stock">+</button></span></li>`;
- return ix.map(([i,n],j)=>`<li class="cvr cvown">${j?`<span class="cvs"></span>`:head}<span class="cvm">${pillF(i.estado)}<span class="note">${i.qtd} un.</span></span><span class="cvp"><b>${eur(i.preco)}</b></span><span class="cvq"><button type="button" class="btn" data-act="qty" data-ix="${n}" data-d="-1" aria-label="Menos uma" ${i.qtd<1?'disabled':''}>−</button><button type="button" class="btn pri" data-act="qty" data-ix="${n}" data-d="1" aria-label="Mais uma">+</button></span></li>`).join('')+(st.cadd?`<li class="cvr cvown"><span class="cvs"></span><span class="cvm">${estSel(ix.map(x=>x[0].estado))}<span class="note">0 un.</span></span><span class="cvp"></span><span class="cvq"><button type="button" class="btn" data-act="cano" aria-label="Cancelar">×</button><button type="button" class="btn pri" data-act="cadd" data-cid="${cid}" aria-label="Adicionar ao meu stock">+</button></span></li>`:ix.length<ESTADOS.length?`<li class="cvo"><button type="button" class="lnkb" data-act="cano" data-v="1">+ Adicionar noutro estado</button></li>`:'')})()}${o.filter(x=>x.s.id!==ME&&(!ESTADOS.some(e=>e[0]===st.cve)||o.every(y=>y.i.estado!==st.cve)||x.i.estado===st.cve)).map(x=>{const s=x.s,mine=false;return `<li class="cvr"><a class="cvs" href="#mesa-${s.id}">${av(s.n,44)}<span style="min-width:0"><b class="cvt">${esc(s.n)}${bdg(s)}</b><span class="note">${esc(s.loc||'')} · ${x.i.qtd} un.</span></span></a><span class="cvm">${pillF(x.i.estado)}</span><span class="cvp"><b>${eur(x.i.preco)}</b></span>${mine?`<a class="btn" style="min-height:44px;padding:0 18px" href="#painel">A tua mesa</a>`:`<button type="button" class="btn pri" style="min-height:44px;padding:0 18px;font-family:var(--display)" data-act="askc" data-sid="${s.id}" data-cid="${cid}">Falar</button>`}</li>`}).join('')}</ul></section>`}
+ return ix.map(([i,n],j)=>`<li class="cvr cvown">${j?`<span class="cvs"></span>`:head}<span class="cvm">${pillF(i.estado)}<span class="note">${i.qtd} un.</span></span><span class="cvp"><b>${eur(i.preco)}</b></span><span class="cvq"><button type="button" class="btn" data-act="qty" data-ix="${n}" data-d="-1" aria-label="Menos uma" ${i.qtd<1?'disabled':''}>−</button><button type="button" class="btn pri" data-act="qty" data-ix="${n}" data-d="1" aria-label="Mais uma">+</button></span></li>`).join('')+(st.cadd?`<li class="cvr cvown"><span class="cvs"></span><span class="cvm">${estSel(ix.map(x=>x[0].estado))}<span class="note">0 un.</span></span><span class="cvp"></span><span class="cvq"><button type="button" class="btn" data-act="cano" aria-label="Cancelar">×</button><button type="button" class="btn pri" data-act="cadd" data-cid="${cid}" aria-label="Adicionar ao meu stock">+</button></span></li>`:ix.length<ESTADOS.length?`<li class="cvo"><button type="button" class="lnkb" data-act="cano" data-v="1">+ Adicionar noutro estado</button></li>`:'')})()}${o.filter(x=>x.s.id!==ME&&(!ESTADOS.some(e=>e[0]===st.cve)||o.every(y=>y.i.estado!==st.cve)||x.i.estado===st.cve)).map(x=>{const s=x.s,mine=false;return `<li class="cvr"><a class="cvs" href="#mesa-${s.id}">${av(s.n,44)}<span style="min-width:0"><b class="cvt">${esc(s.n)}${bdg(s)}</b><span class="note">${esc(s.loc||'')} · ${x.i.qtd} un.</span></span></a><span class="cvm">${pillF(x.i.estado)}</span><span class="cvp"><b>${eur(x.i.preco)}</b></span>${mine?`<a class="btn" style="min-height:44px;padding:0 18px" href="#painel">A tua mesa</a>`:`<button type="button" class="btn pri" style="min-height:44px;padding:0 18px;font-family:var(--display)" data-act="askc" data-sid="${s.id}" data-cid="${cid}" data-stock="${x.i.sid||''}">Falar</button>`}</li>`}).join('')}</ul></section>`}
 function cardModalAll(){
  const cid=st.card.cid,c=cat(cid),o=cartasBase().get(cid)||[];if(!c)return '';
  if(st.card.zoom)return `<div id="cm" class="crop" data-act="unzoom" style="cursor:zoom-out"><div role="dialog" aria-modal="true" aria-label="${esc(c.n)} em ecrã inteiro" style="height:min(88vh,880px);aspect-ratio:5/7;max-width:94vw;margin:auto;position:relative"><div class="art${c.img?' artimg':''}" aria-hidden="true" style="${c.img?'':'background:'+c.c+';'}width:100%;height:100%;aspect-ratio:auto;border-radius:20px">${c.img?`<img src="${esc(c.img.replace('/low.webp','/high.webp'))}" alt="" referrerpolicy="no-referrer">`:'<i></i>'}</div></div><button id="cmx" type="button" class="btn" data-act="unzoom" aria-label="Fechar imagem" style="position:fixed;top:16px;right:16px;min-width:44px;padding:0;background:rgba(11,11,30,.85)">×</button></div>`;
@@ -1099,6 +1209,7 @@ function openChat(sid,cid){
 }
 function blockU(sid){if(!isBl(sid))st.blocked.push(sid);st.favs=st.favs.filter(x=>x!==sid);st.open=null;st.thread=null;st.mopen=false}
 function send(id,t,imgs){
+ return sendLive(id,t,imgs||[]);
  imgs=imgs||[];const c=st.convs.find(x=>x.id===id);if(!c||(!t.trim()&&!imgs.length))return;
  c.msgs.push(Object.assign({ts:Date.now(),eu:true,t:t.trim()},imgs.length?{imgs}:{}));c.unread=false;render();
  setTimeout(()=>{
@@ -1116,6 +1227,7 @@ document.addEventListener('click',e=>{
  if(st.udd&&(!e.target.closest('.nvb')||e.target.closest('.udd a'))){st.udd=false;const v=document.querySelector('.nvb');v&&v.classList.remove('open')}
  if(st.nopen&&!e.target.closest('.npanel,.bell')){st.nopen=false;render()}
  const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset;
+ if(liveAct(d))return;
  switch(d.act){
   case'udd':{st.udd=!st.udd;const v=b.closest('.nvb');v.classList.toggle('open',st.udd);b.setAttribute('aria-expanded',st.udd);return}
   case'game':st.game=d.v;st.shown=PAGE;break;
@@ -1144,7 +1256,7 @@ document.addEventListener('click',e=>{
   case'asplan':setPlan(d.v);return;
   case'cancelplan':setPlan('col','Plano cancelado. Voltaste a Colecionador.');return;
   case'card':st.card={sid:d.sid,cid:d.cid};break;
-  case'closecard':st.card=null;break;case'cnav':cardNav(+d.d);return;case'cadd':addFromCardLive(d);return;case'cano':st.cadd=!!d.v;break;case'cadv':st.cadv=!st.cadv;break;case'cve':st.cve=d.v;break;case'ctab':st.ctab=d.v;break;case'chr':st.chr=+d.v;break;case'askc':toast('As mensagens chegam na próxima fase da versão de teste.');return;case'cmore':st.cshown+=24;break;case'cclear':st.clang='Todos';st.cset='Todos';st.crar='Todas';st.cest='Todos';st.cpmin='';st.cpmax='';st.cq='';st.cshown=24;break;case'cardall':st.card={all:true,cid:d.cid};break;
+  case'closecard':st.card=null;break;case'cnav':cardNav(+d.d);return;case'cadd':addFromCardLive(d);return;case'cano':st.cadd=!!d.v;break;case'cadv':st.cadv=!st.cadv;break;case'cve':st.cve=d.v;break;case'ctab':st.ctab=d.v;break;case'chr':st.chr=+d.v;break;case'askc':{const id=d.sid+':'+d.cid;openChat(d.sid,d.cid);st.thread=id;st.mopen=true;location.hash='#mensagens';return}case'cmore':st.cshown+=24;break;case'cclear':st.clang='Todos';st.cset='Todos';st.crar='Todas';st.cest='Todos';st.cpmin='';st.cpmax='';st.cq='';st.cshown=24;break;case'cardall':st.card={all:true,cid:d.cid};break;
   case'zoomimg':st.card.zoom=true;break;
   case'unzoom':st.card.zoom=false;break;
   case'noop':return;
@@ -1153,7 +1265,7 @@ document.addEventListener('click',e=>{
   case'histx':st.hist=null;break;
   case'dhelp':st.help=true;break;
   case'dhelpx':st.help=false;break;
-  case'ask':st.card=null;toast('As mensagens chegam na próxima fase da versão de teste.');break;
+  case'ask':st.card=null;openChat(d.sid,d.cid);return;
   case'makeoffer':{const c=st.convs.find(x=>x.id===d.id),v=parseFloat(document.getElementById('of-'+d.id).value);if(!c||!(v>0)){toast('Escreve um valor válido.');return}
    c.deal={amt:v,status:'pendente',by:'buyer'};c.msgs.push({ts:Date.now(),sys:true,t:'Oferta enviada: '+eur(v)});c.unread=false;render();
    setTimeout(()=>{if(c.deal&&c.deal.status==='pendente'&&c.deal.by==='buyer'){c.deal.status='aceite';c.msgs.push({ts:Date.now(),sys:true,t:'O vendedor aceitou a oferta (simulação)'});addNotif('acc','O vendedor aceitou a tua oferta de '+eur(c.deal.amt),cat(c.cid).n,c.id);render()}},2500);
