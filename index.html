@@ -229,6 +229,10 @@ input[type=checkbox]{--fc:var(--lime)}
 .hero::after{width:520px;height:520px;right:18%;bottom:-260px;background:radial-gradient(circle,rgba(56,232,255,.4),transparent 66%);animation:horb 17s ease-in-out infinite alternate-reverse}
 @keyframes horb{from{translate:0 0;scale:1}to{translate:-60px 40px;scale:1.2}}
 .hstage{position:relative;z-index:1;flex:1 1 360px;height:430px;perspective:1100px;min-width:0}
+.hv{position:absolute;inset:0;perspective:1100px;animation:hswA 20s ease-in-out infinite}.hv2{perspective:none;animation-name:hswB;pointer-events:none}.hv2 svg{display:block}
+@keyframes hswA{0%,42%{opacity:1;scale:1}50%,92%{opacity:0;scale:.96}100%{opacity:1;scale:1}}
+@keyframes hswB{0%,42%{opacity:0;scale:1.04}50%,90%{opacity:1;scale:1}98%,100%{opacity:0;scale:1.04}}
+@media (prefers-reduced-motion:reduce){.hv{animation:none!important}.hv2{display:none}}
 .hrig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;animation:hsway 10s ease-in-out infinite}
 .hrig.hov{animation:none}
 @keyframes hsway{0%,100%{transform:rotateX(4deg) rotateY(-9deg)}50%{transform:rotateX(-3deg) rotateY(9deg)}}
@@ -1362,10 +1366,30 @@ function openBundle(sid,cids){
 }
 function ccOv(e){e.classList.toggle('ovl',e.scrollLeft>4);e.classList.toggle('ovr',e.scrollLeft+e.clientWidth<e.scrollWidth-4)}
 document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('cchips'))ccOv(e.target)},true);
+function floorPlan(){
+ const C={pink:'#FF4FD8',cyan:'#38E8FF',violet:'#6C5CFF',lime:'#D7FF3E',gold:'#FFC857'},tc=(x,y,w,h,n,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${st?st+'33':'rgba(255,255,255,.08)'}" stroke="${st||'rgba(255,255,255,.26)'}" stroke-width="${st?1.6:1.1}"/><text x="${x+w/2}" y="${y+h/2+.5}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="${st?'#fff':'rgba(255,255,255,.55)'}">${n}</text>`;
+ const IX=81,IW=54,IG=14,RY=[88,160,232],RH=24,lit={'0-1':'cyan','0-3':'pink','1-0':'violet','1-3':'lime','2-1':'pink','2-2':'cyan'};
+ let t='',n=1;
+ for(let i=0;i<4;i++)t+=tc(32,66+i*62,26,26,n++);
+ RY.forEach((y,r)=>{for(let c=0;c<4;c++){const hl=r===1&&c===2;t+=tc(IX+c*(IW+IG),y,IW,RH,n++,hl?C.gold:lit[r+'-'+c]?C[lit[r+'-'+c]]:'')}});
+ for(let i=0;i<4;i++)t+=tc(362,66+i*62,26,26,n++);
+ const hx=IX+2*(IW+IG)+IW/2,hy=160;
+ const pill=`<circle cx="${hx}" cy="${hy+12}" r="14" fill="none" stroke="${C.gold}" stroke-width="2"><animate attributeName="r" values="14;48" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.6s" repeatCount="indefinite"/></circle><g><path d="M${hx-6} ${hy-8}l6 7 6-7z" fill="${C.gold}"/><rect x="${hx-44}" y="${hy-34}" width="88" height="26" rx="13" fill="${C.gold}"/><text x="${hx}" y="${hy-20.5}" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="800" fill="#0B0B1E">A tua mesa</text><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="3s" repeatCount="indefinite"/></g>`;
+ const fx=`<rect x="145" y="26" width="130" height="26" rx="7" stroke="#fff" stroke-opacity=".4" stroke-dasharray="4 4"/><text x="210" y="39.5" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#fff" fill-opacity=".65">Entrada / saída</text><rect x="160" y="286" width="100" height="42" rx="7" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.26)"/><text x="210" y="307.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#fff" fill-opacity=".55">Palco</text><rect x="334" y="304" width="58" height="24" rx="7" stroke="#fff" stroke-opacity=".4" stroke-dasharray="4 4"/><text x="363" y="316.5" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#fff" fill-opacity=".65">Saída</text>`;
+ const dots=[[0,1,'cyan',-1],[1,3,'lime',-3.5],[2,2,'violet',-6.5],[0,3,'pink',-9],[1,0,'gold',-11.5],[2,1,'cyan',-13.5]];
+ let d='';
+ dots.forEach(([r,c,cn,bg],i)=>{
+  const col=C[cn],tx=IX+c*(IW+IG)+IW/2,ty=RY[r]+RH/2,cx=tx<210?69:350,ya=RY[r]+RH+16,dur=15+i%3*2;
+  const X=[210,cx,cx,tx,tx,cx,cx,210],Y=[40,66,ya,ya,ya,ya,66,40],kt='0;.1;.26;.42;.68;.82;.92;1',a=(nm,v)=>`<animate attributeName="${nm}" values="${v}" keyTimes="${kt}" dur="${dur}s" begin="${bg}s" repeatCount="indefinite"/>`;
+  d+=`<line x1="210" y1="40" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round" opacity="0">${a('x1',X.join(';'))}${a('y1',Y.join(';'))}${a('opacity','0;0;0;.95;.95;0;0;0')}<animate attributeName="stroke-dashoffset" values="0;-40" dur="1.1s" repeatCount="indefinite"/></line>`+
+   `<circle cx="${tx}" cy="${ty}" r="14" fill="none" stroke="${col}" stroke-width="2" opacity="0">${a('r','14;14;14;14;36;36;14;14')}${a('opacity','0;0;0;.9;0;0;0;0')}</circle>`+
+   `<circle r="13" fill="${col}" fill-opacity=".22" cx="210" cy="40">${a('cx',X.join(';'))}${a('cy',Y.join(';'))}</circle><circle r="6.5" fill="${col}" cx="210" cy="40">${a('cx',X.join(';'))}${a('cy',Y.join(';'))}</circle>`;
+ });
+ return `<div class="hv hv2"><svg viewBox="0 0 420 350" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" font-family="Space Grotesk,system-ui,sans-serif"><rect x="12" y="12" width="396" height="326" rx="24" fill="rgba(11,11,30,.35)" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>${fx}${t}${pill}${d}</svg></div>`}
 function heroStage(){const ball='<svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h13M30 24h13"/><circle cx="24" cy="24" r="6"/></svg>';
  const card=(c,g,st,p)=>`<div class="hc ${c}" style="background:${g}"><div class="hcf"><span class="hcs">${st}</span>${ball}<span class="hcl"><i></i><i></i></span>${p?`<b class="hcp">${p}</b>`:''}</div></div>`;
- return `<div class="hstage" aria-hidden="true"><div class="hrig">${card('hc1','linear-gradient(145deg,#FF4FD8,#6C5CFF)','★★','')}${card('hc2','linear-gradient(145deg,#38E8FF,#6C5CFF)','★','')}${card('hc3','linear-gradient(145deg,#D7FF3E,#38E8FF)','★★★','')}
- <div class="hch k1"><span class="hk" style="background:var(--lime)"></span>0% comissão</div><div class="hch k2"><span class="hk" style="background:var(--pink)"></span>Gere a tua mesa, vende as tuas cartas</div><div class="hch k3"><span class="hk" style="background:var(--cyan)"></span>Soluções à medida da tua coleção</div><div class="hch k4"><span class="hk" style="background:var(--violet)"></span>Fala diretamente com o vendedor</div><div class="hch k5"><span class="hk" style="background:#FFC857"></span>3 planos: colecionador, vendedor ou dealer</div></div></div>`}
+ return `<div class="hstage" aria-hidden="true"><div class="hv hv1"><div class="hrig">${card('hc1','linear-gradient(145deg,#FF4FD8,#6C5CFF)','★★','')}${card('hc2','linear-gradient(145deg,#38E8FF,#6C5CFF)','★','')}${card('hc3','linear-gradient(145deg,#D7FF3E,#38E8FF)','★★★','')}
+ <div class="hch k1"><span class="hk" style="background:var(--lime)"></span>0% comissão</div><div class="hch k2"><span class="hk" style="background:var(--pink)"></span>Gere a tua mesa, vende as tuas cartas</div><div class="hch k3"><span class="hk" style="background:var(--cyan)"></span>Soluções à medida da tua coleção</div><div class="hch k4"><span class="hk" style="background:var(--violet)"></span>Fala diretamente com o vendedor</div><div class="hch k5"><span class="hk" style="background:#FFC857"></span>3 planos: colecionador, vendedor ou dealer</div></div></div>${floorPlan()}</div>`}
 document.addEventListener('pointermove',e=>{const r=document.querySelector('.hrig');if(!r||!(e.target.closest&&e.target.closest('.hero')))return;const b=r.parentNode.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/(b.width*.7))),dy=Math.max(-1,Math.min(1,(e.clientY-b.top-b.height/2)/(b.height*.9)));r.classList.add('hov');r.style.setProperty('--ry',(dx*16)+'deg');r.style.setProperty('--rx',(-dy*11)+'deg');r.style.setProperty('--sx',(50+dx*50)+'%')});
 document.addEventListener('pointerout',e=>{const r=document.querySelector('.hrig');if(r&&!e.relatedTarget&&r.classList.contains('hov')){r.classList.remove('hov');r.style.removeProperty('--ry');r.style.removeProperty('--rx')}});
 function viewCarta(id){
