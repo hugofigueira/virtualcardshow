@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Virtual Cardshow</title>
@@ -220,7 +221,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const eur=n=>Number(n).toLocaleString('pt-PT',{maximumFractionDigits:2})+'€';
 let CAT=[];
 /* Listas oficiais da DexCards (DexCards-Stock.xlsx, separador Listas). */
-const SETS=[...['Pitch Black','Ascended Heroes','Phantasmal Flames','Mega Evolution','Mega Evolution Promos','30th Celebration','White Flare','Black Bolt','Destined Rivals','Journey Together','Prismatic Evolutions','Surging Sparks','Stellar Crown','Shrouded Fable','Twilight Masquerade','Temporal Forces','Paldean Fates','Paradox Rift','151','Obsidian Flames','Paldea Evolved','Scarlet & Violet','Crown Zenith','Silver Tempest','Lost Origin','Pokémon GO','Astral Radiance','Brilliant Stars','Fusion Strike','Celebrations','Evolving Skies','Chilling Reign','Battle Styles','Shining Fates','Vivid Voltage','Champion\'s Path','Darkness Ablaze','Rebel Clash','Sword & Shield'].map(s=>s+' (EN)'),...['30th Celebration','Glory of Team Rocket','Pokémon Card 151','Terastal Festival ex','Shiny Treasure ex','Stella Miracle','Super Electric Breaker','Paradise Dragona','Cyber Judge','Wild Force','Crimson Haze','Ancient Roar','Future Flash','Raging Surf','Triplet Beat','Snow Hazard','Clay Burst','Violet ex','Scarlet ex','Battle Partners','VMAX Climax','Shiny Star V','Eevee Heroes','Blue Sky Stream','Fusion Arts','Star Birth','Lost Abyss','Incandescent Arcana','Paradigm Trigger','Time Gazer','Space Juggler','Dark Phantasma','VSTAR Universe'].map(s=>s+' (JP)'),'Gem Pack Vol. 5 (CN)'];
+const SETS=[...['Pitch Black','Ascended Heroes','Phantasmal Flames','Mega Evolution','Mega Evolution Promos','30th Celebration','White Flare','Black Bolt','Destined Rivals','Journey Together','Prismatic Evolutions','Surging Sparks','Stellar Crown','Shrouded Fable','Twilight Masquerade','Temporal Forces','Paldean Fates','Paradox Rift','151','Obsidian Flames','Paldea Evolved','Scarlet & Violet','Crown Zenith','Silver Tempest','Lost Origin','Pokémon GO','Astral Radiance','Brilliant Stars','Fusion Strike','Celebrations','Evolving Skies','Chilling Reign','Battle Styles','Shining Fates','Vivid Voltage','Champion\'s Path','Darkness Ablaze','Rebel Clash','Sword & Shield'].map(s=>s+' (EN)'),...['30th Celebration','Glory of Team Rocket','Pokémon Card 151','Terastal Festival ex','Shiny Treasure ex','Stella Miracle','Super Electric Breaker','Paradise Dragona','Cyber Judge','Wild Force','Crimson Haze','Ancient Roar','Future Flash','Raging Surf','Triplet Beat','Snow Hazard','Clay Burst','Violet ex','Scarlet ex','Battle Partners','VMAX Climax','Shiny Star V','Eevee Heroes','Blue Sky Stream','Fusion Arts','Star Birth','Lost Abyss','Incandescent Arcana','Paradigm Trigger','Time Gazer','Space Juggler','Dark Phantasma','VSTAR Universe'].map(s=>s+' (JP)'),'Gem Pack Vol. 5 (CN)'].sort((a,b)=>a.localeCompare(b,'pt',{sensitivity:'base',numeric:true}));
 const RARS=['Common','Uncommon','Rare','Rare Holo','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Mega Attack Rare','Mega Ultra Rare','ACE SPEC Rare','Shiny Rare','Shiny Ultra Rare','Black White Rare','Futuristic Rare','Art Rare','Special Art Rare','Super Rare','Character Rare','Character Super Rare','Shiny Super Rare','Triple Rare','Secret Rare','Radiant Rare','Amazing Rare','Classic Collection','Promo','Black Star Promo'];
 
 const NUMS={c1:'161/131',c2:'007',c3:'199/165',c4:'003/030',c5:'094/088',c6:'120/190'};CAT.forEach(c=>{if(NUMS[c.id])c.num=NUMS[c.id]});
@@ -708,12 +709,22 @@ const rowCard=r=>r.set&&r.num?CAT.find(c=>c.s===r.set&&c.num&&c.num===r.num):nul
 function falta(r){const f=[];if(!r.set)f.push(r.orig?`set «${r.orig}» não reconhecido`:'sem set');if(!r.num)f.push('sem número');if(!(Number(r.qtd)>0))f.push('sem quantidade');if(!(Number(r.preco)>0))f.push('sem preço');return f}
 /* base de dados de cartas (TCGdex): nome, raridade e foto preenchem-se sozinhos */
 const LNG={EN:'en',JP:'ja',CN:'zh-tw'},TCG={sets:{}};
-const ftime=(u,ms)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||8000);return fetch(u,{signal:ac.signal}).finally(()=>clearTimeout(t))};
+const ftime=(u,ms,o)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||8000);return fetch(u,{...(o||{}),signal:ac.signal}).finally(()=>clearTimeout(t))};
 async function tcgSets(lang){if(!TCG.sets[lang])TCG.sets[lang]=ftime(`https://api.tcgdex.net/v2/${lang}/sets`).then(r=>{if(!r.ok)throw new Error('sets');return r.json()});try{return await TCG.sets[lang]}catch(e){delete TCG.sets[lang];throw e}}
-async function tcgCard(set,num){
+async function tcgdexCard(set,num){
  const m=set.match(/^(.*) \((EN|JP|CN)\)$/),lang=LNG[m[2]],s=(await tcgSets(lang)).find(x=>nz(x.name)===nz(m[1]));if(!s)return null;
  for(const n of new Set([num,num.replace(/^0+(?=\d)/,''),num.padStart(3,'0')])){const r=await ftime(`https://api.tcgdex.net/v2/${lang}/sets/${s.id}/${encodeURIComponent(n)}`);if(r.ok){const c=await r.json();return{nome:c.name||'',rar:c.rarity||'',img:c.image?c.image+'/low.webp':''}}}
  return null}
+/* outras fontes (as mesmas do admin da DexCards: pokemontcg.io, Limitless, artofpkm, Serebii) via função no servidor */
+const EDGE='https://plwzswvpurackrcgmhcy.supabase.co/functions/v1/card-lookup';
+async function extCard(set,num){const m=set.match(/^(.*) \((EN|JP|CN)\)$/);if(!m)return null;const code=Object.keys(SETCODES).find(k=>SETCODES[k]===set)||'';
+ try{const r=await ftime(EDGE,25000,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang:m[2].toLowerCase(),set:m[1],codigo:code,numero:num})});if(!r.ok)return null;const j=await r.json();return j.carta?{nome:j.carta.nome||'',rar:j.carta.raridade||'',img:j.carta.imagem||''}:null}catch(e){return null}}
+async function tcgCard(set,num){
+ let a=null,err=null;try{a=await tcgdexCard(set,num)}catch(e){err=e}
+ if(a&&a.nome&&a.img)return a;
+ const b=await extCard(set,num);
+ if(a||b)return{nome:(a&&a.nome)||(b&&b.nome)||'',rar:(a&&a.rar)||(b&&b.rar)||'',img:(a&&a.img)||(b&&b.img)||''};
+ if(err)throw err;return null}
 async function fillRow(r){
  const c=rowCard(r);if(c){r.nome=c.n;r.rar=c.r||'';r.img=r.img||c.img||'';r.busca='ok';return}
  if(!r.set||!r.num){r.busca='';return}
