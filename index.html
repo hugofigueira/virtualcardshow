@@ -275,7 +275,7 @@ const AUTO=3,isSusp=id=>st.susp.includes(id),openRep=sid=>st.reports.filter(r=>r
 function addReport(r){r.id='r'+(st.reports.length+1);r.st='aberta';st.reports.unshift(r);if(!isSusp(r.sid)&&openRep(r.sid)>=AUTO){st.susp.push(r.sid);st.autoSusp[r.sid]=true}}
 const REP_MOT=['Burla ou tentativa de burla','Spam ou publicidade','Comportamento abusivo','Conteúdo impróprio','Outro'];
 const unread=()=>st.convs.filter(c=>c.unread&&!isBl(c.sid)).length;
-function route(){const h=location.hash.slice(1)||'home';const [p,id]=[h.split('-')[0],h.split('-').slice(1).join('-')];const ok=['home','sala','cartas','mesa','painel','planos','criar','upgrade','perfil','entrar','info'].includes(p)&&((st.logged&&sel(ME))||['home','sala','cartas','carta','mesa','planos','criar','entrar','info'].includes(p));return {p:ok?p:'home',id}}
+function route(){const h=location.hash.slice(1)||'home';const [p,id]=[h.split('-')[0],h.split('-').slice(1).join('-')];const ok=['home','sala','cartas','carta','mesa','painel','planos','criar','upgrade','perfil','entrar','info'].includes(p)&&((st.logged&&sel(ME))||['home','sala','cartas','carta','mesa','planos','criar','entrar','info'].includes(p));return {p:ok?p:'home',id}}
 const NIC={offer:['#FF4FD8','€'],acc:['#38E8FF','✓'],ship:['#D7FF3E','↗'],rej:['#FF5C70','×'],msg:['#8C7DFF','✉']};
 const nUnread=()=>st.notifs.filter(n=>n.unread).length;
 function addNotif(k,t,sub,conv){st.notifs.unshift({id:'n'+Date.now()+Math.random(),k,t,s:sub,conv,unread:true})}
