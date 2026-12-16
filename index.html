@@ -570,7 +570,7 @@ function viewPlanos(){
   <p style="margin:0;opacity:.9">${SUB[k]}</p>
   <ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:14px">${FT[k].map(x=>ck(x[0])).join('')}</ul>
   ${(()=>{const vis=!st.logged,cur=!vis&&k===planOf(me),sty2='min-height:56px;margin-top:auto;font-family:var(--display)'+(d?';background:#FFC857;border-color:#FFC857;color:#2B1B00':'');
-   if(cur)return `<span class="btn" style="${sty2};cursor:default;border-color:transparent;background:rgba(255,255,255,.12)" aria-current="true">O teu plano atual</span>`;
+   if(cur)return `<span class="btn" style="${sty2};cursor:default;border-color:transparent;background:none" aria-current="true">O teu plano atual</span>`;
    if(vis)return `<a class="btn${k==='col'?'':' pri'}" style="${sty2}" href="#criar-${k}">${k==='col'?'Criar mesa grátis':'Criar conta '+(d?'Dealer':'de Vendedor')}</a>`;
    if(tier({cert:k!=='col',dea:d})>tier(me))return `<a class="btn pri" style="${sty2}" href="#upgrade-${k}">Fazer upgrade</a>`;
    return `<button type="button" class="btn" style="${sty2}" data-act="asplan" data-v="${k}">Mudar para ${PLN[k].n}</button>`})()}</article>`};
