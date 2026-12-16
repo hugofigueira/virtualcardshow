@@ -1042,7 +1042,7 @@ async function loadMsgs(){
    const ci=items.findIndex(i=>i.key===CURSEL[c.id]);cv0.cur=ci>=0?ci:pickCur(cv0);
    return ensureConv(cv0);
   });
-  const notifs=nt.data.map(n=>({id:n.id,k:n.kind,t:n.text,s:n.sub||'',conv:n.conv_id,unread:n.unread}));
+  const notifs=nt.data.filter(n=>n.kind!=='msg').map(n=>({id:n.id,k:n.kind,t:n.text,s:n.sub||'',conv:n.conv_id,unread:n.unread}));
   const sig=JSON.stringify([convs.map(c=>[c.id,c.unread,c.msgs.length,c.cur,c.items.map(i=>[i.key,i.deal&&i.deal.status,i.deal&&i.deal.amt,i.deal&&i.deal.track]),c.msgs.length&&c.msgs[c.msgs.length-1].ts]),notifs.map(n=>[n.id,n.unread])]);
   const keep={};document.querySelectorAll('input[id],textarea[id]').forEach(i=>{if(i.type!=='file'&&i.value)keep[i.id]=i.value});
   const foc=document.activeElement&&document.activeElement.id;
