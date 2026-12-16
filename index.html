@@ -458,7 +458,7 @@ function convTag(c){const d=c.deal,rec=d&&d.status==='pendente'&&((c.mine&&d.by=
  if(d&&d.status==='aceite')return ['cyan','Oferta aceite · '+eur(d.amt),'M5 12l5 5 9-10'];
  if(d&&d.status==='enviado')return ['lime','Enviado','M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8'];
  if(d&&d.status==='recusada')return ['red','Oferta recusada','M6 6l12 12M18 6L6 18'];
- if(d&&d.status==='pendente')return ['mute','Oferta enviada · '+eur(d.amt),'M12 7v5l3 2'];
+ if(d&&d.status==='pendente')return ['mute','Oferta enviada · '+eur(d.amt),'M12 5.5V12l5 3'];
  return null}
 function convTagHTML(c){const t=convTag(c);if(!t)return '';return `<span class="ctg ct-${t[0]}" role="img" aria-label="${t[1]}" title="${t[1]}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${t[2]}"/></svg></span>`}
 function viewMsgs(){
