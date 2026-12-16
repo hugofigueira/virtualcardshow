@@ -661,6 +661,7 @@ async function fillRow(r){
  if(!r.set||!r.num){r.busca='';return}
  r.busca='a';refreshDraft();
  try{const x=await tcgCard(r.set,r.num);if(x){r.nome=x.nome;r.rar=RARS.find(q=>nz(q)===nz(x.rar))||x.rar;r.img=r.img||x.img;r.busca='ok'}else r.busca='nao'}catch(e){r.busca='off'}}
+function mergeDup(r){const k=x=>[x.set,cleanNum(x.num||''),x.estado].join('|').toLowerCase(),h=st.draft.find(x=>x!==r&&x.num&&k(x)===k(r));if(!h)return null;h.qtd=(parseInt(h.qtd,10)||1)+(parseInt(r.qtd,10)||1);if(!h.preco&&r.preco)h.preco=r.preco;return h}
 function refreshDraft(){const e=document.getElementById('dl');if(e)e.innerHTML=draftHTML()}
 function draftHTML(){
  const rows=st.draft,me=sel(ME),A=e=>esc(String(e));
@@ -750,7 +751,7 @@ async function importFile(file){
   const rw=newRow({set:set||'',orig:set?'':setTxt,num:cleanNum(num),estado:est||'Near Mint',qtd:qtd>0?qtd:'',preco:pr>0?pr.toFixed(2):'',img:/^https?:\/\//i.test(v(iI))?v(iI):''});
   const f=falta(rw);if(!est)f.push(`estado «${v(iE)}» não reconhecido (usei NM)`);
   if(f.length)avisos.push(`Linha ${ln} (${v(iC)||'sem código'}): ${f.join(', ')}`);
-  novas.push(rw)});
+  if(!mergeDup(rw)){const d2=novas.find(x=>x.num&&[x.set,x.num,x.estado].join('|').toLowerCase()===[rw.set,rw.num,rw.estado].join('|').toLowerCase());if(d2){d2.qtd=(parseInt(d2.qtd,10)||1)+(parseInt(rw.qtd,10)||1)}else novas.push(rw)}});
  if(!novas.length){st.dnote=['Não encontrei cartas no ficheiro.'];refreshDraft();return}
  st.draft.unshift(...novas);
  st.dnote=[`${novas.length} linha${novas.length===1?'':'s'} importada${novas.length===1?'':'s'} para a lista.`,...(avisos.length?[`${avisos.length} com dados por completar (aparecem com «Falta: …» a vermelho):`,...avisos.slice(0,10),...(avisos.length>10?['…']:[])]:[]),'Nome, raridade e foto vão sendo preenchidos sozinhos. Confirma tudo antes de enviar.'];
@@ -1093,7 +1094,7 @@ document.addEventListener('change',e=>{const t=e.target,D=t.dataset||{};if(D.bse
 document.addEventListener('submit',e=>{
  const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
  if(f.dataset.form==='bnew'){newBinder();return}
- if(f.dataset.form==='qadd'){const set=document.getElementById('qs').value,nI=document.getElementById('qn'),num=cleanNum(nI.value);if(!num){nI.focus();return}const p=parseFloat(document.getElementById('qp').value),q=Math.max(1,parseInt(document.getElementById('qq').value,10)||1),r=newRow({set,num,estado:document.getElementById('qe').value,qtd:q,preco:p>0?p.toFixed(2):''});st.draft.unshift(r);refreshDraft();nI.value='';document.getElementById('qq').value=1;nI.focus();fillRow(r).then(refreshDraft);return}
+ if(f.dataset.form==='qadd'){const set=document.getElementById('qs').value,nI=document.getElementById('qn'),num=cleanNum(nI.value);if(!num){nI.focus();return}const p=parseFloat(document.getElementById('qp').value),q=Math.max(1,parseInt(document.getElementById('qq').value,10)||1),r=newRow({set,num,estado:document.getElementById('qe').value,qtd:q,preco:p>0?p.toFixed(2):''});const dup=mergeDup(r);if(dup){refreshDraft();nI.value='';document.getElementById('qq').value=1;nI.focus();toast('Já estava na lista: quantidade '+dup.qtd);return}st.draft.unshift(r);refreshDraft();nI.value='';document.getElementById('qq').value=1;nI.focus();fillRow(r).then(refreshDraft);return}
  if(f.dataset.form==='contact'){const g=i=>document.getElementById(i),m=g('ctx').value.trim(),em=g('ce').value.trim(),er=g('cerr');
   if(m.length<10){er.textContent='Escreve pelo menos uma frase (10 caracteres).';return}
   if(em&&!/.+@.+\..+/.test(em)){er.textContent='Esse email não parece válido.';return}
