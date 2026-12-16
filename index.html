@@ -807,7 +807,7 @@ async function tcgdexCard(set,num){
 /* outras fontes (as mesmas do admin da DexCards: pokemontcg.io, Limitless, artofpkm, Serebii) via função no servidor */
 const EDGE='https://plwzswvpurackrcgmhcy.supabase.co/functions/v1/card-lookup';
 async function extCard(set,num){const m=set.match(/^(.*) \((EN|JP|CN)\)$/);if(!m)return null;const code=Object.keys(SETCODES).find(k=>SETCODES[k]===set)||'';
- try{const r=await ftime(EDGE,25000,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang:m[2].toLowerCase(),set:m[1],codigo:code,numero:num})});if(!r.ok)return null;const j=await r.json();return j.carta?{nome:j.carta.nome||'',rar:j.carta.raridade||'',img:j.carta.imagem||''}:null}catch(e){return null}}
+ const body=JSON.stringify({lang:m[2].toLowerCase(),set:m[1],codigo:code,numero:num});for(const u of [EDGE,EDGE.replace('card-lookup','cardtrader-lookup')]){try{const r=await ftime(u,25000,{method:'POST',headers:{'content-type':'application/json'},body});if(!r.ok)continue;const j=await r.json();if(j.carta)return{nome:j.carta.nome||'',rar:j.carta.raridade||'',img:j.carta.imagem||''}}catch(e){}}return null}
 const DEXN={};
 async function dexName(n){if(DEXN[n]===undefined)DEXN[n]=ftime('https://pokeapi.co/api/v2/pokemon-species/'+n).then(r=>r.ok?r.json():null).then(j=>{const e=j&&j.names.find(x=>x.language.name==='en');return e?e.name:''}).catch(()=>'');return DEXN[n]}
 async function tcgCard(set,num){
