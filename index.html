@@ -706,7 +706,7 @@ function estadoFrom(txt){const t=nz(txt)||'nm',m={nm:0,'near mint':0,mint:0,ex:1
 const newRow=o=>Object.assign({id:'d'+DUID++,set:'',orig:'',num:'',estado:'Near Mint',qtd:1,preco:'',img:'',nome:'',rar:'',busca:''},o);
 const cleanNum=n=>String(n||'').replace(/^'/,'').replace(/\s+/g,'').toUpperCase();
 const rowCard=r=>r.set&&r.num?CAT.find(c=>c.s===r.set&&c.num&&c.num===r.num):null;
-function falta(r){const f=[];if(!r.set)f.push(r.orig?`set «${r.orig}» não reconhecido`:'sem set');if(!r.num)f.push('sem número');if(!(Number(r.qtd)>0))f.push('sem quantidade');if(!(Number(r.preco)>0))f.push('sem preço');return f}
+function falta(r){const f=[];if(['nao','off','sem'].includes(r.busca)&&!rowCard(r))f.push('carta não encontrada');if(!r.set)f.push(r.orig?`set «${r.orig}» não reconhecido`:'sem set');if(!r.num)f.push('sem número');if(!(Number(r.qtd)>0))f.push('sem quantidade');if(!(Number(r.preco)>0))f.push('sem preço');return f}
 /* base de dados de cartas (TCGdex): nome, raridade e foto preenchem-se sozinhos */
 const LNG={EN:'en',JP:'ja',CN:'zh-tw'},TCG={sets:{}};
 const ftime=(u,ms,o)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||8000);return fetch(u,{...(o||{}),signal:ac.signal}).finally(()=>clearTimeout(t))};
@@ -746,16 +746,14 @@ function draftHTML(){
   if(r.busca==='a')ch.push(chip('A procurar a carta…'));
   else if(c){const x=me.stock.find(i=>i.cid===c.id&&i.estado===r.estado);ch.push(x?chip(`Já existe! Tens ${x.qtd} em ${esc((ESTADOS.find(e=>e[0]===r.estado)||[0,r.estado])[1])}. Ficas com ${x.qtd+(+r.qtd||0)}.`,'ok'):me.stock.some(i=>i.cid===c.id)?chip('Já existe. Novo estado.','ok'):chip('Carta do catálogo','ok'))}
   else if(r.busca==='ok')ch.push(chip('Carta nova.','ok'));
-  else if(r.busca==='sem')ch.push(chip('Encontrei a foto mas não o nome: escreve o nome da carta','warn'));
-  else if(r.busca==='nao')ch.push(chip('Carta não encontrada na base de dados: confirma o nome e cola o link da foto','warn'));
-  else if(r.busca==='off')ch.push(chip('Sem ligação à base de dados: escreve o nome e cola o link da foto','warn'));
-  if(f.length)ch.push(chip('Falta: '+esc(f.join(', ')),'err'));
+  else if(['sem','nao','off'].includes(r.busca))ch.push(chip(r.rep?'Problema reportado. Vamos tratar disto.':(r.busca==='off'?'Sem ligação à base de dados.':'Carta não encontrada.'),r.rep?'ok':'warn'));
+  if(f.length&&!['sem','nao','off'].includes(r.busca))ch.push(chip('Falta: '+esc(f.join(', ')),'err'));
   if(r.limite)ch.push(chip('Limite de 50 cartas do plano Colecionador','err'));
-  const thumb=r.img?`<img src="${A(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain">`:`<span style="font-size:10px;color:var(--mute);text-align:center;padding:2px">${r.busca==='a'?'…':'sem foto'}</span>`;
-  const edit=r.busca==='ok'||c?`<b>${esc(nm)}</b>${r.rar?` <span class="note">·</span> ${rarIcon({r:r.rar,s:r.set})}`:''}`:`<input class="field dmini" style="min-height:40px;max-width:260px" placeholder="Nome da carta" value="${A(r.nome)}" data-df="nome" data-id="${r.id}" aria-label="Nome da carta">`;
+  const thumb=r.img?`<img src="${A(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain">`:`<span style="font-size:${r.busca==='a'?'20':'44'}px;font-weight:700;color:var(--mute);text-align:center;line-height:1">${r.busca==='a'?'…':'?'}</span>`;
+  const nf=['sem','nao','off'].includes(r.busca)&&!c,edit=r.busca==='ok'||c||nf?`<b>${esc(nf?(r.set?r.set.replace(/ \(.*$/,'')+' · '+(r.num||'?'):nm):nm)}</b>${r.rar&&!nf?` <span class="note">·</span> ${rarIcon({r:r.rar,s:r.set})}`:''}`:`<input class="field dmini" style="min-height:40px;max-width:260px" placeholder="Nome da carta" value="${A(r.nome)}" data-df="nome" data-id="${r.id}" aria-label="Nome da carta">`;
   const setCell=r.set?`<span class="note">${esc(r.set)} · ${esc(r.num||'?')}</span>`:`<select class="field dmini" style="min-height:40px;max-width:230px" data-df="set" data-id="${r.id}" aria-label="Set"><option value="">Escolhe o set${r.orig?' («'+esc(r.orig)+'»)':''}…</option>${SETS.map(s=>`<option>${esc(s)}</option>`).join('')}</select><span class="note"> · ${esc(r.num||'?')}</span>`;
   const link=st.linkRow===r.id?`<div style="display:flex;gap:8px;flex:1 0 100%"><input id="dli" class="field dmini" style="min-height:40px" placeholder="https://… (link da imagem)" aria-label="Link da imagem"><button type="button" class="btn pri" style="min-height:40px" data-act="dlinkok" data-id="${r.id}">Usar</button><button type="button" class="btn" style="min-height:40px" data-act="dlinkx">Cancelar</button></div>`:'';
-  return `<div class="drow"><div class="dthumb">${thumb}</div><div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px"><div>${edit}</div><div>${setCell} ${r.img?'':`<button type="button" class="lnkb" data-act="dlink" data-id="${r.id}">Colar link da foto</button>`}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${ch.join('')}</div></div>
+  return `<div class="drow"><div class="dthumb">${thumb}</div><div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px"><div>${edit}</div><div>${setCell} ${nf&&!r.rep?`<button type="button" class="lnkb" data-act="drep" data-id="${r.id}">Reportar problema</button>`:''}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${ch.join('')}</div></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end"><div><label class="note lbl">Estado</label><select class="field dmini" style="min-height:44px" data-df="estado" data-id="${r.id}">${ESTADOS.map(([n,k])=>`<option value="${n}" ${n===r.estado?'selected':''}>${k} · ${n}</option>`).join('')}</select></div><div><label class="note lbl">Qtd.</label><input class="field dmini" style="min-height:44px;width:72px" type="number" min="1" value="${A(r.qtd)}" data-df="qtd" data-id="${r.id}"></div><div><label class="note lbl">Preço (€)</label><input class="field dmini" style="min-height:44px;width:96px" type="number" min="0.5" step="0.5" value="${A(r.preco)}" data-df="preco" data-id="${r.id}"></div><button type="button" class="btn" style="min-width:44px;padding:0" data-act="drm" data-id="${r.id}" aria-label="Tirar da lista">×</button></div>${link}</div>`};
  return `${note}${rows.length?`<section class="card" style="padding:20px 24px;gap:12px" aria-label="Cartas por confirmar"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center"><div><h2 style="font-size:18px">Por confirmar · ${rows.length}</h2><p class="note" style="margin:4px 0 0">${busy?`A procurar ${busy} carta${busy>1?'s':''} na base de dados…`:'Confirma tudo antes de enviar para a tua mesa.'}</p></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn" data-act="dclear">Limpar lista</button><button type="button" class="btn pri" style="min-height:48px" data-act="dsend" ${good?'':'disabled'}>Enviar para a minha mesa${good?' ('+good+')':''}</button></div></div><div>${rows.map(line).join('')}</div></section>`:''}`}
 function addBoxHTML(){
@@ -973,6 +971,7 @@ async function sendDraft(){
  try{
   for(const r of st.draft){
    r.limite=false;
+   if(r.rep)continue;
    if(falta(r).length||r.busca==='a'){left.push(r);continue}
    const q=+r.qtd;
    try{
@@ -1159,6 +1158,7 @@ async function rpcDeal(fn,args,okMsg){
  if(fn==='confirm_shipping')await loadAll();else await loadMsgs();
  if(okMsg)toast(okMsg);return true;
 }
+window.reportCard=r=>{SB.from('card_reports').insert({set_name:r.set,card_number:String(r.num||'')}).then(()=>{})};
 function liveAct(d){
  const g=i=>(document.getElementById(i)||{}).value;
  const cv=()=>st.convs.find(x=>x.id===d.id),it=()=>{const c=cv();return c&&c.items[c.cur]};
@@ -1327,6 +1327,7 @@ document.addEventListener('click',e=>{
   case'dclear':st.draft=[];st.dnote=null;break;
   case'dnote':st.dnote=null;break;
   case'drm':st.draft=st.draft.filter(r=>r.id!==d.id);break;
+  case'drep':{const r=st.draft.find(x=>x.id===d.id);if(r){r.rep=true;if(window.reportCard)window.reportCard(r);toast('Problema reportado. Obrigado!')}break}
   case'dlink':st.linkRow=d.id;break;
   case'dlinkx':st.linkRow=null;break;
   case'dlinkok':{const u=((document.getElementById('dli')||{}).value||'').trim(),r=st.draft.find(x=>x.id===d.id);if(r&&/^https?:\/\//i.test(u))r.img=u;else toast('O link tem de começar por https://');st.linkRow=null;break}
