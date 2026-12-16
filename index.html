@@ -744,7 +744,7 @@ function draftHTML(){
  const line=r=>{
   const c=rowCard(r),nm=r.nome||(r.set?r.set.replace(/ \(.*$/,'')+' · '+(r.num||'?'):'Carta por identificar'),f=falta(r),ch=[];
   if(r.busca==='a')ch.push(chip('A procurar a carta…'));
-  else if(c){const x=me.stock.find(i=>i.cid===c.id&&i.estado===r.estado);ch.push(x?chip(`Já existe · tens ${x.qtd} em ${esc(r.estado)} → fica com ${x.qtd+(+r.qtd||0)}`,'ok'):me.stock.some(i=>i.cid===c.id)?chip('Já existe · novo estado','ok'):chip('Carta do catálogo','ok'))}
+  else if(c){const x=me.stock.find(i=>i.cid===c.id&&i.estado===r.estado);ch.push(x?chip(`Já existe! Tens ${x.qtd} em ${esc((ESTADOS.find(e=>e[0]===r.estado)||[0,r.estado])[1])}. Ficas com ${x.qtd+(+r.qtd||0)}.`,'ok'):me.stock.some(i=>i.cid===c.id)?chip('Já existe · novo estado','ok'):chip('Carta do catálogo','ok'))}
   else if(r.busca==='ok')ch.push(chip('Carta nova · nome, raridade e foto preenchidos','ok'));
   else if(r.busca==='sem')ch.push(chip('Encontrei a foto mas não o nome: escreve o nome da carta','warn'));
   else if(r.busca==='nao')ch.push(chip('Carta não encontrada na base de dados: confirma o nome e cola o link da foto','warn'));
