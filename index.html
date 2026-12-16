@@ -257,6 +257,11 @@ input[type=checkbox]{--fc:var(--lime)}
 .hero h1{text-shadow:0 4px 40px rgba(108,92,255,.45)}
 @media (max-width:720px){.hstage{flex:1 1 100%;height:330px;margin-top:6px}.hrig{scale:.66}.hch{font-size:15px}.k3,.k4{display:none}.k1{left:-2%}.k2{right:-4%}section.hero{margin-top:0!important;overflow:hidden!important}.hmc{display:none!important}.hero::before{width:360px;height:360px}}
 @media (prefers-reduced-motion:reduce){.hrig,.hc,.hch,.hsp,.hero::before,.hero::after,.hc::after{animation:none!important}}
+.hwrap{position:relative;z-index:1;flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.hwrap .hstage{flex:none;width:100%;height:350px}
+.hchs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hchs .hch{position:static;transform:none;animation:none;padding:8px 14px;font-size:13.5px}
+@media (max-width:720px){.hwrap{flex:1 1 100%}.hwrap .hstage{height:290px}.hchs .k3,.hchs .k4{display:flex}.hchs .hch{font-size:13px;padding:7px 12px}}
 </style>
 <header class="hdr" id="hdr"></header>
 <main id="app"></main><footer id="ftr"></footer>
@@ -1328,8 +1333,8 @@ function ccOv(e){e.classList.toggle('ovl',e.scrollLeft>4);e.classList.toggle('ov
 document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('cchips'))ccOv(e.target)},true);
 function heroStage(){const ball='<svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h13M30 24h13"/><circle cx="24" cy="24" r="6"/></svg>';
  const card=(c,g,st,p)=>`<div class="hc ${c}" style="background:${g}"><div class="hcf"><span class="hcs">${st}</span>${ball}<span class="hcl"><i></i><i></i></span>${p?`<b class="hcp">${p}</b>`:''}</div></div>`;
- return `<div class="hstage" aria-hidden="true"><span class="hsp s1"></span><span class="hsp s2"></span><span class="hsp s3"></span><span class="hsp s4"></span><span class="hsp s5"></span><div class="hrig">${card('hc1','linear-gradient(145deg,#FF4FD8,#6C5CFF)','★★','')}${card('hc2','linear-gradient(145deg,#38E8FF,#6C5CFF)','★','')}${card('hc3','linear-gradient(145deg,#D7FF3E,#38E8FF)','★★★','')}
- <div class="hch k1"><span class="hk" style="background:var(--lime)"></span>0% comissão</div><div class="hch k2"><span class="hk" style="background:var(--pink)"></span>Gere a tua mesa, vende as tuas cartas</div><div class="hch k3"><span class="hk" style="background:var(--cyan)"></span>Soluções para profissionais</div><div class="hch k4"><span class="hk" style="background:var(--violet)"></span>Fala diretamente com o vendedor</div></div></div>`}
+ return `<div class="hwrap" aria-hidden="true"><div class="hstage"><span class="hsp s1"></span><span class="hsp s2"></span><span class="hsp s3"></span><span class="hsp s4"></span><span class="hsp s5"></span><div class="hrig">${card('hc1','linear-gradient(145deg,#FF4FD8,#6C5CFF)','★★','')}${card('hc2','linear-gradient(145deg,#38E8FF,#6C5CFF)','★','')}${card('hc3','linear-gradient(145deg,#D7FF3E,#38E8FF)','★★★','')}
+ </div></div><div class="hchs"><div class="hch k1"><span class="hk" style="background:var(--lime)"></span>0% comissão</div><div class="hch k2"><span class="hk" style="background:var(--pink)"></span>Gere a tua mesa, vende as tuas cartas</div><div class="hch k3"><span class="hk" style="background:var(--cyan)"></span>Soluções para profissionais</div><div class="hch k4"><span class="hk" style="background:var(--violet)"></span>Fala diretamente com o vendedor</div></div></div>`}
 document.addEventListener('pointermove',e=>{const r=document.querySelector('.hrig');if(!r||!(e.target.closest&&e.target.closest('.hero')))return;const b=r.parentNode.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/(b.width*.7))),dy=Math.max(-1,Math.min(1,(e.clientY-b.top-b.height/2)/(b.height*.9)));r.classList.add('hov');r.style.setProperty('--ry',(dx*16)+'deg');r.style.setProperty('--rx',(-dy*11)+'deg');r.style.setProperty('--sx',(50+dx*50)+'%')});
 document.addEventListener('pointerout',e=>{const r=document.querySelector('.hrig');if(r&&!e.relatedTarget&&r.classList.contains('hov')){r.classList.remove('hov');r.style.removeProperty('--ry');r.style.removeProperty('--rx')}});
 function viewCarta(id){
