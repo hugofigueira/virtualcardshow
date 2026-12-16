@@ -23,7 +23,7 @@ button{cursor:pointer}
 :root{--pink:#FF4FD8;--cyan:#38E8FF;--violet:#6C5CFF}
 .gb{background:rgba(56,232,255,.08)!important;border-color:rgba(56,232,255,.55)!important}
 .st1{background:rgba(255,79,216,.10)!important;border-color:rgba(255,79,216,.45)!important}.st2{background:rgba(56,232,255,.09)!important;border-color:rgba(56,232,255,.45)!important}.st3{background:rgba(108,92,255,.20)!important;border-color:rgba(140,125,255,.6)!important}
-.plan:not(.holo-plan){border-color:rgba(56,232,255,.5)!important}
+.plan:not(.holo-plan):not(.dealp){border-color:rgba(56,232,255,.5)!important}
 #app h2::after{content:'';display:block;width:56px;height:4px;border-radius:4px;margin-top:10px;background:var(--pink)}
 #app section:nth-of-type(even)>h2::after,#app section:nth-of-type(even)>div>div>h2::after{background:var(--cyan)}
 #app .plan h2::after,#app aside h2::after,#app .card h2::after,#app .cp h2::after{display:none}
@@ -179,7 +179,7 @@ body{background:var(--bg)}
 .strip div{display:inline-block;animation:slide 24s linear infinite;font:700 22px var(--display)}
 .shine{position:relative;overflow:hidden}
 .card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:rgba(215,255,62,.6)}
-.plan{position:relative;display:flex;flex-direction:column;gap:18px;padding:40px 36px;border-radius:28px;border:2px solid var(--line);color:#fff}
+.plan.dealp{border-color:#FFC857!important}.plan{position:relative;display:flex;flex-direction:column;gap:18px;padding:40px 36px;border-radius:28px;border:2px solid var(--line);color:#fff}
 .sr{position:absolute;left:-9999px}
 .cmp{width:100%;min-width:560px;border-collapse:collapse}
 .cmp th,.cmp td{padding:18px 28px;text-align:center;border-bottom:1px solid var(--line)}
@@ -562,8 +562,8 @@ function viewPlanos(){
   dea:[['<b>Tudo do Vendedor</b>'],['Selo 👑 e <b>destaque máximo</b> na sala'],['<b>Dashboard completo</b>: visitas e cartas mais vistas'],['<b>Excel</b> para stock (gestão avançada)'],['<b>Vários binders</b> (coleções dentro da mesa)']]};
  const SUB={col:'Para quem quer vender ou trocar as duplicadas.',ven:'Mesa sem limites e em destaque na sala.',dea:'Para quem gere muito stock e quer o máximo da mesa.'};
  const card=(k)=>{const d=k==='dea',v=k==='ven',me=sel(ME);
-  const sty=v?'background:linear-gradient(145deg,#FF4FD8,#6C5CFF 70%);border-color:var(--lime);box-shadow:0 0 60px rgba(108,92,255,.55);':d?'background:linear-gradient(160deg,#2A1F6B,#14143A 75%);border-color:#FFC857;box-shadow:0 0 60px rgba(255,200,87,.22);':'background:var(--s1);';
-  return `<article class="${v?'plan holo-plan':'plan'}" style="${sty}">
+  const sty=v?'background:linear-gradient(145deg,#FF4FD8,#6C5CFF 70%);border-color:var(--lime);box-shadow:0 0 36px rgba(108,92,255,.35);':d?'background:linear-gradient(145deg,#C9820F,#8B3FC4 60%,#4B3BD6);border-color:#FFC857;box-shadow:0 0 70px rgba(255,200,87,.5);':'background:var(--s1);';
+  return `<article class="${v?'plan holo-plan':d?'plan dealp':'plan'}" style="${sty}">
   ${v?'<span class="pill" style="position:absolute;top:-16px;left:32px;background:var(--lime);color:var(--ink);padding:6px 16px">Para quem vende a sério</span>':d?'<span class="pill" style="position:absolute;top:-16px;left:32px;background:#FFC857;color:var(--ink);padding:6px 16px">Para lojas e dealers</span>':''}
   <h2 style="font-size:24px;display:flex;align-items:center;gap:10px">${bdg({cert:k!=='col',dea:k==='dea'},1)}${PLN[k].n}</h2>
   <div style="display:flex;align-items:baseline;gap:8px"><span style="font:700 clamp(40px,4.4vw,58px) var(--display);line-height:1">${PLN[k].p}</span><span style="opacity:.85">${PLN[k].pm}</span></div>
