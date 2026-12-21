@@ -463,8 +463,8 @@ function pslider(k,lo,hi,M){const a=lo===''||isNaN(+lo)?0:Math.min(+lo,M),b=hi==
 const uniq=a=>[...new Set(a.filter(Boolean))];
 function filtCtl(P,items,M){
  const K=P==='s'?{lang:'lang',set:'set',rar:'rar',est:'est',p:'p',lo:'pmin',hi:'pmax'}:P==='c'?{lang:'clang',set:'cset',rar:'crar',est:'cest',p:'c',lo:'cpmin',hi:'cpmax'}:P==='k'?{lang:'klang',set:'kset',rar:'krar',est:'kest',p:'k',lo:'kpmin',hi:'kpmax'}:{lang:'mlang',set:'mset',rar:'mrar',est:'mest',p:'m',lo:'mpmin',hi:'mpmax'},id=x=>P+'f'+x;
- const langs=uniq(items.map(x=>langOf(x.c))),sets=uniq(items.map(x=>x.c.s)).sort((a,b)=>a.localeCompare(b,'pt')),rs=uniq(items.map(x=>x.c.r)),rars=[...RARS.filter(r=>rs.includes(r)),...rs.filter(r=>!RARS.includes(r))],ests=ESTADOS.map(x=>x[0]).filter(e=>items.some(x=>x.i.estado===e));
- const nm={};sets.forEach(x=>{const b=x.replace(/\s*\((EN|JP|CN)\)\s*$/,'');nm[b]=(nm[b]||0)+1});
+ const langs=uniq(items.map(x=>langOf(x.c))),sets=uniq(items.filter(x=>st[K.lang]==='Todos'||langOf(x.c)===st[K.lang]).map(x=>x.c.s)).sort((a,b)=>a.localeCompare(b,'pt')),rs=uniq(items.map(x=>x.c.r)),rars=[...RARS.filter(r=>rs.includes(r)),...rs.filter(r=>!RARS.includes(r))],ests=ESTADOS.map(x=>x[0]).filter(e=>items.some(x=>x.i.estado===e));
+ if(st[K.set]!=='Todos'&&!sets.includes(st[K.set]))st[K.set]='Todos';const nm={};sets.forEach(x=>{const b=x.replace(/\s*\((EN|JP|CN)\)\s*$/,'');nm[b]=(nm[b]||0)+1});
  const sl=x=>nm[x.replace(/\s*\((EN|JP|CN)\)\s*$/,'')]>1?x:x.replace(/\s*\((EN|JP|CN)\)\s*$/,'');
  const sel_=(k,lab,all,opts,lbl)=>{const cur=st[K[k]],o=[all,...opts];if(cur!==all&&!o.includes(cur))o.push(cur);return `<div style="flex:1 1 150px;min-width:0"><label for="${id(k)}" class="note lbl">${lab}</label><select id="${id(k)}" class="field" data-input="${K[k]}">${o.map(x=>`<option value="${esc(x)}" ${cur===x?'selected':''}>${esc(x===all?x:(lbl?lbl(x):x))}</option>`).join('')}</select></div>`};
  return sel_('lang','Idioma','Todos',langs,x=>LANGS[x]||x)+sel_('set','Set','Todos',sets,sl)+sel_('rar','Raridade','Todas',rars)+sel_('est','Estado','Todos',ests)+`<div style="flex:1 1 220px;min-width:0">${pslider(K.p,st[K.lo],st[K.hi],M)}</div>`}
