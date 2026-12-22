@@ -135,7 +135,7 @@ main{padding:48px max(24px,5vw) 96px;display:flex;flex-direction:column;gap:48px
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:600;text-decoration:none}
 .plan.dealp .btn:hover{box-shadow:0 0 24px rgba(255,200,87,.6)}.btn.pri{background:var(--lime);border-color:var(--lime);color:var(--ink)}.btn.pri:hover{box-shadow:0 0 24px rgba(215,255,62,.5)}.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.drow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.dthumb{flex:none;width:72px;height:100px;border-radius:8px;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden}.dchip{font-size:12px;border-radius:99px;padding:3px 10px;background:rgba(255,255,255,.08);color:var(--text)}.dchip.ok{background:rgba(215,255,62,.14);color:var(--lime)}.dchip.warn{background:rgba(255,200,87,.16);color:#FFC857}.dchip.err{background:rgba(255,79,100,.16);color:#FF8FA3}.lnkb{background:none;border:0;color:var(--lime);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;min-height:32px;padding:0 4px}.dmini{font-size:14px}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.drow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.dthumb{flex:none;width:72px;height:100px;border-radius:8px;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden}.dfoto{position:relative;flex-direction:column;gap:6px;cursor:pointer;border:1.5px dashed var(--cyan);color:var(--cyan);font-size:11px;font-weight:600;line-height:1.2;text-align:center}.dfoto input,.sfoto input{position:absolute;width:1px;height:1px;opacity:0}.dfoto:focus-within,.sfoto:focus-within{outline:2px solid var(--cyan);outline-offset:2px}.sfoto{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:600;color:var(--cyan);cursor:pointer}.sfoto svg{width:14px;height:14px}.dchip{font-size:12px;border-radius:99px;padding:3px 10px;background:rgba(255,255,255,.08);color:var(--text)}.dchip.ok{background:rgba(215,255,62,.14);color:var(--lime)}.dchip.warn{background:rgba(255,200,87,.16);color:#FFC857}.dchip.err{background:rgba(255,79,100,.16);color:#FF8FA3}.lnkb{background:none;border:0;color:var(--lime);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;min-height:32px;padding:0 4px}.dmini{font-size:14px}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
 .seg{display:inline-flex;border:2px solid var(--line);border-radius:99px;padding:3px;gap:2px}.seg button{min-width:44px;min-height:40px;border:0;border-radius:99px;background:transparent;color:var(--mute);display:flex;align-items:center;justify-content:center;cursor:pointer}.seg button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
 .ep{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap;line-height:1.2}.ep.nm{background:var(--violet,#6C5CFF);color:#fff}.ep.ex{background:var(--lime);color:var(--ink)}.ep.lp{background:#FFC857;color:var(--ink)}.ep.pl{background:#FF8A5B;color:var(--ink)}
 .stb{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.stp{display:inline-flex;align-items:center;gap:8px}.stp>span{min-width:24px;text-align:center;font-weight:600}.stp .btn{min-width:44px;padding:0}
@@ -705,8 +705,8 @@ function viewPainel(){
  const filtK=!!q||st.klang!=='Todos'||st.kset!=='Todos'||st.kest!=='Todos'||st.krar!=='Todas'||!isNaN(klo)||!isNaN(khi)||kbk!=='Todos';
  const sub=rows2.reduce((a,{i})=>({q:a.q+i.qtd,v:a.v+i.qtd*i.preco}),{q:0,v:0});
  const step=(ix,q)=>`<div class="stp"><button class="btn" data-act="qty" data-ix="${ix}" data-d="-1" aria-label="Menos uma">−</button><span>${q}</span><button class="btn pri" data-act="qty" data-ix="${ix}" data-d="1" aria-label="Mais uma">+</button></div>`;
- const sline=({i,ix})=>{const c=cat(i.cid);return `<div class="srow">${art(i.cid,64,46,1)}<div style="flex:1 1 200px;min-width:0"><b class="ctt"><span>${esc(c.n)}</span></b><div class="note">${metaL(c)}</div>${obsCtl(i,ix)}</div>${pillF(i.estado)}${me.dea&&(me.binders||[]).length?bsel(ix):''}<b class="sprice">${eur(i.preco)}</b>${step(ix,i.qtd)}<span class="sval note" title="Valor em stock">${eur(i.preco*i.qtd)}</span></div>`};
- const scard=({i,ix})=>{const c=cat(i.cid);return `<div class="card" style="padding:14px;gap:10px">${art(i.cid,200,0,1)}<div><b class="ctt"><span>${esc(c.n)}</span></b><div class="note">${esc(setName(c))}</div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${pill(i.estado)}<b>${eur(i.preco)}</b></div>${obsCtl(i,ix)}${step(ix,i.qtd)}</div>`};
+ const sline=({i,ix})=>{const c=cat(i.cid);return `<div class="srow">${art(i.cid,64,46,1)}<div style="flex:1 1 200px;min-width:0"><b class="ctt"><span>${esc(c.n)}</span></b><div class="note">${metaL(c)}</div>${obsCtl(i,ix)}${fotoCtl(i)}</div>${pillF(i.estado)}${me.dea&&(me.binders||[]).length?bsel(ix):''}<b class="sprice">${eur(i.preco)}</b>${step(ix,i.qtd)}<span class="sval note" title="Valor em stock">${eur(i.preco*i.qtd)}</span></div>`};
+ const scard=({i,ix})=>{const c=cat(i.cid);return `<div class="card" style="padding:14px;gap:10px">${art(i.cid,200,0,1)}<div><b class="ctt"><span>${esc(c.n)}</span></b><div class="note">${esc(setName(c))}</div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${pill(i.estado)}<b>${eur(i.preco)}</b></div>${obsCtl(i,ix)}${fotoCtl(i)}${step(ix,i.qtd)}</div>`};
  const empty='<p class="note" style="margin:16px 0">Nenhuma carta encontrada.</p>';
  const bsel=ix=>{const cur=me.stock[ix].b||'';return `<label class="bch${cur?' on':''}" title="Binder">${IC_FOLD}<span class="sr">Binder</span><select id="bs${ix}" data-bset="${ix}"><option value="">Sem binder</option>${(me.binders||[]).map(b=>`<option value="${b.id}" ${b.id===cur?'selected':''}>${esc(b.n)}</option>`).join('')}</select></label>`};
  const stock=`<div style="display:flex;flex-direction:column;gap:24px">${meter}
@@ -902,6 +902,7 @@ async function tcgCard(set,num){
  if(err)throw err;return i.ref?null:{manual:1}}
 async function fillRow(r){
  r.num=numJunto(r.set,r.num);
+ if(typeof cartaPartilhada==='function'&&r.set&&r.num&&!rowCard(r)){r.busca='a';refreshDraft();await cartaPartilhada(r)}
  const c=rowCard(r);if(c){r.nome=c.n;r.rar=c.r||'';r.img=r.img||c.img||'';r.busca='ok';return}
  if(!r.set||!r.num){r.busca='';return}
  r.busca='a';refreshDraft();
@@ -927,7 +928,8 @@ function draftHTML(){
   const nf=['sem','nao','off'].includes(r.busca)&&!c,edit=r.busca==='ok'||c||nf?`<b>${esc(nf?(r.set?r.set.replace(/ \(.*$/,'')+' · '+(r.num||'?'):nm):nm)}</b>`:`<input class="field dmini" style="min-height:40px;max-width:260px" placeholder="Nome da carta" value="${A(r.nome)}" data-df="nome" data-id="${r.id}" aria-label="Nome da carta">`;
   const setCell=r.set?`<span class="note">${esc(r.set)} · ${esc(r.num||'?')}</span>${r.rar&&!nf?`<div class="note" style="display:flex;align-items:center;gap:6px;margin-top:4px">Raridade: ${rarHTML({r:r.rar,s:r.set})}</div>`:''}`:`<select class="field dmini" style="min-height:40px;max-width:230px" data-df="set" data-id="${r.id}" aria-label="Set"><option value="">Escolhe o set${r.orig?' («'+esc(r.orig)+'»)':''}…</option>${SETS.map(s=>`<option>${esc(s)}</option>`).join('')}</select><span class="note"> · ${esc(r.num||'?')}</span>`;
   const link=st.linkRow===r.id?`<div style="display:flex;gap:8px;flex:1 0 100%"><input id="dli" class="field dmini" style="min-height:40px" placeholder="https://… (link da imagem)" aria-label="Link da imagem"><button type="button" class="btn pri" style="min-height:40px" data-act="dlinkok" data-id="${r.id}">Usar</button><button type="button" class="btn" style="min-height:40px" data-act="dlinkx">Cancelar</button></div>`:'';
-  return `<div class="drow"><div class="dthumb">${thumb}</div><div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px"><div>${edit}</div><div>${setCell} ${nf&&!r.rep?`<button type="button" class="lnkb" style="color:#FFC857" data-act="drep" data-id="${r.id}">Reportar problema</button>`:''}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${ch.join('')}</div></div>
+  const semF=(!r.img||/^data:/.test(r.img))&&['ok','man'].includes(r.busca);
+  return `<div class="drow">${semF?`<label class="dthumb dfoto" title="${r.img?'Trocar a foto':'Adicionar foto'}"><input type="file" accept="image/jpeg,image/png,image/webp" data-cfoto="${r.id}" aria-label="${r.img?'Trocar a foto da carta':'Adicionar foto da carta'}">${r.img?thumb:FOTOIC+'<span>Adicionar foto</span>'}</label>`:`<div class="dthumb">${thumb}</div>`}<div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px"><div>${edit}</div><div>${setCell} ${nf&&!r.rep?`<button type="button" class="lnkb" style="color:#FFC857" data-act="drep" data-id="${r.id}">Reportar problema</button>`:''}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${ch.join('')}</div></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end"><div><label class="note lbl">Estado</label><select class="field dmini" style="min-height:44px" data-df="estado" data-id="${r.id}">${ESTADOS.map(([n,k])=>`<option value="${n}" ${n===r.estado?'selected':''}>${k} · ${n}</option>`).join('')}</select></div><div><label class="note lbl">Qtd.</label><input class="field dmini" style="min-height:44px;width:72px" type="number" min="1" value="${A(r.qtd)}" data-df="qtd" data-id="${r.id}"></div><div><label class="note lbl">Preço (€)</label><input class="field dmini" style="min-height:44px;width:96px" type="number" min="0.5" step="0.5" value="${A(r.preco)}" data-df="preco" data-id="${r.id}"></div><button type="button" class="btn" style="min-width:44px;padding:0" data-act="drm" data-id="${r.id}" aria-label="Tirar da lista">×</button></div>${link}</div>`};
  return `${note}${rows.length?`<section class="card" style="padding:20px 24px;gap:12px" aria-label="Cartas por confirmar"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center"><div><h2 style="font-size:18px">Por confirmar · ${rows.length}</h2><p class="note" style="margin:4px 0 0">${busy?`A procurar ${busy} carta${busy>1?'s':''} na base de dados…`:'Confirma tudo antes de enviar para a tua mesa.'}</p></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn" data-act="dclear">Limpar lista</button><button type="button" class="btn pri" style="min-height:48px" data-act="dsend" ${good?'':'disabled'}>Enviar para a minha mesa${good?' ('+good+')':''}</button></div></div><div>${rows.map(line).join('')}</div></section>`:''}`}
 const QLANG=[['EN','Inglês'],['JP','Japonês'],['CN','Chinês simplificado']];
@@ -1141,6 +1143,20 @@ async function uploadImg(kind,blob){
  const me=sel(ME);if(kind==='avatar')me.img=url;else me.ban=url;
  toast(kind==='avatar'?'Foto atualizada':'Capa atualizada');render();
 }
+/* a primeira foto de uma carta sem imagem passa a ser a dela para todos (a base de dados nunca troca uma que já exista) */
+async function guardaFoto(cid,u){
+ try{const p=`${ME}/carta-${crypto.randomUUID()}.jpg`,up=await SB.storage.from('media').upload(p,dataUrlBlob(u),{contentType:'image/jpeg'});if(up.error)throw up.error;
+  const {data,error}=await SB.rpc('set_card_photo',{p_card:+cid,p_path:p});if(error)throw error;
+  const c=CAT.find(x=>x.id===String(cid));if(c&&data)c.img=data;
+  if(!st.sending){toast('Foto guardada');render()}return true}
+ catch(e){toast('A foto não ficou guardada. Tenta outra vez.');return false}}
+/* cartas que outro vendedor já adicionou depois de esta página abrir */
+let partOff=0;
+async function cartaPartilhada(r){
+ if(Date.now()<partOff)return;
+ const k=numKey(r.num),lig=SB.from('cards').select('id,game,set_name,number,name,rarity,image_url').eq('set_name',r.set).in('number',[...new Set([r.num,k,k.padStart(2,'0'),k.padStart(3,'0'),k.padStart(4,'0')])]).limit(1).then(x=>x,()=>({error:1})),{data,error}=await Promise.race([lig,new Promise(ok=>setTimeout(()=>ok({error:1}),3000))]);
+ if(error){partOff=Date.now()+60000;return}
+ const c=data&&data[0];if(c&&!CAT.some(x=>x.id===String(c.id)))CAT.push({id:String(c.id),n:c.name,g:c.game,c:HUES[c.id%HUES.length],s:c.set_name,r:c.rarity||'',num:c.number,img:c.image_url||''})}
 async function resetImgs(){
  const me=sel(ME),upd={avatar_url:null};if(me.cert)upd.banner_url=null;
  const {error}=await SB.from('profiles').update(upd).eq('id',ME);
@@ -1163,8 +1179,9 @@ async function sendDraft(){
      let res=await SB.from('cards').insert({game:'Pokémon',set_name:r.set,number:r.num,name:nm,rarity:(r.rar||'').slice(0,60)||null,image_url:/^https:\/\//.test(r.img||'')?r.img:null}).select('id').single();
      if(res.error&&res.error.code==='23505')res=await SB.from('cards').select('id').eq('set_name',r.set).eq('number',r.num).single();
      if(res.error)throw res.error;
-     c={id:String(res.data.id),n:nm,g:'Pokémon',c:HUES[res.data.id%HUES.length],s:r.set,r:r.rar||'',num:r.num,img:r.img||''};CAT.push(c);
+     c={id:String(res.data.id),n:nm,g:'Pokémon',c:HUES[res.data.id%HUES.length],s:r.set,r:r.rar||'',num:r.num,img:/^https:/.test(r.img||'')?r.img:''};CAT.push(c);
     }
+    if(/^data:image/.test(r.img||'')&&!c.img)await guardaFoto(c.id,r.img);
     const x=m.stock.find(i=>i.cid===c.id&&i.estado===r.estado);
     if(x){const {error}=await SB.from('stock').update({qty:x.qtd+q,price:+r.preco}).eq('id',x.sid);if(error)throw error;x.qtd+=q;x.preco=+r.preco}
     else{const {data,error}=await SB.from('stock').insert({user_id:ME,card_id:+c.id,condition:r.estado,qty:q,price:+r.preco}).select('id').single();if(error)throw error;m.stock.push({sid:data.id,cid:c.id,preco:+r.preco,estado:r.estado,qtd:q})}
@@ -1504,6 +1521,8 @@ document.addEventListener('pointermove',e=>{const r=document.querySelector('.hri
   if(n++%4===0)stage()},66)})();
 {const R0=render;render=function(){const r=R0.apply(this,arguments);if(window.__vcApply)window.__vcApply();return r}}
 document.addEventListener('pointerout',e=>{const r=document.querySelector('.hrig');if(r&&!e.relatedTarget&&r.classList.contains('hov')){r.classList.remove('hov');[r,...document.querySelectorAll('.hv2,.hv3')].forEach(t=>{t.style.removeProperty('--ry');t.style.removeProperty('--rx');t.style.removeProperty('--sx')})}});
+const FOTOIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const fotoCtl=i=>cat(i.cid).img?'':`<label class="sfoto"><input type="file" accept="image/jpeg,image/png,image/webp" data-cid="${esc(i.cid)}" aria-label="Adicionar foto de ${esc(cat(i.cid).n)}">${FOTOIC}<span>Adicionar foto</span></label>`;
 const obsCtl=(i,ix)=>st.obsEd===ix?`<input id="obsi" class="field" maxlength="120" data-obsix="${ix}" value="${esc(i.obs||'')}" placeholder="Observação (máx. 120 caracteres)" aria-label="Observação" autocomplete="off" style="min-height:34px;padding:4px 12px;font-size:13px;margin-top:6px;width:100%;box-sizing:border-box">`:`<button type="button" class="lnkb" data-act="obsed" data-ix="${ix}" style="text-decoration:none;display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:600;color:${i.obs?'var(--cyan)':'var(--mute)'};text-align:left;max-width:min(100%,200px)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i.obs?esc(i.obs):'Observação'}</span></button>`;
 function viewCarta(id){
  const cid=decodeURIComponent(id||''),c=cat(cid),o=cartasBase().get(cid)||[];
@@ -1719,7 +1738,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.shine');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
 function openCrop(kind,src){
  if(!/^data:image\//.test(src))return;
- const isA=kind==='avatar',BW=isA?300:640,BH=isA?300:160,OW=isA?512:1600,OH=isA?512:400;
+ const isA=kind==='avatar',isC=typeof kind==='function',BW=isA?300:isC?250:640,BH=isA?300:isC?350:160,OW=isA?512:isC?600:1600,OH=isA?512:isC?840:400;
  const W=Math.min(BW,innerWidth-96),H=Math.round(W*BH/BW);
  const img=new Image();
  img.onload=()=>{
@@ -1727,7 +1746,7 @@ function openCrop(kind,src){
   let sc=min,ox=(W-iw*sc)/2,oy=(H-ih*sc)/2,d=null;
   const old=document.getElementById('crop');if(old)old.remove();
   const m=document.createElement('div');m.id='crop';m.className='crop';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','crt');
-  m.innerHTML=`<div class="cp"><h2 id="crt" style="font-size:22px">${isA?'Ajusta a foto de perfil':'Ajusta a capa'}</h2><p class="note" style="margin:0">Arrasta a imagem para a mover. Usa o zoom, a roda do rato ou as setas do teclado.</p><div class="cf${isA?' round':''}" id="cf" tabindex="0" role="img" aria-label="Área de recorte" style="width:${W}px;height:${H}px"><img id="ci" alt="" draggable="false" src="${src}"></div><div style="display:flex;align-items:center;gap:14px"><span class="note" style="font-weight:600">Zoom</span><input id="cz" aria-label="Zoom" type="range" min="0" max="100" value="0" style="flex:1;accent-color:var(--lime)"></div><div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" id="cc">Cancelar</button><button type="button" class="btn pri" id="cs">Guardar</button></div></div>`;
+  m.innerHTML=`<div class="cp"><h2 id="crt" style="font-size:22px">${isA?'Ajusta a foto de perfil':isC?'Ajusta a foto da carta':'Ajusta a capa'}</h2><p class="note" style="margin:0">${isC?'Enquadra a frente da carta, sem dedos nem fundo. Esta foto passa a aparecer a todos os que tenham esta carta.':'Arrasta a imagem para a mover. Usa o zoom, a roda do rato ou as setas do teclado.'}</p><div class="cf${isA?' round':''}" id="cf" tabindex="0" role="img" aria-label="Área de recorte" style="width:${W}px;height:${H}px"><img id="ci" alt="" draggable="false" src="${src}"></div><div style="display:flex;align-items:center;gap:14px"><span class="note" style="font-weight:600">Zoom</span><input id="cz" aria-label="Zoom" type="range" min="0" max="100" value="0" style="flex:1;accent-color:var(--lime)"></div><div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" id="cc">Cancelar</button><button type="button" class="btn pri" id="cs">Guardar</button></div></div>`;
   const cf=m.querySelector('#cf'),ci=m.querySelector('#ci'),cz=m.querySelector('#cz');
   const paint=()=>{const dw=iw*sc,dh=ih*sc;ox=Math.min(0,Math.max(W-dw,ox));oy=Math.min(0,Math.max(H-dh,oy));ci.style.cssText=`position:absolute;left:${ox}px;top:${oy}px;width:${dw}px;height:${dh}px;max-width:none`};
   const zoom=v=>{const cx=(W/2-ox)/sc,cy=(H/2-oy)/sc;sc=min*(1+3*v/100);ox=W/2-cx*sc;oy=H/2-cy*sc;paint()};
@@ -1742,11 +1761,16 @@ function openCrop(kind,src){
   document.addEventListener('keydown',onEsc);
   m.querySelector('#cc').onclick=close;
   m.onclick=e=>{if(e.target===m)close()};
-  m.querySelector('#cs').onclick=()=>{const cv=document.createElement('canvas');cv.width=OW;cv.height=OH;const k=OW/W,x=cv.getContext('2d');x.fillStyle='#14143A';x.fillRect(0,0,OW,OH);x.imageSmoothingQuality='high';x.drawImage(img,ox*k,oy*k,iw*sc*k,ih*sc*k);close();cv.toBlob(b=>{if(b)uploadImg(kind,b)},'image/jpeg',.9)};
+  m.querySelector('#cs').onclick=()=>{const cv=document.createElement('canvas');cv.width=OW;cv.height=OH;const k=OW/W,x=cv.getContext('2d');x.fillStyle='#14143A';x.fillRect(0,0,OW,OH);x.imageSmoothingQuality='high';x.drawImage(img,ox*k,oy*k,iw*sc*k,ih*sc*k);if(isC){close();kind(cv.toDataURL('image/jpeg',.88));return}close();cv.toBlob(b=>{if(b)uploadImg(kind,b)},'image/jpeg',.9)};
   document.body.appendChild(m);paint();m.querySelector('#cs').focus();
  };
  img.src=src;
 }
+/* foto de uma carta sem imagem: na lista por confirmar (data-cfoto=linha) ou no stock (data-cid=carta) */
+document.addEventListener('change',e=>{const t=e.target,D=t.dataset||{};if((!D.cfoto&&!D.cid)||t.type!=='file'||!t.files||!t.files[0])return;const f=t.files[0];
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)){toast('Escolhe uma imagem JPG, PNG ou WebP');t.value='';return}
+ if(f.size>15*1048576){toast('A imagem é demasiado grande (máx. 15 MB)');t.value='';return}
+ const r=new FileReader();r.onload=()=>{t.value='';openCrop(u=>{if(D.cfoto){const x=st.draft.find(q=>q.id===D.cfoto);if(x){x.img=u;refreshDraft()}}else guardaFoto(D.cid,u)},r.result)};r.readAsDataURL(f)});
 document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.file;if(!k||!t.files||!t.files[0])return;const f=t.files[0];
  if(!/^image\//.test(f.type)){toast('Escolhe um ficheiro de imagem');t.value='';return}
  if(f.size>4*1024*1024){toast('Imagem demasiado grande (máx. 4 MB)');t.value='';return}
