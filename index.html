@@ -876,14 +876,14 @@ const rarSite=r=>{const k=nz(r);return k in RARSITE?RARSITE[k]:RARS.find(q=>nz(q
 /* fotos guardadas por nós, em cartas/fotos/ do site (caminho completo, porque a base de dados só aceita https) */
 const FOTOS='https://hugofigueira.github.io/virtualcardshow/cartas/fotos/',FOTOSEN=/^(cel25cc|bog|30th-c)$/;
 /* sets ingleses em que o TCGdex não dá raridade */
-const rarEN=r=>r==='30th-c'?'Classic Collection':/^(bog|fut2020|ex5\.5|ru1|20\d\d(bw|xy|sm|swsh|sv))$/.test(r)?'Promo':/^(tk-|mfb$|xy0$)/.test(r)?'Fixed':'';
+const rarEN=(r,n)=>r==='xy8'&&n==='146a'?'Uncommon':r==='30th-c'?'Classic Collection':/^(bog|fut2020|ex5\.5|ru1|20\d\d(bw|xy|sm|swsh|sv))$/.test(r)?'Promo':/^(tk-|mfb$|xy0$)/.test(r)?'Fixed':'';
 const CARTAS={},FOTOJP='https://www.pokemon-card.com/assets/images/card_images/large/';
 /* no protótipo os sets de cada idioma vêm num só ficheiro */
 async function setCartas(i){const k=i.lang.toLowerCase();if(!CARTAS[k])CARTAS[k]=ftime(`cartas/${k}.json`,20000).then(r=>{if(!r.ok)throw new Error('cartas');return r.json()});try{return (await CARTAS[k])[i.ref]||{}}catch(e){delete CARTAS[k];throw e}}
 async function asiaCard(i,num){const c=(await setCartas(i))[numKey(num)];return c?{num:c[0],nome:c[1],rar:c[2],img:c[3].replace('~',FOTOJP).replace('^',FOTOS)}:null}
 async function tcgdexCard(i,num){
  const n=cleanNum(num).split('/')[0],k=numKey(num),g=(n.match(/^(TG|GG|SV)\d/)||[])[1],id=g==='SV'&&i.ref==='sm115'?'sma':i.ref+(g?g.toLowerCase():'');
- for(const x of new Set([n,n.replace(/\d[A-Z]$/,m=>m.toLowerCase()),k,k.replace(/\d[A-Z]$/,m=>m.toLowerCase()),k.padStart(3,'0'),k.replace(/^([A-Z]+)(\d+)$/,(m,p,d)=>p+d.padStart(p==='SV'?3:2,'0'))])){const r=await ftime(`https://api.tcgdex.net/v2/en/sets/${id}/${encodeURIComponent(x)}`);if(r.ok){const c=await r.json();return{num:c.localId||x,nome:c.name||'',rar:/^(none)?$/i.test(c.rarity||'')?rarEN(i.ref):c.rarity,img:c.image?c.image+'/low.webp':FOTOSEN.test(i.ref)?FOTOS+i.ref+'/'+(c.localId||x)+'.webp':''}}if(r.status!==404)throw new Error('tcgdex')}
+ for(const x of new Set([n,n.replace(/\d[A-Z]$/,m=>m.toLowerCase()),k,k.replace(/\d[A-Z]$/,m=>m.toLowerCase()),k.padStart(3,'0'),k.replace(/^([A-Z]+)(\d+)$/,(m,p,d)=>p+d.padStart(p==='SV'?3:2,'0'))])){const r=await ftime(`https://api.tcgdex.net/v2/en/sets/${id}/${encodeURIComponent(x)}`);if(r.ok){const c=await r.json();return{num:c.localId||x,nome:c.name||'',rar:/^(none)?$/i.test(c.rarity||'')?rarEN(i.ref,c.localId):c.rarity,img:c.image?c.image+'/low.webp':FOTOSEN.test(i.ref)?FOTOS+i.ref+'/'+(c.localId||x)+'.webp':''}}if(r.status!==404)throw new Error('tcgdex')}
  return null}
 /* outras fontes via função no servidor. O CardTrader não separa idiomas, por isso só serve para inglês; o Serebii dá fotos inglesas. */
 const EDGE='https://plwzswvpurackrcgmhcy.supabase.co/functions/v1/card-lookup';
