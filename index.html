@@ -853,7 +853,7 @@ const ftime=(u,ms,o)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(
 const RARSITE={none:'','holo rare':'Rare Holo','holo rare v':'Ultra Rare','holo rare vmax':'Ultra Rare','holo rare vstar':'Ultra Rare','full art trainer':'Ultra Rare','shiny rare v':'Shiny Ultra Rare','shiny rare vmax':'Shiny Ultra Rare'};
 const rarSite=r=>{const k=nz(r);return k in RARSITE?RARSITE[k]:RARS.find(q=>nz(q)===k)||r||''};
 const CARTAS={},FOTOJP='https://www.pokemon-card.com/assets/images/card_images/large/';
-/* no protótipo os sets de cada idioma vêm num só ficheiro */
+/* os sets de cada idioma vêm num só ficheiro, igual no site e no protótipo */
 async function setCartas(i){const k=i.lang.toLowerCase();if(!CARTAS[k])CARTAS[k]=ftime(`cartas/${k}.json`,20000).then(r=>{if(!r.ok)throw new Error('cartas');return r.json()});try{return (await CARTAS[k])[i.ref]||{}}catch(e){delete CARTAS[k];throw e}}
 async function asiaCard(i,num){const c=(await setCartas(i))[numKey(num)];return c?{num:c[0],nome:c[1],rar:c[2],img:c[3].replace('~',FOTOJP)}:null}
 async function tcgdexCard(i,num){
