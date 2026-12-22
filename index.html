@@ -398,7 +398,7 @@ const bdg=(s,big)=>{const k=planOf(s);return k==='col'?'':`<span class="sstar rt
 const planBg=k=>k==='ven'?'background:linear-gradient(145deg,#16A5D8,#3B5BE0 55%,#6C5CFF);border-color:var(--cyan);color:#fff;':k==='dea'?'background:linear-gradient(145deg,#C9820F,#8B3FC4 60%,#4B3BD6);border-color:#FFC857;color:#fff;':'';
 const plnTag=s=>{const k=planOf(s);return `<span class="pln ${k}">${bdg(s)}${PLN[k].n}</span>`};
 const setPlanK=k=>{const m=sel(ME);m.cert=k!=='col';m.dea=k==='dea'};
-const lockLnk=(t,h)=>`<a class="btn" style="border-color:transparent;color:var(--lime);text-decoration:underline;gap:8px" href="${h||'#planos'}">${IC_LOCK}${t}</a>`;
+const lockLnk=(t,h)=>h==='#upgrade-dea'||h==='#upgrade-ven'?`<a class="btn upg ${h==='#upgrade-dea'?'upg2':'upg1'}" href="${h}">${bdg(h==='#upgrade-dea'?{cert:true,dea:true}:{cert:true})}${t}</a>`:`<a class="btn" style="border-color:transparent;color:var(--lime);text-decoration:underline;gap:8px" href="${h||'#planos'}">${IC_LOCK}${t}</a>`;
 const viewToggle=(k)=>`<div class="seg" role="group" aria-label="Tipo de vista"><button type="button" aria-pressed="${st[k]!=='list'}" data-act="vw" data-k="${k}" data-v="grid" aria-label="Vista em grelha" title="Grelha">${IC_GRID}</button><button type="button" aria-pressed="${st[k]==='list'}" data-act="vw" data-k="${k}" data-v="list" aria-label="Vista em lista" title="Lista">${IC_LIST}</button></div>`;
 const EST_K={'Near Mint':'nm','Excellent':'ex','Light Played':'lp','Played':'pl'};
 const EST_AB={'Near Mint':'NM','Excellent':'EX','Light Played':'LP','Played':'PL'};
@@ -853,7 +853,7 @@ const ftime=(u,ms,o)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(
 const RARSITE={none:'','holo rare':'Rare Holo','holo rare v':'Ultra Rare','holo rare vmax':'Ultra Rare','holo rare vstar':'Ultra Rare','full art trainer':'Ultra Rare','shiny rare v':'Shiny Ultra Rare','shiny rare vmax':'Shiny Ultra Rare'};
 const rarSite=r=>{const k=nz(r);return k in RARSITE?RARSITE[k]:RARS.find(q=>nz(q)===k)||r||''};
 const CARTAS={},FOTOJP='https://www.pokemon-card.com/assets/images/card_images/large/';
-/* os sets de cada idioma vêm num só ficheiro, igual no site e no protótipo */
+/* no protótipo os sets de cada idioma vêm num só ficheiro */
 async function setCartas(i){const k=i.lang.toLowerCase();if(!CARTAS[k])CARTAS[k]=ftime(`cartas/${k}.json`,20000).then(r=>{if(!r.ok)throw new Error('cartas');return r.json()});try{return (await CARTAS[k])[i.ref]||{}}catch(e){delete CARTAS[k];throw e}}
 async function asiaCard(i,num){const c=(await setCartas(i))[numKey(num)];return c?{num:c[0],nome:c[1],rar:c[2],img:c[3].replace('~',FOTOJP)}:null}
 async function tcgdexCard(i,num){
