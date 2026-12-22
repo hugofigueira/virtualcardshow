@@ -102,7 +102,8 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
 @keyframes logocol{0%,100%{color:#D7FF3E}33%{color:#38E8FF}66%{color:#FF4FD8}}
 .nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hb{display:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:transparent;color:#fff}
-@media (max-width:720px){.hdr{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}.hdr .hb{order:1;justify-self:start;position:relative;z-index:3}.hdr .logo{order:2;justify-self:center;position:relative;z-index:3}.hdr .entrar{order:3;justify-self:end;position:relative;z-index:3;min-height:44px;padding:0 18px}.hdr.mo{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+.entw{display:flex;align-items:center;gap:20px}.entrar{gap:8px}.crc{color:var(--lime);font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.crc:hover,.crc:focus-visible{border-bottom-color:var(--lime)}
+@media (max-width:720px){.hdr{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}.hdr .hb{order:1;justify-self:start;position:relative;z-index:3}.hdr .logo{order:2;justify-self:center;position:relative;z-index:3}.hdr .entw{order:3;justify-self:end;position:relative;z-index:3}.hdr .entrar{min-height:44px;padding:0 18px}.hdr .crc{display:none}.hdr.mo{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
 nav.nav,nav.nav.open{display:flex!important;visibility:hidden;pointer-events:none;clip-path:circle(0 at 48px 36px);transition:clip-path .25s var(--ease-out),visibility 0s .25s;position:fixed;inset:0;z-index:2;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:88px 24px 32px;border:0;background:var(--bg);overflow-y:auto}
 nav.nav.open{visibility:visible;pointer-events:auto;clip-path:circle(150vmax at 48px 36px);transition:clip-path .35s var(--ease-out),visibility 0s}nav.nav>a,nav.nav .nvb{opacity:0;translate:0 14px;transition:opacity .15s var(--ease-out),translate .15s var(--ease-out)}nav.nav.open>a,nav.nav.open .nvb{opacity:1;translate:0 0;transition:opacity .2s .05s var(--ease-out),translate .2s .05s var(--ease-out)}nav.nav.open>a:nth-child(2){transition-delay:.08s}nav.nav.open>a:nth-child(3){transition-delay:.11s}nav.nav.open>a:nth-child(4){transition-delay:.14s}nav.nav.open .nvb{transition-delay:.14s}
 nav.nav a{min-height:52px;padding:0 12px;border:0!important;border-radius:12px;font:600 19px var(--display);justify-content:space-between}
@@ -428,7 +429,7 @@ return [NCOL[k[0]]||NCOL.mute,convIco(k,18)]}
 function notifPanel(){if(!st.nopen)return '';return `<div class="npanel" role="dialog" aria-label="Notificações"><div class="nh"><b style="font-family:var(--display);font-size:18px">Notificações</b>${nUnread()?'<button type="button" class="btn" style="min-height:36px;padding:0 12px;font-size:13px;border-color:transparent;text-decoration:underline" data-act="nread">Marcar tudo como lido</button>':''}</div>${st.notifs.length?st.notifs.map(n=>{const [c,g]=nIcon(n);return `<button type="button" class="nit${n.unread?' un':''}" data-act="nopen" data-id="${n.id}"><span class="nic" style="background:${c}" aria-hidden="true">${g}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px">${esc(n.t)}</b><span class="note">${esc(n.s||'')}</span></span>${n.unread?'<span aria-label="Nova" style="flex:none;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-top:6px"></span>':''}</button>`}).join(''):'<p class="note" style="padding:16px;margin:0">Sem novidades por agora.</p>'}</div>`}
 function header(r){
  const a=(h,l,p,x='')=>`<a href="#${h}" ${r.p===p?'aria-current="page"':''}>${l}${x}</a>`;
- return `<a class="logo" href="#home" aria-label="Virtual Cardshow, início"><span class="lc" aria-hidden="true"></span><span class="hm" aria-hidden="true"><span class="fm"><span><i></i></span><span><i></i></span><span><i></i></span></span></span><span class="lt" aria-hidden="true"><span class="lv">VIRTUAL</span><b>CARDSHOW</b></span></a><button type="button" class="hb" data-act="menu" aria-expanded="${!!st.menu}" aria-controls="mnav" aria-label="${st.menu?'Fechar menu':'Abrir menu'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${st.menu?'<path d="M6 6l12 12M18 6L6 18"/>':'<path d="M4 7h16M4 12h16M4 17h16"/>'}</svg></button><nav id="mnav" class="nav${st.menu?' open':''}" aria-label="Principal">${a('sala','A sala','sala')}${a('cartas','Todas as cartas',r.p==='carta'?'carta':'cartas')}${a('planos','Planos','planos')}${st.logged?`<div class="nvb nvn${st.udd?' open':''}"><button type="button" class="me nvt nr-${planOf(sel(ME))}" data-act="udd" aria-haspopup="true" aria-expanded="${!!st.udd}"><span class="nvg">${esc((sel(ME)||{n:'…'}).n)}${bdg(sel(ME))} <i class="nvc" aria-hidden="true"></i></span></button><div class="udd"><a href="#painel" ${r.p==='painel'?'aria-current="page"':''}>A minha mesa</a><a href="#perfil" ${r.p==='perfil'?'aria-current="page"':''}>Perfil</a><button type="button" class="nvm" data-act="logout">Sair</button></div></div>`:''}</nav>${st.logged?bellHTML()+`<div class="nvb nvh${st.udd?' open':''}"><button type="button" class="me nvt nr-${planOf(sel(ME))}" data-act="udd" aria-haspopup="true" aria-expanded="${!!st.udd}"><span class="nvg">${esc((sel(ME)||{n:'…'}).n)}${bdg(sel(ME))} <i class="nvc" aria-hidden="true"></i></span></button><div class="udd"><a href="#painel" ${r.p==='painel'?'aria-current="page"':''}>A minha mesa</a><a href="#perfil" ${r.p==='perfil'?'aria-current="page"':''}>Perfil</a><button type="button" class="nvm" data-act="logout">Sair</button></div></div>`:'<a class="btn pri entrar" href="#entrar">Entrar</a>'}`}
+ return `<a class="logo" href="#home" aria-label="Virtual Cardshow, início"><span class="lc" aria-hidden="true"></span><span class="hm" aria-hidden="true"><span class="fm"><span><i></i></span><span><i></i></span><span><i></i></span></span></span><span class="lt" aria-hidden="true"><span class="lv">VIRTUAL</span><b>CARDSHOW</b></span></a><button type="button" class="hb" data-act="menu" aria-expanded="${!!st.menu}" aria-controls="mnav" aria-label="${st.menu?'Fechar menu':'Abrir menu'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${st.menu?'<path d="M6 6l12 12M18 6L6 18"/>':'<path d="M4 7h16M4 12h16M4 17h16"/>'}</svg></button><nav id="mnav" class="nav${st.menu?' open':''}" aria-label="Principal">${a('sala','A sala','sala')}${a('cartas','Todas as cartas',r.p==='carta'?'carta':'cartas')}${a('planos','Planos','planos')}${st.logged?`<div class="nvb nvn${st.udd?' open':''}"><button type="button" class="me nvt nr-${planOf(sel(ME))}" data-act="udd" aria-haspopup="true" aria-expanded="${!!st.udd}"><span class="nvg">${esc((sel(ME)||{n:'…'}).n)}${bdg(sel(ME))} <i class="nvc" aria-hidden="true"></i></span></button><div class="udd"><a href="#painel" ${r.p==='painel'?'aria-current="page"':''}>A minha mesa</a><a href="#perfil" ${r.p==='perfil'?'aria-current="page"':''}>Perfil</a><button type="button" class="nvm" data-act="logout">Sair</button></div></div>`:''}</nav>${st.logged?bellHTML()+`<div class="nvb nvh${st.udd?' open':''}"><button type="button" class="me nvt nr-${planOf(sel(ME))}" data-act="udd" aria-haspopup="true" aria-expanded="${!!st.udd}"><span class="nvg">${esc((sel(ME)||{n:'…'}).n)}${bdg(sel(ME))} <i class="nvc" aria-hidden="true"></i></span></button><div class="udd"><a href="#painel" ${r.p==='painel'?'aria-current="page"':''}>A minha mesa</a><a href="#perfil" ${r.p==='perfil'?'aria-current="page"':''}>Perfil</a><button type="button" class="nvm" data-act="logout">Sair</button></div></div>`:'<span class="entw"><a class="crc" href="#criar-col">Criar conta</a><a class="btn pri entrar" href="#entrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-3"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>Entrar</a></span>'}`}
 const PAGE=12;
 function salaRows(){
  const q=st.q.trim().toLowerCase(),pmin=parseFloat(st.pmin),pmax=parseFloat(st.pmax),hasP=!isNaN(pmin)||!isNaN(pmax),filt=!!q||st.set!=='Todos'||st.rar!=='Todas'||st.lang!=='Todos'||st.est!=='Todos'||hasP;
@@ -739,7 +740,7 @@ function footerHTML(){return `<div class="fg"><div class="fcol" style="max-width
  <div class="fcol"><h4 role="heading" aria-level="2">Explorar</h4><a href="#sala">A sala</a><a href="#cartas">Todas as cartas</a><a href="#planos">Planos</a>${st.logged?'':'<a href="#criar-col">Criar mesa grátis</a>'}</div>
  <div class="fcol"><h4 role="heading" aria-level="2">Ajuda</h4>${INFO_NAV.slice(0,3).map(([k,l])=>`<a href="#info-${k}">${l}</a>`).join('')}</div>
  <div class="fcol"><h4 role="heading" aria-level="2">Legal</h4>${INFO_NAV.slice(3).map(([k,l])=>`<a href="#info-${k}">${l}</a>`).join('')}</div></div>
- <p class="note" style="margin:0 auto;max-width:820px;text-align:center;line-height:1.6;font-size:12px;opacity:.85">Pokémon e os nomes das cartas são marcas de The Pokémon Company, Nintendo, Creatures e GAME FREAK. O Virtual Cardshow é um projeto independente, não afiliado nem aprovado por estas entidades. © 2026 Virtual Cardshow.</p>`}
+ <p class="note" style="margin:0 auto;max-width:820px;text-align:center;line-height:1.6;font-size:12px;opacity:.85">Pokémon e os nomes das cartas são marcas de The Pokémon Company, Nintendo, Creatures e GAME FREAK. © 2026 Virtual Cardshow.</p>`}
 const FAQ=[['O que é o Virtual Cardshow?','É um cardshow online dedicado ao Pokémon TCG. Cada colecionador tem a sua mesa com as cartas que quer vender, e quem procura uma carta vê quem a tem e fala diretamente com o vendedor.'],
 ['Quanto custa?','Criar conta e ter mesa é grátis, até 30 cartas. O plano Vendedor custa 4,99€ por mês e inclui até 150 cartas, selo ✓, capa personalizada e destaque na sala. O plano Dealer custa 9,99€ por mês e acrescenta cartas sem limite, dashboard completo, Excel para stock e vários binders.'],
 ['Há comissões nas vendas?','Não. Não cobramos comissão sobre nenhuma venda. Os únicos custos são os planos Vendedor e Dealer, que são opcionais.'],
@@ -1030,7 +1031,7 @@ async function loadAll(){
  const my=++loadSeq;
  try{
   const [ps,cs,ss,bnd]=await Promise.all([
-   fetchAll('profiles','id,name,district,city,table_code,cert,bio,hand_delivery,shipping,notify_messages,notify_news,table_open,avatar_url,banner_url,featured_cards,dealer'),
+   fetchAll('profiles','id,name,district,city,table_code,cert,bio,hand_delivery,shipping,notify_messages,notify_news,table_open,avatar_url,banner_url,featured_cards,dealer,trades'),
    fetchAll('cards','id,game,set_name,number,name,rarity,image_url'),
    fetchAll('stock','id,user_id,card_id,condition,qty,price,binder_id,obs'),fetchAll('binders','id,user_id,name,color')]);
   let fv=[],bl=[];
@@ -1248,6 +1249,9 @@ function sysText(m,dl){
  if(k==='ship')return me?'Envio confirmado'+(v?' · CTT '+v:''):'O vendedor enviou a carta'+(v?' · CTT '+v:'');
  return m.body;
 }
+/* o que a pessoa já escreveu ou marcou não se perde quando chega uma mensagem ou alguém entra no site */
+function guardaCampos(){const k={};document.querySelectorAll('input[id],textarea[id]').forEach(i=>{if(i.type==='file')return;if(i.type==='checkbox'||i.type==='radio'){if(i.checked!==i.defaultChecked)k[i.id]=i.checked}else if(i.value!==i.defaultValue)k[i.id]=i.value});return k}
+function repoeCampos(k){Object.keys(k).forEach(id=>{const i=document.getElementById(id);if(!i)return;if(typeof k[id]==='boolean')i.checked=k[id];else i.value=k[id]})}
 const CURSEL={};
 function tagCid(a){let last,first=a.find(m=>m.cid);first=first&&first.cid;a.forEach(m=>{if(m.cid)last=m.cid;else m.cid=last||first});return a}
 async function loadMsgs(){
@@ -1280,12 +1284,12 @@ async function loadMsgs(){
   HIST.sales=[];HIST.buys=[];dl.data.filter(d=>d.received_at).sort((a,b)=>Date.parse(b.received_at)-Date.parse(a.received_at)).forEach(d=>{const t=new Date(d.received_at),o=sel(d.seller_id===ME?d.buyer_id:d.seller_id);(d.seller_id===ME?HIST.sales:HIST.buys).push({d:String(t.getDate()).padStart(2,'0')+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+t.getFullYear(),who:o?o.n:'Utilizador',cid:String(d.card_id),estado:d.condition||'Near Mint',preco:Number(d.amount)})});
   const notifs=nt.data.filter(n=>n.kind!=='msg').map(n=>({id:n.id,k:n.kind,t:n.text,s:n.sub||'',conv:n.conv_id,unread:n.unread}));
   const sig=JSON.stringify([convs.map(c=>[c.id,c.unread,c.msgs.length,c.cur,c.items.map(i=>[i.key,i.deal&&i.deal.status,i.deal&&i.deal.amt,i.deal&&i.deal.track]),c.msgs.length&&c.msgs[c.msgs.length-1].ts]),notifs.map(n=>[n.id,n.unread])]);
-  const keep={};document.querySelectorAll('input[id],textarea[id]').forEach(i=>{if(i.type!=='file'&&i.value)keep[i.id]=i.value});
+  const keep=guardaCampos();
   const foc=document.activeElement&&document.activeElement.id;
   st.convs=convs;st.notifs=notifs;
   if(sig===lastSig)return;lastSig=sig;
   render();
-  Object.keys(keep).forEach(k=>{const i=document.getElementById(k);if(i&&!i.value)i.value=keep[k]});
+  repoeCampos(keep);
   if(foc){const f=document.getElementById(foc);if(f&&f.focus)f.focus()}
   const cur=st.thread&&convs.find(c=>c.id===st.thread);
   if(cur&&cur.unread&&route().p==='mensagens'&&!document.hidden)markReadLive(cur.id);
@@ -1296,7 +1300,7 @@ function markReadLive(id){const c=st.convs.find(x=>x.id===id),k=id+':'+(c?c.msgs
 ONL.clear();
 try{st.hideOn=localStorage.getItem('vc_hide_online')==='1'}catch(e){}
 let presCh=null,PSIG='';
-function softRender(){const keep={};document.querySelectorAll('input[id],textarea[id]').forEach(i=>{if(i.type!=='file'&&i.value)keep[i.id]=i.value});const foc=document.activeElement&&document.activeElement.id;render();Object.keys(keep).forEach(k=>{const i=document.getElementById(k);if(i&&!i.value)i.value=keep[k]});if(foc){const f=document.getElementById(foc);if(f&&f.focus)f.focus()}}
+function softRender(){const keep=guardaCampos();const foc=document.activeElement&&document.activeElement.id;render();repoeCampos(keep);if(foc){const f=document.getElementById(foc);if(f&&f.focus)f.focus()}}
 window.presSync=function(){
  if(!ME)return;
  try{localStorage.setItem('vc_hide_online',st.hideOn?'1':'0')}catch(e){}
@@ -1355,11 +1359,35 @@ async function rpcDeal(fn,args,okMsg){
 }
 window.reportCard=r=>{SB.from('card_reports').insert({set_name:r.set,card_number:String(r.num||'')}).then(()=>{})};
 async function liveObs(it){if(!it.sid)return;const {error}=await SB.from('stock').update({obs:it.obs}).eq('id',it.sid);if(error)toast(dbErr(error))}
+/* bloqueios e denúncias ficam guardados na base de dados; só avisamos que resultou depois de guardar */
+async function gravaBloqueio(sid){const {error}=await SB.from('blocks').insert({user_id:ME,blocked_id:sid});return error&&error.code!=='23505'?error:null}
+async function liveBlock(sid){
+ if(!st.logged){toast('Entra primeiro na tua conta.');return}
+ const n=sel(sid).n,err=await gravaBloqueio(sid);
+ if(err){toast('Não foi possível bloquear. Tenta outra vez.');return}
+ blockU(sid);render();toast('Bloqueaste '+n+'. Já não te pode enviar mensagens.');
+}
+async function liveUnblock(sid){
+ const n=sel(sid).n,{error}=await SB.from('blocks').delete().eq('user_id',ME).eq('blocked_id',sid);
+ if(error){toast('Não foi possível desbloquear. Tenta outra vez.');return}
+ st.blocked=st.blocked.filter(x=>x!==sid);render();toast('Desbloqueaste '+n);
+}
+async function liveReport(sid,mot,txt,btn){
+ const n=sel(sid).n,c=st.convs.find(x=>x.sid===sid&&/^[0-9a-f-]{36}$/.test(x.id));
+ if(btn)btn.disabled=true;
+ const {error}=await SB.from('conversation_reports').insert({conv_id:c?c.id:null,reporter_id:ME,reported_id:sid,reason:mot,note:txt||null});
+ if(error){if(btn)btn.disabled=false;const e=document.getElementById('rerr');if(e)e.textContent='Não foi possível enviar a denúncia. Tenta outra vez.';return}
+ const err=await gravaBloqueio(sid);st.rep=null;
+ if(err){render();toast('Denúncia enviada, mas não foi possível bloquear '+n+'. Usa o botão Bloquear.');return}
+ blockU(sid);render();toast('Denúncia enviada. Bloqueaste '+n+'.');
+}
 function liveAct(d){
  const g=i=>(document.getElementById(i)||{}).value;
  const cv=()=>st.convs.find(x=>x.id===d.id),it=()=>{const c=cv();return c&&c.items[c.cur]};
  const num=i=>parseFloat(String(g(i)).replace(',','.'));
  switch(d.act){
+  case'block':liveBlock(d.sid);return true;
+  case'unblock':liveUnblock(d.sid);return true;
   case'ask':openChatLive(d,true);return true;
   case'askc':openChatLive(d,false);return true;
   case'ccard':{const c=cv();if(c){c.cur=+d.i;CURSEL[c.id]=c.items[c.cur].key;render()}return true}
@@ -1712,7 +1740,7 @@ document.addEventListener('submit',e=>{
   sendContact();return}
  if(f.dataset.form==='homeq'){st.q=document.getElementById('hq').value;st.game='Todas';st.shown=PAGE;location.hash='#sala';return}
  if(f.dataset.form==='perfil'){saveProfile();return}
- if(f.dataset.form==='report'){const m=f.querySelector('input[name=rmot]:checked');if(!m){document.getElementById('rerr').textContent='Escolhe um motivo.';return}const sid=st.rep,n=sel(sid).n;addReport({sid,by:sel(ME).n,at:'agora',mot:m.value,txt:document.getElementById('rtx').value.trim(),conv:st.convs.filter(c=>c.sid===sid).flatMap(c=>c.msgs.map(x=>({eu:x.eu,t:x.t})))});blockU(sid);st.rep=null;render();toast('Denúncia enviada. Bloqueaste '+n+'.');return}
+ if(f.dataset.form==='report'){const m=f.querySelector('input[name=rmot]:checked');if(!m){document.getElementById('rerr').textContent='Escolhe um motivo.';return}const sid=st.rep,n=sel(sid).n;if(typeof liveReport==='function'){liveReport(sid,m.value,document.getElementById('rtx').value.trim(),f.querySelector('button.pri'));return}addReport({sid,by:sel(ME).n,at:'agora',mot:m.value,txt:document.getElementById('rtx').value.trim(),conv:st.convs.filter(c=>c.sid===sid).flatMap(c=>c.msgs.map(x=>({eu:x.eu,t:x.t})))});blockU(sid);st.rep=null;render();toast('Denúncia enviada. Bloqueaste '+n+'.');return}
  
  if(f.dataset.form==='upgrade'){doUpgrade(f.dataset.k||'ven');return}
  if(f.dataset.form==='login'){doLogin();return}
