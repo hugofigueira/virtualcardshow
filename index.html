@@ -848,7 +848,9 @@ function setFrom(txt,lg){
  else if(c.length>1){const f=c.filter(s=>s.endsWith('(EN)'));if(f.length)c=f}
  return c.length?c[0]:null}
 function estadoFrom(txt){const t=nz(txt)||'nm',m={nm:0,'near mint':0,mint:0,ex:1,excellent:1,excelente:1,lp:2,'lightly played':2,'light played':2,good:2,pl:3,played:3,poor:3}[t];return m==null?null:ESTADOS[m][0]}
-const newRow=o=>Object.assign({id:'d'+DUID++,set:'',orig:'',num:'',estado:'Near Mint',qtd:1,preco:'',img:'',nome:'',rar:'',busca:''},o);
+const newRow=o=>{const r=Object.assign({id:'d'+DUID++,set:'',orig:'',num:'',estado:'Near Mint',qtd:1,preco:'',img:'',nome:'',rar:'',busca:''},o);r.num=numJunto(r.set,r.num);return r};
+/* número escrito sem a barra: 020707 é 0207/07 nos Gem Pack, 012165 é 012/165 nos outros sets */
+const numJunto=(set,n)=>/^\d{6}$/.test(n)&&SETINFO[set]?n.slice(0,/^CBB/.test(SETINFO[set].code)?4:3):n;
 const cleanNum=n=>String(n||'').replace(/^'/,'').replace(/\s+/g,'').toUpperCase();
 /* 3, 003 e 003/165 são o mesmo número */
 const numKey=n=>cleanNum(n).replace(/^DPBP#?/,'').split('/')[0].replace(/^([A-Z]*)0+(?=\d)/,'$1');
@@ -878,6 +880,7 @@ async function tcgCard(set,num){
  if(a||b)return{num:(a&&a.num)||'',nome:(a&&a.nome)||(b&&b.nome)||'',rar:(a&&a.rar)||(b&&b.rar)||'',img:(a&&a.img)||(b&&b.img)||''};
  if(err)throw err;return i.ref?null:{manual:1}}
 async function fillRow(r){
+ r.num=numJunto(r.set,r.num);
  const c=rowCard(r);if(c){r.nome=c.n;r.rar=c.r||'';r.img=r.img||c.img||'';r.busca='ok';return}
  if(!r.set||!r.num){r.busca='';return}
  r.busca='a';refreshDraft();
