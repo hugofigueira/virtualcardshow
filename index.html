@@ -1247,6 +1247,9 @@ function sysText(m,dl){
  if(k==='ship')return me?'Envio confirmado'+(v?' · CTT '+v:''):'O vendedor enviou a carta'+(v?' · CTT '+v:'');
  return m.body;
 }
+/* o que a pessoa já escreveu ou marcou não se perde quando chega uma mensagem ou alguém entra no site */
+function guardaCampos(){const k={};document.querySelectorAll('input[id],textarea[id]').forEach(i=>{if(i.type==='file')return;if(i.type==='checkbox'||i.type==='radio'){if(i.checked!==i.defaultChecked)k[i.id]=i.checked}else if(i.value!==i.defaultValue)k[i.id]=i.value});return k}
+function repoeCampos(k){Object.keys(k).forEach(id=>{const i=document.getElementById(id);if(!i)return;if(typeof k[id]==='boolean')i.checked=k[id];else i.value=k[id]})}
 const CURSEL={};
 function tagCid(a){let last,first=a.find(m=>m.cid);first=first&&first.cid;a.forEach(m=>{if(m.cid)last=m.cid;else m.cid=last||first});return a}
 async function loadMsgs(){
@@ -1279,12 +1282,12 @@ async function loadMsgs(){
   HIST.sales=[];HIST.buys=[];dl.data.filter(d=>d.received_at).sort((a,b)=>Date.parse(b.received_at)-Date.parse(a.received_at)).forEach(d=>{const t=new Date(d.received_at),o=sel(d.seller_id===ME?d.buyer_id:d.seller_id);(d.seller_id===ME?HIST.sales:HIST.buys).push({d:String(t.getDate()).padStart(2,'0')+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+t.getFullYear(),who:o?o.n:'Utilizador',cid:String(d.card_id),estado:d.condition||'Near Mint',preco:Number(d.amount)})});
   const notifs=nt.data.filter(n=>n.kind!=='msg').map(n=>({id:n.id,k:n.kind,t:n.text,s:n.sub||'',conv:n.conv_id,unread:n.unread}));
   const sig=JSON.stringify([convs.map(c=>[c.id,c.unread,c.msgs.length,c.cur,c.items.map(i=>[i.key,i.deal&&i.deal.status,i.deal&&i.deal.amt,i.deal&&i.deal.track]),c.msgs.length&&c.msgs[c.msgs.length-1].ts]),notifs.map(n=>[n.id,n.unread])]);
-  const keep={};document.querySelectorAll('input[id],textarea[id]').forEach(i=>{if(i.type!=='file'&&i.value)keep[i.id]=i.value});
+  const keep=guardaCampos();
   const foc=document.activeElement&&document.activeElement.id;
   st.convs=convs;st.notifs=notifs;
   if(sig===lastSig)return;lastSig=sig;
   render();
-  Object.keys(keep).forEach(k=>{const i=document.getElementById(k);if(i&&!i.value)i.value=keep[k]});
+  repoeCampos(keep);
   if(foc){const f=document.getElementById(foc);if(f&&f.focus)f.focus()}
   const cur=st.thread&&convs.find(c=>c.id===st.thread);
   if(cur&&cur.unread&&route().p==='mensagens'&&!document.hidden)markReadLive(cur.id);
@@ -1295,7 +1298,7 @@ function markReadLive(id){const c=st.convs.find(x=>x.id===id),k=id+':'+(c?c.msgs
 ONL.clear();
 try{st.hideOn=localStorage.getItem('vc_hide_online')==='1'}catch(e){}
 let presCh=null,PSIG='';
-function softRender(){const keep={};document.querySelectorAll('input[id],textarea[id]').forEach(i=>{if(i.type!=='file'&&i.value)keep[i.id]=i.value});const foc=document.activeElement&&document.activeElement.id;render();Object.keys(keep).forEach(k=>{const i=document.getElementById(k);if(i&&!i.value)i.value=keep[k]});if(foc){const f=document.getElementById(foc);if(f&&f.focus)f.focus()}}
+function softRender(){const keep=guardaCampos();const foc=document.activeElement&&document.activeElement.id;render();repoeCampos(keep);if(foc){const f=document.getElementById(foc);if(f&&f.focus)f.focus()}}
 window.presSync=function(){
  if(!ME)return;
  try{localStorage.setItem('vc_hide_online',st.hideOn?'1':'0')}catch(e){}
