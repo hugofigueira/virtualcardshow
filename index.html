@@ -307,7 +307,7 @@ section>h2:not(.mgh)::after{content:'';display:block;width:56px;height:4px;borde
 </style>
 <header class="hdr" id="hdr"></header>
 <main id="app"></main><footer id="ftr"></footer>
-<div class="glwa" aria-hidden="true"><i></i></div><div class="glwb" aria-hidden="true"><i></i></div>
+<div class="glwa" aria-hidden="true"><i style="animation-delay:-${((performance.now()/1000)%20).toFixed(2)}s"></i></div><div class="glwb" aria-hidden="true"><i style="animation-delay:-${((performance.now()/1000)%20).toFixed(2)}s"></i></div>
 <div id="toast" role="status" hidden></div>
 <script src="vendor/supabase.js"></script>
 <script>
