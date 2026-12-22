@@ -1,6 +1,6 @@
 # Dados das cartas asiáticas
 
-Um ficheiro por idioma: `{código do set: cartas}`. Cada carta: `número: [número impresso, nome, raridade, foto]`. `~` é o início do endereço das fotos (`FOTOJP` no `index.html`).
+Um ficheiro por idioma: `{código do set: cartas}`. Cada carta: `número: [número impresso, nome, raridade, foto]`. `~` é o início do endereço das fotos (`FOTOJP` no `index.html`). `^` são as fotos guardadas em `fotos/` (`FOTOS`).
 
 - `jp.json`: a partir de [type-null/PTCG-database](https://github.com/type-null/PTCG-database) (MIT), com raridades em falta completadas pela [TCGdex](https://github.com/tcgdex/cards-database) (MIT).
 - `cn.json` (chinês simplificado): a partir de [zsjy947/PTCG-card-data](https://github.com/zsjy947/PTCG-card-data) (CC0).
