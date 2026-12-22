@@ -1029,7 +1029,7 @@ async function loadAll(){
  const my=++loadSeq;
  try{
   const [ps,cs,ss,bnd]=await Promise.all([
-   fetchAll('profiles','id,name,district,city,table_code,cert,bio,hand_delivery,shipping,notify_messages,notify_news,table_open,avatar_url,banner_url,featured_cards,dealer'),
+   fetchAll('profiles','id,name,district,city,table_code,cert,bio,hand_delivery,shipping,notify_messages,notify_news,table_open,avatar_url,banner_url,featured_cards,dealer,trades'),
    fetchAll('cards','id,game,set_name,number,name,rarity,image_url'),
    fetchAll('stock','id,user_id,card_id,condition,qty,price,binder_id,obs'),fetchAll('binders','id,user_id,name,color')]);
   let fv=[],bl=[];
@@ -1354,11 +1354,35 @@ async function rpcDeal(fn,args,okMsg){
 }
 window.reportCard=r=>{SB.from('card_reports').insert({set_name:r.set,card_number:String(r.num||'')}).then(()=>{})};
 async function liveObs(it){if(!it.sid)return;const {error}=await SB.from('stock').update({obs:it.obs}).eq('id',it.sid);if(error)toast(dbErr(error))}
+/* bloqueios e denúncias ficam guardados na base de dados; só avisamos que resultou depois de guardar */
+async function gravaBloqueio(sid){const {error}=await SB.from('blocks').insert({user_id:ME,blocked_id:sid});return error&&error.code!=='23505'?error:null}
+async function liveBlock(sid){
+ if(!st.logged){toast('Entra primeiro na tua conta.');return}
+ const n=sel(sid).n,err=await gravaBloqueio(sid);
+ if(err){toast('Não foi possível bloquear. Tenta outra vez.');return}
+ blockU(sid);render();toast('Bloqueaste '+n+'. Já não te pode enviar mensagens.');
+}
+async function liveUnblock(sid){
+ const n=sel(sid).n,{error}=await SB.from('blocks').delete().eq('user_id',ME).eq('blocked_id',sid);
+ if(error){toast('Não foi possível desbloquear. Tenta outra vez.');return}
+ st.blocked=st.blocked.filter(x=>x!==sid);render();toast('Desbloqueaste '+n);
+}
+async function liveReport(sid,mot,txt,btn){
+ const n=sel(sid).n,c=st.convs.find(x=>x.sid===sid&&/^[0-9a-f-]{36}$/.test(x.id));
+ if(btn)btn.disabled=true;
+ const {error}=await SB.from('conversation_reports').insert({conv_id:c?c.id:null,reporter_id:ME,reported_id:sid,reason:mot,note:txt||null});
+ if(error){if(btn)btn.disabled=false;const e=document.getElementById('rerr');if(e)e.textContent='Não foi possível enviar a denúncia. Tenta outra vez.';return}
+ const err=await gravaBloqueio(sid);st.rep=null;
+ if(err){render();toast('Denúncia enviada, mas não foi possível bloquear '+n+'. Usa o botão Bloquear.');return}
+ blockU(sid);render();toast('Denúncia enviada. Bloqueaste '+n+'.');
+}
 function liveAct(d){
  const g=i=>(document.getElementById(i)||{}).value;
  const cv=()=>st.convs.find(x=>x.id===d.id),it=()=>{const c=cv();return c&&c.items[c.cur]};
  const num=i=>parseFloat(String(g(i)).replace(',','.'));
  switch(d.act){
+  case'block':liveBlock(d.sid);return true;
+  case'unblock':liveUnblock(d.sid);return true;
   case'ask':openChatLive(d,true);return true;
   case'askc':openChatLive(d,false);return true;
   case'ccard':{const c=cv();if(c){c.cur=+d.i;CURSEL[c.id]=c.items[c.cur].key;render()}return true}
@@ -1711,7 +1735,7 @@ document.addEventListener('submit',e=>{
   sendContact();return}
  if(f.dataset.form==='homeq'){st.q=document.getElementById('hq').value;st.game='Todas';st.shown=PAGE;location.hash='#sala';return}
  if(f.dataset.form==='perfil'){saveProfile();return}
- if(f.dataset.form==='report'){const m=f.querySelector('input[name=rmot]:checked');if(!m){document.getElementById('rerr').textContent='Escolhe um motivo.';return}const sid=st.rep,n=sel(sid).n;addReport({sid,by:sel(ME).n,at:'agora',mot:m.value,txt:document.getElementById('rtx').value.trim(),conv:st.convs.filter(c=>c.sid===sid).flatMap(c=>c.msgs.map(x=>({eu:x.eu,t:x.t})))});blockU(sid);st.rep=null;render();toast('Denúncia enviada. Bloqueaste '+n+'.');return}
+ if(f.dataset.form==='report'){const m=f.querySelector('input[name=rmot]:checked');if(!m){document.getElementById('rerr').textContent='Escolhe um motivo.';return}const sid=st.rep,n=sel(sid).n;if(typeof liveReport==='function'){liveReport(sid,m.value,document.getElementById('rtx').value.trim(),f.querySelector('button.pri'));return}addReport({sid,by:sel(ME).n,at:'agora',mot:m.value,txt:document.getElementById('rtx').value.trim(),conv:st.convs.filter(c=>c.sid===sid).flatMap(c=>c.msgs.map(x=>({eu:x.eu,t:x.t})))});blockU(sid);st.rep=null;render();toast('Denúncia enviada. Bloqueaste '+n+'.');return}
  
  if(f.dataset.form==='upgrade'){doUpgrade(f.dataset.k||'ven');return}
  if(f.dataset.form==='login'){doLogin();return}
