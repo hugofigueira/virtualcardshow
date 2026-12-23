@@ -15,6 +15,8 @@ def origem(p):
     u = ORIGEM[p[0]] + p[1:] if p[0] in ORIGEM else p
     return u + '/high.webp' if p[0] == '+' else u
 def ler(u, tentativas=3):
+    if u.startswith(ORIGEM['^']):  # as nossas estão no repositório
+        with open('cartas/fotos/' + u[len(ORIGEM['^']):], 'rb') as h: return h.read()
     for i in range(tentativas):
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'card-photos/1.0'}), timeout=30) as r:
