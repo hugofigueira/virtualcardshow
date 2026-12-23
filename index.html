@@ -31,7 +31,7 @@ button{cursor:pointer}
 .pill{background:rgba(56,232,255,.16);color:#8FF1FF}
 .chip[data-act=fonly][aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--ink)}
 .tg>.tile:nth-child(3n+1):hover{border-color:var(--pink)}.tg>.tile:nth-child(3n+2):hover{border-color:var(--cyan)}.tg>.tile:nth-child(3n):hover{border-color:var(--lime)}
-.card:hover{border-color:rgba(255,79,216,.6)}
+.card:not(:where(#pp .card:not(a,button))):hover{border-color:rgba(255,79,216,.6)}
 .ctag{background:rgba(255,79,216,.22);color:#FFC2F4}
 .tile.hit .ctag{background:var(--ink);color:var(--lime)}
 .field:focus{border-color:var(--cyan)}
@@ -145,7 +145,7 @@ main{padding:48px max(24px,5vw) 96px;display:flex;flex-direction:column;gap:48px
 .mrow{flex-direction:row!important;align-items:center;gap:16px!important;padding:12px 18px!important;text-align:left;font:inherit;color:inherit;cursor:pointer;flex-wrap:wrap}
 .addgrid{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch}.aou{align-self:center;font:600 14px var(--display);color:var(--mute);text-transform:lowercase;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}@media (max-width:860px){.addgrid{grid-template-columns:1fr}.aou{justify-self:center}}.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px}.qf .w2{grid-column:1/-1}
 .dz{border-style:dashed!important;align-items:flex-start;justify-content:center}.dzi{width:52px;height:52px;border-radius:16px;background:rgba(215,255,62,.14);color:var(--lime);display:flex;align-items:center;justify-content:center}#addbox.drag .dz{border-color:var(--lime)!important;background:rgba(215,255,62,.06)}
-.ptabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line)}.ptabs [role=tab]{min-height:48px;padding:0 20px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--mute);font:600 15px var(--body);display:flex;align-items:center;gap:8px;margin-bottom:-1px}.ptabs [role=tab]:hover{color:var(--text)}.ptabs [role=tab][aria-selected=true]{color:var(--text);border-bottom-color:var(--lime)}.pcount{font-size:12px;border-radius:99px;padding:2px 8px;background:rgba(255,255,255,.12)}.dash .card:hover,.negs>.card:hover{transform:none;border-color:var(--line)}.srow{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.srow:last-child{border-bottom:0}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line)}.ptabs [role=tab]{min-height:48px;padding:0 20px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--mute);font:600 15px var(--body);display:flex;align-items:center;gap:8px;margin-bottom:-1px}.ptabs [role=tab]:hover{color:var(--text)}.ptabs [role=tab][aria-selected=true]{color:var(--text);border-bottom-color:var(--lime)}.pcount{font-size:12px;border-radius:99px;padding:2px 8px;background:rgba(255,255,255,.12)}.dash :is(a,button).card:hover{transform:none;border-color:var(--line)}.srow{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.srow:last-child{border-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{min-height:44px;padding:0 20px;border-radius:99px;border:2px solid var(--line);background:transparent;font-weight:600}
 .chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
@@ -189,7 +189,7 @@ body{background:var(--bg)}
 .strip{overflow:hidden;white-space:nowrap;background:var(--lime);color:var(--ink);padding:16px 0;margin:16px 0;rotate:-1.2deg;border-radius:6px}
 .strip div{display:inline-block;animation:slide 24s linear infinite;font:700 22px var(--display)}
 .shine{position:relative;overflow:hidden}
-.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:rgba(215,255,62,.6)}
+.card{transition:transform .2s,border-color .2s}.card:not(:where(#pp .card:not(a,button))):hover{transform:translateY(-4px);border-color:rgba(215,255,62,.6)}
 .plan.dealp{border-color:#FFC857!important}.plan{position:relative;display:flex;flex-direction:column;gap:18px;padding:40px 36px;border-radius:28px;border:2px solid var(--line);color:#fff}
 .sr{position:absolute;left:-9999px}
 .cmp{width:100%;min-width:560px;border-collapse:collapse}
@@ -850,7 +850,7 @@ ${me.cert?featHTML(me):featLock(me)}
  <p class="note" style="margin:0">Sem comissão por venda. <a href="#planos">Comparar planos</a></p>
  <div class="chips" role="group" aria-label="Mudar de plano (teste)" style="align-items:center"><span class="note" style="font-weight:600">Mudar de plano (teste)</span>${['col','ven','dea'].map(k=>`<button class="chip" aria-pressed="${pk===k}" data-act="asplan" data-v="${k}">${PLN[k].n}</button>`).join('')}</div></div>`;
  const binders=`<div style="display:flex;flex-direction:column;gap:24px">${bindSec(me)}</div>`;
- const neg=`<div class="negs" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:20px;align-items:start">${dealCard('buys')}${dealCard('sales')}</div>`;
+ const neg=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:20px;align-items:start">${dealCard('buys')}${dealCard('sales')}</div>`;
  const body={resumo,neg,stock,binders,mesa,plano}[tab];
  return `<section style="display:flex;flex-direction:column;gap:28px">${head}<div id="pp" role="tabpanel" aria-labelledby="pt-${tab}" tabindex="0" style="outline:none">${body}</div></section>`}
 
