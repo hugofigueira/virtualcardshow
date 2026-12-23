@@ -155,6 +155,7 @@ svg.pm:not(.ic){fill:currentColor}
 
 .rrep{border:1px solid rgba(255,200,87,.45);background:rgba(255,200,87,.08);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
 .rrep b{font-weight:600;color:var(--gold)}
+.rrep.done{border-color:var(--line);background:rgba(255,255,255,.04)}.rrep.done b{color:var(--txt)}
 
 /* lists */
 ul.ls{list-style:none;margin:0;padding:0}
@@ -524,7 +525,7 @@ function reviewsHTML(){
  const who=(id,n)=>`<a class="lnk" href="#utilizador-${esc(id)}">${esc(n)}</a>`,cnt={todas:R.total,baixas:R.low,escondidas:R.hidden,reportadas:R.reported}[st.vf];
  const none={todas:'Ainda não há avaliações. Aparecem aqui quando um comprador receber a carta e avaliar o vendedor.',baixas:'Nenhuma avaliação com 1 ou 2 estrelas.',escondidas:'Nenhuma avaliação escondida.',reportadas:'Nenhuma avaliação reportada por rever.'}[st.vf];
  /* denúncia feita pelo vendedor: fica aberta até se decidir */
- const rep=r=>!r.report?'':r.report.status==='aberto'?`<div class="rrep"><p><b>${esc(r.seller)} reportou:</b> ${esc(r.report.reason)}</p><p class="body">${esc(r.report.body)}</p><p class="meta">${ago(r.report.created_at)}</p></div>`:`<p class="meta">Reportada por ${esc(r.seller)}. ${r.report.status==='ocultada'?'Escondida':'Mantida no site'} a ${day(r.report.decided_at)}.</p>`;
+ const rep=r=>{const p=r.report;return p?`<div class="rrep${p.status==='aberto'?'':' done'}"><p><b>${esc(r.seller)} reportou:</b> ${esc(p.reason)}</p><p class="body">${esc(p.body)}</p><p class="meta">${ago(p.created_at)}${p.status==='aberto'?'':` · ${p.status==='ocultada'?'Escondida':'Mantida no site'} a ${day(p.decided_at)}`}</p></div>`:''};
  const acts=r=>r.report&&r.report.status==='aberto'?`<button class="btn sm" data-revd="${r.id}" data-hide="1" aria-label="Esconder avaliação de ${esc(r.buyer)} a ${esc(r.seller)}">Esconder avaliação</button><button class="btn sm" data-revd="${r.id}" data-hide="0" aria-label="Manter no site a avaliação de ${esc(r.buyer)} a ${esc(r.seller)}">Manter no site</button>`:`<button class="btn sm" data-rev="${r.id}" aria-label="${r.hidden?'Voltar a mostrar':'Esconder'} a avaliação de ${esc(r.buyer)} a ${esc(r.seller)}">${r.hidden?'Voltar a mostrar':'Esconder'}</button>`;
  return h+tabs([...(R.reported==null?[]:[['reportadas','Reportadas',R.reported]]),['todas','Todas',R.total],['baixas','1 ou 2 estrelas',R.low],['escondidas','Escondidas',R.hidden]],st.vf,'vf','Filtrar avaliações')+
  (R.total&&R.avg!=null&&st.vf==='todas'?`<p class="note" style="margin-bottom:12px">Média das avaliações visíveis: <b style="color:var(--txt)">${Number(R.avg).toFixed(1).replace('.',',')}</b> em 5.</p>`:'')+
