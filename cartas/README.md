@@ -1,9 +1,10 @@
-# Dados das cartas asiáticas
+# Dados das cartas
 
-Um ficheiro por idioma: `{código do set: cartas}`. Cada carta: `número: [número impresso, nome, raridade, foto]`. `~` é o início do endereço das fotos (`FOTOJP` no `index.html`). `^` são as fotos guardadas em `fotos/` (`FOTOS`).
+Um ficheiro por idioma: `{código do set: cartas}`. Cada carta: `número: [número impresso, nome, raridade, foto]`. `~` é o início do endereço das fotos (`FOTOJP` no `index.html`). `^` são as fotos guardadas em `fotos/` (`FOTOS`), `+` as da TCGdex e `*` as do CardTrader (ver `fotoDe`).
 
 - `jp.json`: a partir de [type-null/PTCG-database](https://github.com/type-null/PTCG-database) (MIT), com raridades em falta completadas pela [TCGdex](https://github.com/tcgdex/cards-database) (MIT).
-- `cn.json` (chinês simplificado): a partir de [zsjy947/PTCG-card-data](https://github.com/zsjy947/PTCG-card-data) (CC0).
+- `cn.json` (chinês simplificado): a partir de [zsjy947/PTCG-card-data](https://github.com/zsjy947/PTCG-card-data) (CC0). Fotos do CardTrader.
+- `en.json`: nomes, números e fotos da [TCGdex](https://github.com/tcgdex/cards-database) (MIT); fotos em falta do CardTrader. A raridade vem da TCGdex quando a carta é adicionada.
 
 Os dados foram convertidos em 2026-12-21. Os nomes ingleses das cartas japonesas foram gerados a partir do número da Pokédex e do nome original; quando não foi possível, fica o nome original.
 
