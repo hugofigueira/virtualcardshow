@@ -38,4 +38,4 @@ jobs:
           if ! grep -qx tudo tools/fotos/pedido.txt; then echo "Teste, sem envio"; exit 0; fi
           npx --yes wrangler@4 pages project create "$P" --production-branch main || true
           npx --yes wrangler@4 pages deploy fotos-out --project-name "$P" --branch main --commit-dirty=true
-          curl -sf "https://$P.pages.dev/falhas.json" > /dev/null && echo "::notice title=site $P::no ar"
+          curl -sf --retry 10 --retry-all-errors --retry-delay 15 "https://$P.pages.dev/falhas.json" > /dev/null && echo "::notice title=site $P::no ar"
