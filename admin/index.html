@@ -101,6 +101,10 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .title h1{font:600 22px var(--display)}
 .title p{color:var(--mute);margin-top:2px}
 
+.onl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;background:var(--s1);font-variant-numeric:tabular-nums}
+.title .onl{margin:0;color:var(--mute)}.onl b{color:var(--txt);font-weight:600}
+.onl .dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}.onl .dot.on{background:var(--lime)}
+
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .c2{grid-column:span 2}
@@ -360,12 +364,16 @@ function bars(rows){const m=Math.max(1,...rows.map(r=>r.v));return `<div class="
 function stat(label,val,foot){return `<section class="card stat"><div class="ch"><h2 class="lab" style="font-weight:400">${label}</h2></div><p class="val">${val}</p><div class="foot">${foot}</div></section>`}
 const PRICE={ven:4.99,dea:9.99};
 function todo(icon,color,label,n,view,sf='',attr='sf'){const inner=`<span class="ico" style="color:${color}">${ic(icon)}</span><span>${label}</span><b class="num">${n}</b>`;return `<li>${view?`<a class="tl" href="#${view}" ${sf?`data-${attr}="${sf}"`:''}>${inner}</a>`:`<div class="tl">${inner}</div>`}</li>`}
+function onlineHTML(){const o=st.online;if(!o)return '';const t=o.registados+o.visitantes;
+ return `<p class="onl" id="onl"><span class="dot${t?' on':''}" aria-hidden="true"></span><b>${t} online agora</b><span>${pl(o.registados,'registado','registados')}, ${pl(o.visitantes,'visitante','visitantes')}</span></p>`}
+/* a contagem atualiza-se sozinha, sem redesenhar a página */
+setInterval(async()=>{if(!st.user||st.view!=='painel'||document.hidden)return;try{st.online=await rpc('admin_online')}catch(e){return}const e=document.getElementById('onl');if(e)e.outerHTML=onlineHTML()},30000);
 function painelHTML(){
  const s=st.stats;if(!s)return '<p class="cd">A carregar…</p>';
  const paying=s.pay_ven+s.pay_dea,mrr=s.pay_ven*4.99+s.pay_dea*9.99;
  const rows=st.series,tot=rows.reduce((a,r)=>a+r.signups,0);
  const planParts=[{l:'Colecionador',v:s.col,c:'#A9A8D0'},{l:'Vendedor',v:Math.max(0,s.ven),c:'#38E8FF'},{l:'Dealer',v:s.dea,c:'#FFC857'}];
- return `<div class="title"><div><h1 tabindex="-1">Dashboard</h1><p>Resumo do Virtual Cardshow em tempo real.</p></div></div>
+ return `<div class="title"><div><h1 tabindex="-1">Dashboard</h1><p>Resumo do Virtual Cardshow em tempo real.</p></div>${onlineHTML()}</div>
  <div class="grid">
  ${stat('Utilizadores',s.users,delta(s.new7,s.new_prev7,'novos vs semana anterior'))}
  ${stat('Subscritores a pagar',paying,`<span>${eur(mrr)}/mês bruto (com IVA)</span>`)}
@@ -601,7 +609,7 @@ function paint(toTop){
 let tT;function toast(m){const t=document.getElementById('toast');t.textContent=m;clearTimeout(tT);tT=setTimeout(()=>t.textContent='',5000)}
 const rpc=async(n,a)=>{const {data,error}=await SB.rpc(n,a);if(error)throw error;return data};
 const LOAD={
- painel:async()=>{const [a,b,c]=await Promise.all([rpc('admin_series',{p_days:st.days}),rpc('admin_users',{p_limit:6}),rpc('admin_contacts')]);return ()=>{st.series=a||[];st.recent=b?b.rows:[];st.contacts=c||[]}},
+ painel:async()=>{const [a,b,c,o]=await Promise.all([rpc('admin_series',{p_days:st.days}),rpc('admin_users',{p_limit:6}),rpc('admin_contacts'),rpc('admin_online').catch(()=>null)]);return ()=>{st.online=o;st.series=a||[];st.recent=b?b.rows:[];st.contacts=c||[]}},
  contactos:async()=>{const c=await rpc('admin_contacts');return ()=>{st.contacts=c||[]}},
  denuncias:async()=>{const r=await rpc('admin_reports');return ()=>{st.reports=r||[]}},
  cartas:async()=>{const r=await rpc('admin_card_reports');return ()=>{st.cards=r||[]}},
@@ -677,7 +685,7 @@ function navOpen(v){document.body.classList.toggle('nav-open',v);const m=documen
 root.addEventListener('click',async e=>{
  const t=e.target.closest('button,a');if(!t)return;
  const d=t.dataset;
- if(t.id==='out'){await SB.auth.signOut();Object.assign(st,{user:null,stats:null,reports:null,users:null,person:null,subs:null,fin:null,revs:null,cards:null,log:null,contacts:[],recent:[],conv:{},err:''});paint();return}
+ if(t.id==='out'){await SB.auth.signOut();Object.assign(st,{user:null,stats:null,reports:null,users:null,person:null,subs:null,fin:null,revs:null,online:null,cards:null,log:null,contacts:[],recent:[],conv:{},err:''});paint();return}
  if(t.id==='rf'||t.id==='again'){st.fail='';await refresh();if(!st.fail)toast('Dados atualizados.');return}
  if(t.id==='mn'){navOpen(!document.body.classList.contains('nav-open'));return}
  if(t.id==='mx'){navOpen(false);return}

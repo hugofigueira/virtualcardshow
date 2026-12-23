@@ -967,7 +967,7 @@ const FAQ=[['O que é o Virtual Cardshow?','É um cardshow online dedicado ao Po
 const INFO={
 sobre:['Sobre o Virtual Cardshow',``],
 termos:['Termos de utilização',`<p class="note"><b>Versão provisória</b>, em revisão antes do lançamento.</p><h2>1. O serviço</h2><p>O Virtual Cardshow é uma plataforma onde utilizadores mostram cartas de Pokémon TCG e falam entre si. Não somos parte nos negócios entre utilizadores, não processamos pagamentos nem envios e não garantimos a qualidade, autenticidade ou entrega das cartas.</p><h2>2. Conta</h2><p>Tens de dar informação verdadeira e manter a tua palavra-passe segura. O nome de utilizador é único. És responsável pela atividade da tua conta.</p><h2>3. Conduta</h2><p>Não é permitido burlar, assediar, publicar conteúdo ilegal ou enganoso, vender produtos que não sejam cartas de Pokémon TCG ou fazer-se passar por outra pessoa. Podemos suspender ou remover contas que violem estas regras, incluindo após denúncias de outros utilizadores.</p><h2>4. Planos e pagamento</h2><p>A conta de colecionador é grátis, com limite de 30 cartas (150 no plano Vendedor e sem limite no plano Dealer). Os planos Vendedor (4,99€ por mês) e Dealer (9,99€ por mês) podem ser cancelados a qualquer momento. Não cobramos comissões sobre vendas.</p><h2>5. Responsabilidade</h2><p>O serviço é fornecido como está, durante a fase de testes. Na medida permitida pela lei, não respondemos por prejuízos resultantes de negócios entre utilizadores.</p><h2>6. Alterações e lei aplicável</h2><p>Podemos atualizar estes termos e avisaremos de alterações relevantes. Aplica-se a lei portuguesa.</p>`],
-privacidade:['Política de privacidade',`<p class="note"><b>Versão provisória</b>, em revisão antes do lançamento.</p><h2>Que dados recolhemos</h2><ul><li>Email e palavra-passe (guardada de forma cifrada) para criar a conta.</li><li>Nome de utilizador, distrito e cidade, que aparecem na tua mesa.</li><li>Cartas, preços, descrição, fotos de perfil e capa que escolhes publicar.</li><li>Mensagens trocadas com outros utilizadores, quando o chat estiver ativo.</li></ul><h2>Para que usamos</h2><p>Para manter a tua conta, mostrar a tua mesa, ordenar mesas por proximidade, enviar avisos que ativares e proteger a comunidade (denúncias e bloqueios). Não vendemos os teus dados.</p><h2>Onde ficam</h2><p>Os dados são guardados num fornecedor de base de dados na União Europeia, que atua como nosso subcontratante.</p><h2>Os teus direitos</h2><p>Podes pedir acesso, correção ou apagamento dos teus dados e retirar consentimentos, ao abrigo do RGPD. Podes também apresentar reclamação à CNPD. O contacto para exercer estes direitos será indicado aqui antes do lançamento.</p><h2>Cookies</h2><p>Usamos apenas armazenamento essencial para manter a tua sessão iniciada.</p>`]};
+privacidade:['Política de privacidade',`<p class="note"><b>Versão provisória</b>, em revisão antes do lançamento.</p><h2>Que dados recolhemos</h2><ul><li>Email e palavra-passe (guardada de forma cifrada) para criar a conta.</li><li>Nome de utilizador, distrito e cidade, que aparecem na tua mesa.</li><li>Cartas, preços, descrição, fotos de perfil e capa que escolhes publicar.</li><li>Mensagens trocadas com outros utilizadores, quando o chat estiver ativo.</li><li>Quantas pessoas estão no site em cada momento. É só uma contagem, sem IP nem páginas vistas, apagada ao fim de cerca de 10 minutos.</li></ul><h2>Para que usamos</h2><p>Para manter a tua conta, mostrar a tua mesa, ordenar mesas por proximidade, enviar avisos que ativares e proteger a comunidade (denúncias e bloqueios). Não vendemos os teus dados.</p><h2>Onde ficam</h2><p>Os dados são guardados num fornecedor de base de dados na União Europeia, que atua como nosso subcontratante.</p><h2>Os teus direitos</h2><p>Podes pedir acesso, correção ou apagamento dos teus dados e retirar consentimentos, ao abrigo do RGPD. Podes também apresentar reclamação à CNPD. O contacto para exercer estes direitos será indicado aqui antes do lançamento.</p><h2>Cookies</h2><p>Usamos apenas armazenamento essencial para manter a tua sessão iniciada.</p>`]};
 function infoHead(id,t){return `<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin:0 0 20px"><h1 style="font-size:clamp(30px,4vw,52px);margin:0">${t}</h1></div>`}
 function contactHTML(){
  if(st.cdone)return `<div class="card" style="padding:32px;gap:14px;max-width:620px;border-color:var(--cyan)"><span class="ctag" style="align-self:flex-start;font-size:13px;padding:7px 14px;background:var(--cyan);color:var(--ink)">Enviada</span><h2 style="font-size:24px">Obrigado pela tua mensagem!</h2><p style="margin:0;color:#DCDAF5;line-height:1.7">Recebemos o que escreveste e vamos ler com atenção. Vamos responder-te por email, para o endereço da tua conta.</p><div><button type="button" class="btn" data-act="cagain">Enviar outra mensagem</button></div></div>`;
@@ -1344,7 +1344,7 @@ async function loadAll(){
   const me=ME&&sel(ME);
   if(me){st.pf={bio:me.bio,mao:me.mao,envio:me.envio,trocas:me.trocas,nmsg:me.nmsg,nneg:me.nneg,nale:me.nale,promo:me.promo};st.on=me.open!==false;if(CITIES[me.loc])st.myloc=me.loc}
  }catch(e){if(my!==loadSeq)return;console.error(e);toast('Não consegui carregar os dados. Tenta recarregar a página.')}
- if(my===loadSeq){st.ready=true;render();if(ME){lastSig='';await loadMsgs();if(!rtCh)startRealtime()}else{stopRealtime();st.convs=[];st.notifs=[]}}
+ if(my===loadSeq){st.ready=true;render();pingOnline();if(ME){lastSig='';await loadMsgs();if(!rtCh)startRealtime()}else{stopRealtime();st.convs=[];st.notifs=[]}}
 }
 async function applySession(s,force){
  const id=s&&s.user?s.user.id:null;
@@ -1661,12 +1661,21 @@ window.presSync=function(){
  }catch(e){console.error(e)}
 };
 function stopPresence(){if(presCh){try{SB.removeChannel(presCh)}catch(e){}presCh=null;PSIG='';ONL.clear()}}
+/* sinal "estou no site" para a contagem do admin: um por minuto, só com a página à vista */
+let pingAt=0;
+function pingOnline(force){
+ if(document.hidden||navigator.webdriver||(!force&&Date.now()-pingAt<55000))return;
+ let sid=window.__vcSid;
+ try{sid=sid||sessionStorage.getItem('vc-sid')||crypto.randomUUID();window.__vcSid=sid;sessionStorage.setItem('vc-sid',sid)}catch(e){if(!sid)return}
+ pingAt=Date.now();SB.rpc('ping_online',{p_sid:sid}).then(()=>{},()=>{});
+}
+setInterval(pingOnline,60000);document.addEventListener('visibilitychange',()=>pingOnline());
 function startRealtime(){
  stopRealtime();if(!ME)return;
  const kick=()=>{clearTimeout(rtT);rtT=setTimeout(loadMsgs,350)};
  try{rtCh=SB.channel('vc-msgs-'+ME);['messages','deals','notifications','conversations'].forEach(t=>rtCh.on('postgres_changes',{event:'*',schema:'public',table:t},kick));rtCh.subscribe()}catch(e){console.error(e)}
  pollT=setInterval(()=>{if(!document.hidden)loadMsgs()},20000);
- presSync();
+ presSync();pingOnline(true);
 }
 function stopRealtime(){stopPresence();if(rtCh){try{SB.removeChannel(rtCh)}catch(e){}rtCh=null}clearInterval(pollT);clearTimeout(rtT);lastSig='';msgSeq++}
 function dataUrlBlob(u){const p=u.split(','),m=/data:([^;]+)/.exec(p[0]),b=atob(p[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m?m[1]:'image/jpeg'})}
