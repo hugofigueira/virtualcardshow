@@ -137,6 +137,14 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .br .fl{height:100%;border-radius:5px}
 .br b{color:var(--txt);text-align:right;font-variant-numeric:tabular-nums}
 
+.bars.fin .br{grid-template-columns:52px 1fr 84px}
+.fsum{margin:0;padding:0 16px 8px}
+.fl2{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.fl2:first-child{border-top:0}
+.fl2 dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fl2.tot{font:600 16px var(--display)}
+.fl2.tot dd{color:var(--lime)}
+
 /* lists */
 ul.ls{list-style:none;margin:0;padding:0}
 ul.ls li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
@@ -203,7 +211,7 @@ h1:focus{outline:none}
 .srch .ic{position:absolute;left:12px;top:12px;color:var(--mute);pointer-events:none}
 .srch input{padding-left:36px}
 .tw{background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.tw td{height:60px}
+.tw td{height:60px;padding-top:8px;padding-bottom:8px}
 .tw td.n,.tw th.n{text-align:right;font-variant-numeric:tabular-nums}
 .tw .bs{display:flex;gap:6px;flex-wrap:wrap}
 .sub{display:block;font-size:12px;color:var(--mute);overflow-wrap:anywhere}
@@ -268,19 +276,20 @@ const P={grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" he
  arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
  mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',back:'<path d="m15 18-6-6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',log:'<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
+ euro:'<path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',down2:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 /* o menu é redesenhado a cada ação: o atraso negativo mantém a animação no ponto em que ia */
 const logo=()=>`<span class="logo" role="img" aria-label="Virtual Cardshow" style="--d:-${(performance.now()/1000%60).toFixed(2)}s"><span class="hm" aria-hidden="true"><span class="fm"><span><i></i></span><span><i></i></span><span><i></i></span></span></span><span class="lt" aria-hidden="true"><span class="lv">VIRTUAL</span><b>CARDSHOW</b></span></span>`;
 const KIND={sugestao:'Sugestão',erro:'Erro',denuncia:'Denúncia',outro:'Outro'};
 const PLAN={col:['Colecionador','#A9A8D0'],ven:['Vendedor','#38E8FF'],dea:['Dealer','#FFC857']};
-const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',registo:'Registo'};
+const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',financas:'Finanças',registo:'Registo'};
 const RARS=['Common','Uncommon','Rare','Rare Holo','Fixed','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Mega Attack Rare','Mega Ultra Rare','ACE SPEC Rare','Shiny Rare','Shiny Ultra Rare','Black White Rare','Futuristic Rare','Art Rare','Special Art Rare','Super Rare','Character Rare','Character Super Rare','Shiny Super Rare','Triple Rare','Secret Rare','Radiant Rare','Amazing Rare','Shining Rare','Prism Rare','Trainer Rare','Rare PRIME','LEGEND','Pikachu Rare','Classic Collection','Promo','Black Star Promo'];
 const ACT={suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta'};
 const ERR={sem_permissao:'Esta conta não tem acesso ao admin.',falta_motivo:'Escreve o motivo da suspensão.',utilizador_inexistente:'Esta conta já não existe.',faltam_dados:'Preenche o nome da carta.',foto_nao_permitida:'Esse endereço de foto não é aceite. Usa uma foto do TCGdex, CardTrader, Limitless, pokemontcg.io, Serebii, artofpkm ou pokemon-card.com.',sem_denuncia:'Só podes ver conversas denunciadas.'};
 const errTxt=e=>{const m=String(e&&e.message||'');return ERR[m]||(/image_url/.test(m)?ERR.foto_nao_permitida:'Não foi possível concluir. Verifica a ligação e tenta outra vez.')};
 const st={view:'painel',uid:null,stats:null,series:[],days:30,recent:[],contacts:[],filter:'nova',err:'',user:null,
- reports:null,rf:'rever',conv:{},users:null,uq:'',uf:'todos',uo:0,person:null,subs:null,sf:'pagar',cards:null,cf:'aberto',edit:null,log:null,fail:''};
+ reports:null,rf:'rever',conv:{},users:null,uq:'',uf:'todos',uo:0,person:null,subs:null,sf:'pagar',fin:null,fm:'',pf:'todos',pn:20,cards:null,cf:'aberto',edit:null,log:null,fail:''};
 const eur=n=>n.toFixed(2).replace('.',',')+'€';
 function ago(iso){const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));if(m<1)return 'agora mesmo';if(m<60)return `há ${m} min`;const h=Math.round(m/60);if(h<24)return `há ${h} h`;const d=Math.round(h/24);return d===1?'ontem':`há ${d} dias`}
 function delta(cur,prev,foot){
@@ -430,6 +439,67 @@ function subsHTML(){
  (st.sf==='teste'&&rows.length?'<p class="note" style="margin-bottom:12px">Quem não escolher um plano passa a Colecionador, com 30 cartas visíveis. As outras ficam ocultas, sem serem apagadas.</p>':'')+
  (rows.length?`<div class="tw">${table}</div>`:`<div class="empty">${none}</div>`)}
 
+/* ---------- finanças (só leitura: os valores vêm do Stripe em cêntimos) ---------- */
+const money=(c,cur='eur')=>{const n=(Math.abs(c)/100).toFixed(2).split('.');return (c<0?'−':'')+n[0].replace(/\B(?=(\d{3})+$)/g,'.')+','+n[1]+(cur==='eur'?'€':' '+cur.toUpperCase())};
+const lisM=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit'});
+const mKey=d=>{const p=Object.fromEntries(lisM.formatToParts(new Date(d)).map(x=>[x.type,x.value]));return p.year+'-'+p.month};
+const mName=(k,long)=>{const [y,m]=k.split('-');const s=new Date(Date.UTC(y,m-1,15)).toLocaleDateString('pt-PT',{month:long?'long':'short',timeZone:'UTC'}).replace('.','');return long?`${s} de ${y}`:`${s} ${y.slice(2)}`};
+const lastMonths=n=>{const [y,m]=mKey(Date.now()).split('-').map(Number);return [...Array(n)].map((_,i)=>new Date(Date.UTC(y,m-1-i,15)).toISOString().slice(0,7))};
+const isPayout=t=>/^payout/.test(t.cat);
+/* do que os clientes pagaram ao que fica no saldo; as linhas somam sempre o líquido */
+function finSum(tx){const r={n:0,gross:0,refund:0,dispute:0,tax:0,fee:0,other:0,net:0};
+ for(const t of tx){if(isPayout(t)||t.currency!=='eur')continue;r.tax+=t.tax;r.fee+=t.fee;r.net+=t.net;
+  if(t.cat==='charge'){r.n++;r.gross+=t.amount}else if(/^refund/.test(t.cat))r.refund+=t.amount;else if(/^dispute/.test(t.cat))r.dispute+=t.amount;else if(t.cat==='fee')r.fee-=t.amount;else r.other+=t.amount}
+ return r}
+const FPART={balance:['o saldo','Balance'],tx:['os movimentos','Balance'],charges:['os pagamentos','Charges and Refunds'],payouts:['as transferências','Payouts'],disputes:['as contestações','Disputes']};
+const FFAIL={insufficient_funds:'Sem saldo no cartão',expired_card:'Cartão expirado',incorrect_cvc:'Código de segurança errado',authentication_required:'Falta confirmar no banco',authentication_not_handled:'Falta confirmar no banco',lost_card:'Cartão dado como perdido',stolen_card:'Cartão dado como roubado',highest_risk_level:'Bloqueado por risco de fraude'};
+const FMET={apple_pay:'Apple Pay',google_pay:'Google Pay',link:'Link',visa:'Visa',mastercard:'Mastercard',amex:'American Express',sepa_debit:'Débito SEPA'};
+const PAYO={paid:['Pago','resolvida'],in_transit:['A caminho','k-denuncia'],pending:['Agendada','k-denuncia'],failed:['Falhou','susp'],canceled:['Cancelada','']};
+const DISP={needs_response:['Precisa de resposta','susp'],warning_needs_response:['Precisa de resposta','susp'],under_review:['Em análise','k-denuncia'],warning_under_review:['Em análise','k-denuncia'],won:['Ganha','resolvida'],lost:['Perdida',''],warning_closed:['Fechada','']};
+const FKIND={charge:'Pagamento',refund:'Reembolso',refund_failure:'Reembolso falhado',dispute:'Contestação',dispute_reversal:'Contestação devolvida',fee:'Taxa do Stripe',payout:'Transferência para o banco',payout_reversal:'Transferência devolvida'};
+const PAYSEL={todos:()=>true,falha:c=>c.status==='failed',devol:c=>c.refunded>0||c.disputed};
+const stripeA=(path,label)=>`<a class="btn sm" href="https://dashboard.stripe.com/${path}" target="_blank" rel="noopener" aria-label="${esc(label)}">Stripe ${ic('ext')}</a>`;
+const payer=c=>c.name||c.email||'Sem nome';
+function finHTML(){
+ const F=st.fin,h=head('Finanças','Pagamentos das subscrições, taxas, IVA e transferências para o banco. Os dados vêm do Stripe.');
+ if(!F)return h+loading();
+ const bad=k=>F.missing.find(m=>m.part===k),no=k=>`<p class="cd" style="padding:16px">${bad(k)&&bad(k).kind==='permissao'?`A chave do Stripe não deixa ler ${FPART[k][0]}.`:`O Stripe não respondeu ao pedir ${FPART[k][0]}. Carrega em Atualizar para tentar outra vez.`}</p>`;
+ const perms=[...new Set(F.missing.filter(m=>m.kind==='permissao').map(m=>FPART[m.part][1]))];
+ const warn=(perms.length?`<div class="msg" style="border-color:var(--gold)"><h2 class="ct">Falta dar leitura à chave do Stripe</h2><p class="note">No Stripe, edita a chave restrita que o site usa e põe em <b style="color:var(--txt)">Read</b>: ${perms.join(', ')}. O resto da chave fica como está.</p><div class="acts"><a class="btn sm" href="https://dashboard.stripe.com/apikeys" target="_blank" rel="noopener">Abrir as chaves no Stripe ${ic('ext')}</a></div></div>`:'')+(F.live?'':'<p class="note warn" style="margin-bottom:12px">O Stripe está em modo de teste: estes valores não são dinheiro real.</p>');
+ const months=lastMonths(12),tx=F.tx||[],mt=tx.filter(t=>mKey(t.at)===st.fm),s=finSum(mt),cur=finSum(tx.filter(t=>mKey(t.at)===months[0])),B=F.balance;
+ const failed=(F.charges||[]).filter(c=>c.status==='failed'&&Date.now()-new Date(c.at)<30*864e5);
+ const way=(F.payouts||[]).filter(p=>p.status==='pending'||p.status==='in_transit').sort((a,b)=>new Date(a.arrival)-new Date(b.arrival))[0];
+ const dash='—',na='<span>Sem leitura do Stripe</span>';
+ const cards=`<div class="grid" style="margin-bottom:24px">${
+  stat('Líquido este mês',F.tx?money(cur.net):dash,F.tx?`<span>${pl(cur.n,'pagamento','pagamentos')}, ${money(cur.gross)} cobrados</span>`:na)}${
+  stat('Saldo no Stripe',B?money(B.available+B.pending):dash,B?`<span>${money(B.available)} disponível, ${money(B.pending)} a processar</span>`:na)}${
+  stat('Próxima transferência',F.payouts?(way?money(way.amount,way.currency):'Nenhuma'):dash,F.payouts?`<span>${way?`chega ao banco a ${day(way.arrival)}`:'nada a caminho do banco'}</span>`:na)}${
+  stat('Pagamentos falhados',F.charges?failed.length:dash,F.charges?'<span>nos últimos 30 dias</span>':na)}</div>`;
+ const line=(l,v,sub='',tot)=>`<div class="fl2${tot?' tot':''}"><dt>${l}${sub?`<span class="sub">${sub}</span>`:''}</dt><dd>${v}</dd></div>`,neg=v=>v?money(-v):money(0);
+ const split=!s.gross||s.tax!==0;
+ const sumCard=`<section class="card c2"><div class="ch"><div class="row"><h2 class="ct">Do que pagam ao que recebes</h2><select class="sel" id="fm" aria-label="Mês">${months.map(k=>`<option value="${k}" ${k===st.fm?'selected':''}>${mName(k,true)}</option>`).join('')}</select></div></div>${F.tx?`<dl class="fsum">${
+  line('Pago pelos clientes',money(s.gross),pl(s.n,'pagamento','pagamentos'))}${s.refund?line('Reembolsos',money(s.refund)):''}${s.dispute?line('Contestações',money(s.dispute)):''}${
+  split?line('IVA',neg(s.tax),'retido e entregue pelo Stripe')+line('Taxas do Stripe',neg(s.fee)):line('Taxas do Stripe e IVA',neg(s.fee),'o Stripe não separou os dois valores')}${s.other?line('Outros movimentos',money(s.other)):''}${line('Líquido',money(s.net),'',true)}</dl>
+  <div class="cf" style="justify-content:flex-start;padding:12px 16px"><button class="btn sm" id="csv" ${mt.length?'':'disabled'}>${ic('down2')}Exportar ${mName(st.fm,true)} (CSV)</button></div>`:no('tx')}</section>`;
+ const hist=months.slice(0,6).reverse().map(k=>({k,v:finSum(tx.filter(t=>mKey(t.at)===k)).net})),mx=Math.max(1,...hist.map(r=>r.v));
+ const histCard=`<section class="card c2"><div class="ch"><h2 class="ct">Líquido por mês</h2><p class="cd">Últimos 6 meses, depois de IVA e taxas</p></div>${F.tx?`<div class="cb"><div class="bars fin">${hist.map(r=>`<div class="br"><span>${mName(r.k)}</span><div class="tr"><div class="fl" style="width:${Math.max(0,r.v)/mx*100}%;background:var(--cyan)"></div></div><b>${money(r.v)}</b></div>`).join('')}</div></div>`:no('tx')}</section>`;
+ const openD=(F.disputes||[]).filter(d=>/needs_response$/.test(d.status)),chOf=id=>(F.charges||[]).find(c=>c.id===id)||{};
+ const dispCard=bad('disputes')?'':F.disputes&&F.disputes.length?`<section class="tw" style="margin-top:24px"><div class="ch bb"><h2 class="ct">Contestações</h2><p class="cd">${openD.length?`${pl(openD.length,'por responder','por responder')}. `:''}O Stripe trata delas por ti, mas podes acompanhar ou responder lá.</p></div><table><thead><tr><th scope="col">Pessoa</th><th scope="col">Valor</th><th scope="col">Estado</th><th scope="col" class="hs">Responder até</th><th scope="col"><span class="sr">Stripe</span></th></tr></thead><tbody>${F.disputes.map(d=>{const c=chOf(d.charge),b=DISP[d.status]||[d.status,''];return `<tr><td>${esc(payer(c))}</td><td class="tn">${money(d.amount,d.currency)}</td><td><span class="badge ${b[1]}">${esc(b[0])}</span></td><td class="hs meta">${/needs_response$/.test(d.status)?day(d.due):'—'}</td><td class="n">${stripeA('disputes/'+encodeURIComponent(d.id),'Abrir a contestação de '+payer(c)+' no Stripe')}</td></tr>`}).join('')}</tbody></table></section>`:'';
+ const all=F.charges||[],rows=all.filter(PAYSEL[st.pf]),of=Object.fromEntries(tx.filter(t=>t.cat==='charge').map(t=>[t.source,t]));
+ const badge=c=>c.status==='failed'?'<span class="badge susp">Falhou</span>':c.status==='pending'?'<span class="badge k-denuncia">A processar</span>':c.disputed?'<span class="badge susp">Contestado</span>':c.refunded>=c.amount?'<span class="badge">Reembolsado</span>':c.refunded?'<span class="badge">Reembolso parcial</span>':'<span class="badge resolvida">Pago</span>';
+ const met=c=>c.method?`${esc(FMET[c.method]||c.method)}${c.last4?' ···· '+esc(c.last4):''}`:'';
+ const none={todos:'Ainda não há pagamentos. O primeiro aparece aqui assim que alguém subscrever.',falha:'Nenhum pagamento falhou.',devol:'Nenhum reembolso nem contestação.'}[st.pf];
+ const pays=`<h2 class="ct" style="margin:28px 0 12px">Pagamentos</h2>`+(F.charges?tabs([['todos','Todos',all.length],['falha','Falhados',all.filter(PAYSEL.falha).length],['devol','Reembolsados e contestados',all.filter(PAYSEL.devol).length]],st.pf,'pf','Filtrar pagamentos')+
+  (rows.length?`<div class="tw"><table><thead><tr><th scope="col">Pessoa</th><th scope="col" class="n">Valor</th><th scope="col" class="n hs">Líquido</th><th scope="col">Estado</th><th scope="col" class="hs">Data</th><th scope="col" class="hs"><span class="sr">Stripe</span></th></tr></thead><tbody>${rows.slice(0,st.pn).map(c=>`<tr><td>${c.user_id&&c.name?`<a class="lnk" href="#utilizador-${esc(c.user_id)}">${esc(c.name)}</a>`:esc(payer(c))}${c.name&&c.email?`<span class="sub">${esc(c.email)}</span>`:''}</td><td class="n">${money(c.amount,c.currency)}${c.refunded&&c.refunded<c.amount?`<span class="sub">${money(-c.refunded,c.currency)}</span>`:''}</td><td class="n hs">${of[c.id]?money(of[c.id].net,of[c.id].currency):'—'}</td><td>${badge(c)}${c.status==='failed'?`<span class="sub">${esc(FFAIL[c.fail]||'Recusado pelo banco')}</span>`:''}</td><td class="hs">${when(c.at)}<span class="sub">${met(c)}</span></td><td class="n hs">${stripeA('payments/'+encodeURIComponent(c.id),'Abrir o pagamento de '+payer(c)+' no Stripe')}</td></tr>`).join('')}</tbody></table>${rows.length>st.pn?`<div class="cf"><button class="btn sm ghost" id="pmore">Ver mais pagamentos</button></div>`:''}</div>${F.charges_more||F.tx_more?'<p class="note" style="margin-top:12px">Há mais movimentos do que os que cabem aqui. Para a lista completa usa os relatórios do Stripe.</p>':''}`:`<div class="empty">${none}</div>`):`<div class="tw">${no('charges')}</div>`);
+ const outs=`<h2 class="ct" style="margin:28px 0 12px">Transferências para o banco</h2>`+(F.payouts?F.payouts.length?`<div class="tw"><table><thead><tr><th scope="col">Chega ao banco</th><th scope="col" class="n">Valor</th><th scope="col">Estado</th><th scope="col" class="hs"><span class="sr">Stripe</span></th></tr></thead><tbody>${F.payouts.map(p=>{const b=PAYO[p.status]||[p.status,''];return `<tr><td>${day(p.arrival)}</td><td class="n">${money(p.amount,p.currency)}</td><td><span class="badge ${b[1]}">${esc(b[0])}</span></td><td class="n hs">${stripeA('payouts/'+encodeURIComponent(p.id),'Abrir a transferência de '+day(p.arrival)+' no Stripe')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Ainda não houve transferências para o banco.</div>':`<div class="tw">${no('payouts')}</div>`);
+ return h+warn+cards+`<div class="grid">${sumCard}${histCard}</div>`+dispCard+pays+outs}
+function finCsv(){const F=st.fin,ch=Object.fromEntries((F.charges||[]).map(c=>[c.id,c])),n=c=>(c/100).toFixed(2).replace('.',','),
+ /* texto vindo de fora não pode começar por um sinal que o Excel leia como fórmula */
+ q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const rows=F.tx.filter(t=>mKey(t.at)===st.fm).map(t=>{const c=ch[t.source]||{};return [q(new Date(t.at).toLocaleString('pt-PT',{timeZone:'Europe/Lisbon'})),q(FKIND[t.cat]||t.cat),q(c.name),q(c.email),n(t.amount),n(t.tax),n(t.fee),n(t.net),q(t.currency.toUpperCase()),q(t.source||t.id)].join(';')});
+ return '\ufeff'+['Data;Tipo;Utilizador;Email;Valor;IVA retido;Taxas;Líquido;Moeda;Referência',...rows].join('\r\n')}
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Ficheiro descarregado.')}
+
 /* ---------- cartas reportadas ---------- */
 function cardsHTML(){
  const h=head('Cartas reportadas','Cartas que os utilizadores não encontraram ao adicionar stock. Guarda-as e ficam logo disponíveis no site.');
@@ -459,14 +529,14 @@ function shell(inner){
  ${nc?`<a class="btn pri" href="#contactos" style="width:100%;justify-content:flex-start;margin:4px 0">${ic('mail')}<span>Contactos novos (${nc})</span></a>`:''}
  <div class="sg">${ni('painel','Dashboard','grid')}</div>
  <div class="sg">${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}</div>
- <div class="sg">${ni('utilizadores','Utilizadores','users')}${ni('subscricoes','Subscrições','card',S.past_due||0)}</div>
+ <div class="sg">${ni('utilizadores','Utilizadores','users')}${ni('subscricoes','Subscrições','card',S.past_due||0)}${ni('financas','Finanças','euro')}</div>
  <div class="sg">${ni('registo','Registo','log')}</div>
  <div class="sf"><a class="ni" href="../" target="_blank" rel="noopener">${ic('ext')}<span>Abrir o site</span></a>
  <a class="ni" href="https://dashboard.stripe.com/" target="_blank" rel="noopener">${ic('ext')}<span>Stripe</span></a></div></nav><button class="scrim" id="mx" tabindex="-1" aria-label="Fechar menu"></button>
  <div class="panel"><header class="hd"><div class="hl"><button class="btn icon ghost menu" id="mn" aria-label="Menu" aria-controls="side" aria-expanded="${document.body.classList.contains('nav-open')}">${ic('menu')}</button><div class="crumb"><span>Admin</span><span aria-hidden="true">/</span><b>${VIEWS[st.view]}</b></div></div>
  <div class="hr"><button class="btn icon" id="rf" aria-label="Atualizar">${ic('refresh')}</button><button class="btn icon bell" id="bl" popovertarget="bp" aria-label="Por tratar: ${nt}" title="Por tratar">${ic('bell')}${nt?`<span class="cnt" aria-hidden="true">${nt>99?'99+':nt}</span>`:''}</button><div id="bp" popover role="dialog" aria-label="Por tratar">${bellHTML(S)}</div><span class="vsep"></span><button class="btn sm" id="out">${ic('out')}Sair</button></div></header>
  <main class="content" id="content">${inner}</main></div></div>`}
-const HTML={painel:painelHTML,contactos:contactsHTML,denuncias:reportsHTML,cartas:cardsHTML,utilizadores:usersHTML,utilizador:personHTML,subscricoes:subsHTML,registo:logHTML};
+const HTML={painel:painelHTML,contactos:contactsHTML,denuncias:reportsHTML,cartas:cardsHTML,utilizadores:usersHTML,utilizador:personHTML,subscricoes:subsHTML,financas:finHTML,registo:logHTML};
 /* a página é redesenhada por inteiro: guarda e repõe o foco no mesmo controlo */
 function focusKey(){const e=document.activeElement;if(!e||!root.contains(e))return null;if(e.tagName==='H1')return {q:'h1'};if(e.id)return {q:'#'+CSS.escape(e.id),s:e.selectionStart};
  const d=[...e.attributes].filter(x=>x.name.startsWith('data-')||x.name==='href').map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('');return d?{q:e.tagName+d}:null}
@@ -493,6 +563,7 @@ const LOAD={
  utilizadores:async()=>{const r=await rpc('admin_users',{p_q:st.uq,p_filter:st.uf,p_offset:st.uo,p_limit:PG});return ()=>{st.users=r}},
  utilizador:async()=>{const r=await rpc('admin_user',{p_id:st.uid});return ()=>{st.person=r}},
  subscricoes:async()=>{const r=await rpc('admin_subs');return ()=>{st.subs=r}},
+ financas:async()=>{const {data,error}=await SB.functions.invoke('admin-finance',{body:{}});if(error)throw error;return ()=>{st.fin=data;if(!lastMonths(12).includes(st.fm))st.fm=lastMonths(1)[0]}},
  registo:async()=>{const r=await rpc('admin_log_list',{p_limit:100});return ()=>{st.log=r||[]}}};
 /* só o último pedido conta: respostas atrasadas são ignoradas */
 let seq=0;
@@ -540,6 +611,7 @@ root.addEventListener('submit',async e=>{
  await afterLogin(data.session);
 });
 root.addEventListener('change',async e=>{
+ if(e.target.id==='fm'){st.fm=e.target.value;paint();return}
  if(e.target.id==='days'){st.days=+e.target.value;try{st.series=await rpc('admin_series',{p_days:st.days})}catch(x){console.error(x);toast(errTxt(x))}paint()}
 });
 let qT;root.addEventListener('input',e=>{if(e.target.id!=='uq')return;st.uq=e.target.value;st.uo=0;clearTimeout(qT);qT=setTimeout(refresh,250)});
@@ -548,13 +620,16 @@ function navOpen(v){document.body.classList.toggle('nav-open',v);const m=documen
 root.addEventListener('click',async e=>{
  const t=e.target.closest('button,a');if(!t)return;
  const d=t.dataset;
- if(t.id==='out'){await SB.auth.signOut();Object.assign(st,{user:null,stats:null,reports:null,users:null,person:null,subs:null,cards:null,log:null,contacts:[],recent:[],conv:{},err:''});paint();return}
+ if(t.id==='out'){await SB.auth.signOut();Object.assign(st,{user:null,stats:null,reports:null,users:null,person:null,subs:null,fin:null,cards:null,log:null,contacts:[],recent:[],conv:{},err:''});paint();return}
  if(t.id==='rf'||t.id==='again'){st.fail='';await refresh();if(!st.fail)toast('Dados atualizados.');return}
  if(t.id==='mn'){navOpen(!document.body.classList.contains('nav-open'));return}
  if(t.id==='mx'){navOpen(false);return}
  if(t.matches('.side a[href^="#"]')&&t.hash===location.hash){navOpen(false);return}
  if(d.f){st.filter=d.f;paint();return}
  if(d.rf){st.rf=d.rf;if(t.tagName==='BUTTON')paint();return}
+ if(d.pf){st.pf=d.pf;st.pn=20;paint();return}
+ if(t.id==='pmore'){st.pn+=50;paint();return}
+ if(t.id==='csv'){download(`virtual-cardshow-${st.fm}.csv`,finCsv());return}
  if(d.sf)st.sf=d.sf;
  if(t.closest('#bp')&&t.hash===location.hash){e.preventDefault();paint(true);return}
  if(d.sf){if(t.tagName==='BUTTON')paint();return}
