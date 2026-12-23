@@ -166,7 +166,8 @@ svg.pm:not(.ic){fill:currentColor}
 ul.ls{list-style:none;margin:0;padding:0}
 ul.ls li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
 ul.ls li:last-child{border-bottom:0}
-.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--display);color:var(--ink);flex:none}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--display);color:var(--ink);flex:none;position:relative;overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .li-t{min-width:0;flex:1}
 .li-t p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .li-t .s{font-size:12px;color:var(--mute)}
@@ -369,7 +370,7 @@ function painelHTML(){
  <section class="card"><div class="ch"><h2 class="ct">Planos</h2><p class="cd">Distribuição dos utilizadores</p></div><div class="cb">${donut(planParts)}</div></section>
  <section class="card"><div class="ch"><h2 class="ct">Ofertas por estado</h2><p class="cd">${s.deals} ofertas no total</p></div><div class="cb">${bars([{l:'Pendentes',v:s.deals_pend,c:'#6C5CFF'},{l:'Aceites',v:s.deals_acc,c:'#D7FF3E'},{l:'Enviadas',v:s.deals_done,c:'#38E8FF'},{l:'Recusadas',v:s.deals_rej,c:'#FFC857'}])}</div></section>
  <section class="card"><div class="ch bb"><h2 class="ct">Últimos utilizadores</h2><p class="cd">Os registos mais recentes</p></div>
-  ${st.recent.length?`<ul class="ls">${st.recent.map(u=>`<li><span class="av" style="background:${PLAN[u.plan][1]}" aria-hidden="true">${esc((u.name||'?')[0].toUpperCase())}</span><div class="li-t"><p style="font-weight:500">${u.id?`<a class="lnk" href="#utilizador-${esc(u.id)}">${esc(u.name)}</a>`:esc(u.name)}</p><p class="s">${esc(u.city||u.district||'')} · ${u.trial?'teste Dealer':PLAN[u.plan][0]}</p></div><span class="meta">${ago(u.created_at)}</span></li>`).join('')}</ul>`:'<p class="cd" style="padding:24px 16px">Ainda não há utilizadores.</p>'}</section>
+  ${st.recent.length?`<ul class="ls">${st.recent.map(u=>`<li>${avt(u)}<div class="li-t"><p style="font-weight:500">${u.id?`<a class="lnk" href="#utilizador-${esc(u.id)}">${esc(u.name)}</a>`:esc(u.name)}</p><p class="s">${esc(u.city||u.district||'')} · ${u.trial?'teste Dealer':PLAN[u.plan][0]}</p></div><span class="meta">${ago(u.created_at)}</span></li>`).join('')}</ul>`:'<p class="cd" style="padding:24px 16px">Ainda não há utilizadores.</p>'}</section>
  <section class="card c2"><div class="ch bb"><h2 class="ct">Contactos recentes</h2><p class="cd">Últimas mensagens da página Contactos</p></div>
   ${st.contacts.length?`<table><thead><tr><th scope="col">De</th><th scope="col">Tipo</th><th scope="col" class="hs">Mensagem</th><th scope="col" class="hs">Quando</th><th scope="col" style="text-align:right">Estado</th></tr></thead><tbody>${st.contacts.slice(0,5).map(c=>`<tr><td style="font-weight:500">${esc(c.name||'Sem nome')}</td><td><span class="badge k-${esc(c.kind)}">${esc(KIND[c.kind]||c.kind)}</span></td><td class="m hs">${esc(c.message)}</td><td class="meta hs">${ago(c.created_at)}</td><td style="text-align:right"><span class="badge ${esc(c.status)}">${c.status==='nova'?'Nova':c.status==='lida'?'Lida':'Resolvida'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="cd" style="padding:24px 16px">Sem mensagens por agora.</p>'}
   <div class="cf"><a class="btn sm ghost" href="#contactos">Ver todos os contactos ${ic('arrow')}</a></div></section>
@@ -396,7 +397,7 @@ const eurS=n=>{n=Number(n);return (Number.isInteger(n)?String(n):n.toFixed(2).re
 const when=iso=>iso?new Date(iso).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'}):'—';
 const day=iso=>iso?new Date(iso).toLocaleDateString('pt-PT',{dateStyle:'medium'}):'—';
 const pl=(n,a,b)=>`${n} ${Number(n)===1?a:b}`;
-const avt=u=>`<span class="av" style="background:${PLAN[u.plan||'col'][1]}" aria-hidden="true">${esc((u.name||'?')[0].toUpperCase())}</span>`;
+const avt=u=>`<span class="av" style="background:${PLAN[u.plan||'col'][1]}" aria-hidden="true">${esc((u.name||'?')[0].toUpperCase())}${u.avatar?`<img src="${esc(u.avatar)}" alt="" loading="lazy" decoding="async">`:''}</span>`;
 const planB=u=>`<span class="badge ${u.plan}">${u.trial?'Dealer em teste':PLAN[u.plan][0]}</span>`;
 const suspB=u=>u.suspended?`<span class="badge susp">${u.susp_auto?'Suspensa automaticamente':'Suspensa'}</span>`:'';
 const tabs=(list,cur,attr,label)=>`<div class="tabs" role="group" aria-label="${label}">${list.map(([k,l,n])=>`<button class="tab" data-${attr}="${k}" aria-pressed="${cur===k}">${l}${n?` (${n})`:''}</button>`).join('')}</div>`;
@@ -638,6 +639,8 @@ async function openConv(id,rid){
   if(st.conv[rid])st.conv[rid]=m}
  catch(e){console.error(e);delete st.conv[rid];toast(errTxt(e))}
  paint()}
+/* foto de perfil que não abre: fica a inicial, que está por baixo */
+root.addEventListener('error',e=>{if(e.target.matches('.av img'))e.target.remove()},true);
 root.addEventListener('submit',async e=>{
  if(e.target.dataset.form==='card'){e.preventDefault();const f=e.target,[set,num]=f.dataset.k.split('|'),er=f.querySelector('.err'),b=f.querySelector('[type=submit]');er.textContent='';b.disabled=true;
   try{await rpc('admin_card_save',{p_set:set,p_number:num,p_name:f.n.value.trim(),p_rarity:f.r.value,p_image:f.i.value.trim()})}catch(x){console.error(x);b.disabled=false;er.textContent=errTxt(x);return}
