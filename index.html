@@ -1229,19 +1229,11 @@ const catN=(set,k)=>st.draft.reduce((n,r)=>n+(r.set===set&&numKey(r.num)===k?+r.
 const CIDX={},catQ=q=>q.length>1||/\d/.test(q);
 async function catIdx(l){
  if(CIDX[l])return;CIDX[l]='a';
-<<<<<<< HEAD
  try{const L=[];for(const [,a] of SETDB[l])for(const [c,n,ref] of a){if(!ref)continue;const s=n+' ('+l+')',ns=nz(n+' '+c);for(const [k,x] of Object.entries(await setCartas(SETINFO[s])))L.push({s,k,c:x,nn:nz(x[1]),ns,pk:(PREF[ref]||'')+k})}CIDX[l]=L}catch(e){CIDX[l]='x'}
  const v=document.getElementById('catv');if(v&&!st.cst&&st.clg===l&&catQ(nz(st.cq2)))v.innerHTML=catSets()}
 function catFind(L,q){
  const W=q.split(/\s+/),o=x=>x.nn===q?0:x.nn.startsWith(q)?1:x.nn.includes(q)?2:3;
  return L.filter(x=>{let ok=false;for(const w of W){const n=x.nn.includes(w)||(/\d/.test(w)&&[x.k,x.pk].includes(numKey(w)));if(n)ok=true;else if(!x.ns.includes(w))return false}return ok}).map((x,i)=>[o(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
-=======
- try{const L=[];for(const [,a] of SETDB[l])for(const [c,n,ref] of a){if(!ref)continue;const s=n+' ('+l+')',ns=nz(n+' '+c);for(const [k,x] of Object.entries(await setCartas(SETINFO[s])))L.push({s,k,c:x,nn:nz(x[1]),ns})}CIDX[l]=L}catch(e){CIDX[l]='x'}
- const v=document.getElementById('catv');if(v&&!st.cst&&st.clg===l&&catQ(nz(st.cq2)))v.innerHTML=catSets()}
-function catFind(L,q){
- const W=q.split(/\s+/),o=x=>x.nn===q?0:x.nn.startsWith(q)?1:x.nn.includes(q)?2:3;
- return L.filter(x=>{let ok=false;for(const w of W){const n=x.nn.includes(w)||(/\d/.test(w)&&numKey(w)===x.k);if(n)ok=true;else if(!x.ns.includes(w))return false}return ok}).map((x,i)=>[o(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
->>>>>>> origin/main
 function catCartas(q){
  const l=st.clg,I=CIDX[l];if(!catQ(q))return '';
  if(!I)catIdx(l);
@@ -1256,11 +1248,7 @@ function catSets(){
 /* cópias que já tens no stock, por set e número */
 function catHave(){const have={};sel(ME).stock.forEach(i=>{const c=cat(i.cid);if(c&&c.num&&i.qtd>0){const k=c.s+'|'+numKey(c.num);have[k]=(have[k]||0)+i.qtd}});return have}
 function catTiles(){
-<<<<<<< HEAD
  const s=st.cst,q=nz(st.cq2),qk=numKey(semPref(s,cleanNum(st.cq2))),have=catHave();
-=======
- const s=st.cst,q=nz(st.cq2),qk=numKey(st.cq2),have=catHave();
->>>>>>> origin/main
  const L=Object.entries(st.ccs||{}).filter(([k,c])=>!q||nz(c[1]).includes(q)||(qk&&k===qk)||nz(c[0]).startsWith(q));
  return L.length?`<div class="cgrid">${L.map(([k,c])=>catTile(s,k,c,have)).join('')}</div>`:'<p class="note">Nenhuma carta encontrada neste set.</p>'}
 function catTile(s,k,c,have,ms){const n=catN(s,k),h=have[s+'|'+k];return `<div class="ctile${n?' on':''}" data-s="${esc(s)}" data-k="${esc(k)}"><button type="button" data-act="catadd" data-s="${esc(s)}" data-k="${esc(k)}" aria-label="Adicionar ${esc(c[1])}, número ${esc(c[0])}"><span class="cph0">${c[3]?`<img src="${esc(fotoC(SETINFO[s],k,c,1))}" data-o="${esc(fotoDe(c[3],1))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="fotoErr(this)">`:'Sem foto'}</span><b>${esc(c[1])}</b><span class="note">${/^SN-/.test(c[0])?'Sem número':esc(c[0])}${c[2]?' · '+esc(rarNome(c[2])):''}${h?` · <span class="chv">Tens ${h}</span>`:''}</span>${ms?`<span class="note cst">${esc(s.replace(/ \(..\)$/,''))}</span>`:''}</button><span class="cqt"><button type="button" data-act="catrem" data-s="${esc(s)}" data-k="${esc(k)}" aria-label="Tirar uma ${esc(c[1])}">−</button><span>${n}</span></span></div>`}
