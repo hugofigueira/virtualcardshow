@@ -62,9 +62,6 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 #bp .tl:hover{background:rgba(255,255,255,.06)}
 #bp .tl:focus-visible{outline-offset:-2px}
 .sf{margin-top:auto;display:flex;flex-direction:column;gap:2px}
-.news{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px 14px;margin-bottom:8px;display:flex;flex-direction:column;gap:3px}
-.news b{font:600 13px var(--display)}
-.news span{font-size:12px;color:var(--mute)}
 
 .panel{display:flex;flex-direction:column;min-width:0;margin:8px 8px 8px 0;background:var(--bg);border-radius:16px;border:1px solid var(--line);overflow:hidden}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 24px;border-bottom:1px solid var(--line);flex:none}
@@ -309,7 +306,7 @@ function painelHTML(){
  const paying=s.pay_ven+s.pay_dea,mrr=s.pay_ven*4.99+s.pay_dea*9.99;
  const rows=st.series,tot=rows.reduce((a,r)=>a+r.signups,0);
  const planParts=[{l:'Colecionador',v:s.col,c:'#A9A8D0'},{l:'Vendedor',v:Math.max(0,s.ven),c:'#38E8FF'},{l:'Dealer',v:s.dea,c:'#FFC857'}];
- return `<div class="title"><div><h1 tabindex="-1">Dashboard</h1><p>Resumo do site em tempo real.</p></div></div>
+ return `<div class="title"><div><h1 tabindex="-1">Dashboard</h1><p>Resumo do Virtual Cardshow em tempo real.</p></div></div>
  <div class="grid">
  ${stat('Utilizadores',s.users,delta(s.new7,s.new_prev7,'novos vs semana anterior'))}
  ${stat('Subscritores a pagar',paying,`<span>${eur(mrr)}/mês bruto (com IVA)</span>`)}
@@ -442,8 +439,7 @@ function shell(inner){
  <div class="sg">${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}</div>
  <div class="sg">${ni('utilizadores','Utilizadores','users')}${ni('subscricoes','Subscrições','card',S.past_due||0)}</div>
  <div class="sg">${ni('registo','Registo','log')}</div>
- <div class="sf"><div class="news"><b>Avisos do fim do teste Dealer</b><span>Enviados ao sino aos 7 e 2 dias.</span></div>
- <a class="ni" href="../" target="_blank" rel="noopener">${ic('ext')}<span>Abrir o site</span></a>
+ <div class="sf"><a class="ni" href="../" target="_blank" rel="noopener">${ic('ext')}<span>Abrir o site</span></a>
  <a class="ni" href="https://dashboard.stripe.com/" target="_blank" rel="noopener">${ic('ext')}<span>Stripe</span></a></div></nav><button class="scrim" id="mx" tabindex="-1" aria-label="Fechar menu"></button>
  <div class="panel"><header class="hd"><div class="hl"><button class="btn icon ghost menu" id="mn" aria-label="Menu" aria-controls="side" aria-expanded="${document.body.classList.contains('nav-open')}">${ic('menu')}</button><div class="crumb"><span>Admin</span><span aria-hidden="true">/</span><b>${VIEWS[st.view]}</b></div></div>
  <div class="hr"><button class="btn icon" id="rf" aria-label="Atualizar">${ic('refresh')}</button><button class="btn icon bell" id="bl" popovertarget="bp" aria-label="Por tratar: ${nt}" title="Por tratar">${ic('bell')}${nt?`<span class="cnt" aria-hidden="true">${nt>99?'99+':nt}</span>`:''}</button><div id="bp" popover role="dialog" aria-label="Por tratar">${bellHTML(S)}</div><span class="vsep"></span><button class="btn sm" id="out">${ic('out')}Sair</button></div></header>
