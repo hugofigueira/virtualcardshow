@@ -145,7 +145,7 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .fl2.tot{font:600 16px var(--display)}
 .fl2.tot dd{color:var(--lime)}
 
-.sub.met{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.met{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .pm{width:14px;height:14px;color:var(--txt)}
 svg.pm:not(.ic){fill:currentColor}
 
@@ -243,6 +243,8 @@ dialog .acts{justify-content:flex-end}
 .scrim{display:none}
 @media (pointer:coarse){.btn,.btn.sm,.tab,.sel{min-height:44px}.btn.icon{width:44px;height:44px}.ni{height:44px}.tab{border-radius:22px}}
 @media (max-width:1100px){.facts{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:761px) and (max-width:1180px){.pt td,.pt th{padding-left:9px;padding-right:9px}.pt .btn span{display:none}}
+@media (min-width:901px) and (max-width:980px){.pt td:nth-child(3),.pt th:nth-child(3){display:none}}
 @media (max-width:900px){
  .shell{grid-template-columns:1fr}
  .side{position:fixed;inset:0 auto 0 0;width:270px;background:var(--s1);z-index:20;transform:translateX(-100%);visibility:hidden;transition:transform .2s cubic-bezier(.16,1,.3,1),visibility .2s}
@@ -464,7 +466,7 @@ const PAYO={paid:['Pago','resolvida'],in_transit:['A caminho','k-denuncia'],pend
 const DISP={needs_response:['Precisa de resposta','susp'],warning_needs_response:['Precisa de resposta','susp'],under_review:['Em análise','k-denuncia'],warning_under_review:['Em análise','k-denuncia'],won:['Ganha','resolvida'],lost:['Perdida',''],warning_closed:['Fechada','']};
 const FKIND={charge:'Pagamento',refund:'Reembolso',refund_failure:'Reembolso falhado',dispute:'Contestação',dispute_reversal:'Contestação devolvida',fee:'Taxa do Stripe',payout:'Transferência para o banco',payout_reversal:'Transferência devolvida'};
 const PAYSEL={todos:()=>true,falha:c=>c.status==='failed',devol:c=>c.refunded>0||c.disputed};
-const stripeA=(path,label)=>`<a class="btn sm" href="https://dashboard.stripe.com/${path}" target="_blank" rel="noopener" aria-label="${esc(label)}">Stripe ${ic('ext')}</a>`;
+const stripeA=(path,label)=>`<a class="btn sm" href="https://dashboard.stripe.com/${path}" target="_blank" rel="noopener" aria-label="${esc(label)}"><span>Stripe</span> ${ic('ext')}</a>`;
 const payer=c=>c.name||c.email||'Sem nome';
 function finHTML(){
  const F=st.fin,h=head('Finanças','Pagamentos das subscrições, taxas, IVA e transferências para o banco. Os dados vêm do Stripe.');
@@ -496,7 +498,7 @@ function finHTML(){
  const met=c=>c.method?`${metI(c.method)}${esc(FMET[c.method]||c.method)}${c.last4?' ···· '+esc(c.last4):''}`:'';
  const none={todos:'Ainda não há pagamentos. O primeiro aparece aqui assim que alguém subscrever.',falha:'Nenhum pagamento falhou.',devol:'Nenhum reembolso nem contestação.'}[st.pf];
  const pays=`<h2 class="ct" style="margin:28px 0 12px">Pagamentos</h2>`+(F.charges?tabs([['todos','Todos',all.length],['falha','Falhados',all.filter(PAYSEL.falha).length],['devol','Reembolsados e contestados',all.filter(PAYSEL.devol).length]],st.pf,'pf','Filtrar pagamentos')+
-  (rows.length?`<div class="tw"><table><thead><tr><th scope="col">Pessoa</th><th scope="col" class="n">Valor</th><th scope="col" class="n hs">Líquido</th><th scope="col">Estado</th><th scope="col" class="hs">Data</th><th scope="col" class="hs"><span class="sr">Stripe</span></th></tr></thead><tbody>${rows.slice(0,st.pn).map(c=>`<tr><td>${c.user_id&&c.name?`<a class="lnk" href="#utilizador-${esc(c.user_id)}">${esc(c.name)}</a>`:esc(payer(c))}${c.name&&c.email?`<span class="sub">${esc(c.email)}</span>`:''}</td><td class="n">${money(c.amount,c.currency)}${c.refunded&&c.refunded<c.amount?`<span class="sub">${money(-c.refunded,c.currency)}</span>`:''}</td><td class="n hs">${of[c.id]?money(of[c.id].net,of[c.id].currency):'—'}</td><td>${badge(c)}${c.status==='failed'?`<span class="sub">${esc(FFAIL[c.fail]||'Recusado pelo banco')}</span>`:''}</td><td class="hs">${when(c.at)}<span class="sub met">${met(c)}</span></td><td class="n hs">${stripeA('payments/'+encodeURIComponent(c.id),'Abrir o pagamento de '+payer(c)+' no Stripe')}</td></tr>`).join('')}</tbody></table>${rows.length>st.pn?`<div class="cf"><button class="btn sm ghost" id="pmore">Ver mais pagamentos</button></div>`:''}</div>${F.charges_more||F.tx_more?'<p class="note" style="margin-top:12px">Há mais movimentos do que os que cabem aqui. Para a lista completa usa os relatórios do Stripe.</p>':''}`:`<div class="empty">${none}</div>`):`<div class="tw">${no('charges')}</div>`);
+  (rows.length?`<div class="tw pt"><table><thead><tr><th scope="col">Pessoa</th><th scope="col" class="n">Valor</th><th scope="col" class="n hs">Líquido</th><th scope="col">Estado</th><th scope="col" class="hs">Data</th><th scope="col" class="hs">Método</th><th scope="col" class="hs"><span class="sr">Stripe</span></th></tr></thead><tbody>${rows.slice(0,st.pn).map(c=>`<tr><td>${c.user_id&&c.name?`<a class="lnk" href="#utilizador-${esc(c.user_id)}">${esc(c.name)}</a>`:esc(payer(c))}${c.name&&c.email?`<span class="sub">${esc(c.email)}</span>`:''}</td><td class="n">${money(c.amount,c.currency)}${c.refunded&&c.refunded<c.amount?`<span class="sub">${money(-c.refunded,c.currency)}</span>`:''}</td><td class="n hs">${of[c.id]?money(of[c.id].net,of[c.id].currency):'—'}</td><td>${badge(c)}${c.status==='failed'?`<span class="sub">${esc(FFAIL[c.fail]||'Recusado pelo banco')}</span>`:''}</td><td class="hs">${when(c.at)}</td><td class="hs"><span class="met">${met(c)||'—'}</span></td><td class="n hs">${stripeA('payments/'+encodeURIComponent(c.id),'Abrir o pagamento de '+payer(c)+' no Stripe')}</td></tr>`).join('')}</tbody></table>${rows.length>st.pn?`<div class="cf"><button class="btn sm ghost" id="pmore">Ver mais pagamentos</button></div>`:''}</div>${F.charges_more||F.tx_more?'<p class="note" style="margin-top:12px">Há mais movimentos do que os que cabem aqui. Para a lista completa usa os relatórios do Stripe.</p>':''}`:`<div class="empty">${none}</div>`):`<div class="tw">${no('charges')}</div>`);
  const outs=`<h2 class="ct" style="margin:28px 0 12px">Transferências para o banco</h2>`+(F.payouts?F.payouts.length?`<div class="tw"><table><thead><tr><th scope="col">Chega ao banco</th><th scope="col" class="n">Valor</th><th scope="col">Estado</th><th scope="col" class="hs"><span class="sr">Stripe</span></th></tr></thead><tbody>${F.payouts.map(p=>{const b=PAYO[p.status]||[p.status,''];return `<tr><td>${day(p.arrival)}</td><td class="n">${money(p.amount,p.currency)}</td><td><span class="badge ${b[1]}">${esc(b[0])}</span></td><td class="n hs">${stripeA('payouts/'+encodeURIComponent(p.id),'Abrir a transferência de '+day(p.arrival)+' no Stripe')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Ainda não houve transferências para o banco.</div>':`<div class="tw">${no('payouts')}</div>`);
  return h+warn+cards+`<div class="grid">${sumCard}${histCard}</div>`+dispCard+pays+outs}
 function finCsv(){const F=st.fin,ch=Object.fromEntries((F.charges||[]).map(c=>[c.id,c])),n=c=>(c/100).toFixed(2).replace('.',','),
