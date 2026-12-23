@@ -16,6 +16,17 @@ jobs:
         projeto: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
+      - name: Confirmar o acesso ao Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          grep -qx tudo tools/fotos/pedido.txt || exit 0
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Falta o segredo CLOUDFLARE_API_TOKEN"; exit 1; fi
+          ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id // empty')
+          if [ -z "$ID" ]; then echo "::error::O token não dá acesso a nenhuma conta"; exit 1; fi
+          echo "::add-mask::$ID"; echo "CLOUDFLARE_ACCOUNT_ID=$ID" >> "$GITHUB_ENV"
+          C=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$ID/pages/projects")
+          if [ "$C" != 200 ]; then echo "::error::O token não consegue ver o Cloudflare Pages ($C)"; exit 1; fi
       - run: pip install -q pillow
       - name: Copiar fotos
         run: python3 tools/fotos/fotos.py ${{ matrix.projeto }} $(sed -n 's/^teste \([0-9]\+\)$/\1/p' tools/fotos/pedido.txt)
@@ -25,8 +36,6 @@ jobs:
           P: vcardshow-fotos-${{ matrix.projeto }}
         run: |
           if ! grep -qx tudo tools/fotos/pedido.txt; then echo "Teste, sem envio"; exit 0; fi
-          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Falta o segredo CLOUDFLARE_API_TOKEN"; exit 1; fi
-          export CLOUDFLARE_ACCOUNT_ID=$(curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
           npx --yes wrangler@4 pages project create "$P" --production-branch main || true
           npx --yes wrangler@4 pages deploy fotos-out --project-name "$P" --branch main --commit-dirty=true
           curl -sf "https://$P.pages.dev/falhas.json" > /dev/null && echo "::notice title=site $P::no ar"
