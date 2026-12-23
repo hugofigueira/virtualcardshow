@@ -4,7 +4,7 @@ import json, os
 MAX = 9500
 F = 'cartas/fotos.json'
 plano = json.load(open(F)) if os.path.exists(F) else {}
-cartas = {l: json.load(open(f'cartas/{l}.json')) for l in ('en', 'jp', 'cn')}
+cartas = {l: json.load(open(f'cartas/{l}.json')) for l in ('en', 'jp', 'cn', 'tw')}
 usados = {}
 for l, sets in plano.items():
     for ref, n in sets.items():
