@@ -42,10 +42,31 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .btn.icon{width:32px;height:32px;padding:0}
 .btn:disabled{opacity:.5;cursor:default}
 
+/* logótipo horizontal, igual ao da navbar do site */
+@property --p{syntax:'<percentage>';inherits:true;initial-value:0%}
+.fm{position:relative;width:96px;height:78px}
+.fm span{position:absolute;bottom:0;width:44px;height:62px;background:var(--s1);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.fm span::before,.fm i::before,.fm i::after{content:'';position:absolute;box-sizing:border-box;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;background-position:var(--p) var(--p);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.fm span::before{inset:0;border-radius:8px;padding:2px}
+.fm span:nth-child(1){left:9px;rotate:-14deg}.fm span:nth-child(2){right:9px;rotate:13deg;z-index:1}.fm span:not(:nth-child(3)) i,.fm span:not(:nth-child(3))::after{display:none}.fm span:nth-child(3){left:50%;margin-left:-24px;width:48px;height:68px;bottom:4px;z-index:2}
+.fm i{position:relative;box-sizing:border-box;width:22px;height:22px;display:block}
+.fm span::after{content:'';position:absolute;left:50%;top:50%;width:22px;height:2px;margin:-1px 0 0 -11px;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;background-position:var(--p) var(--p);-webkit-mask:linear-gradient(#000,#000) left/29% 100% no-repeat,linear-gradient(#000,#000) right/29% 100% no-repeat;mask:linear-gradient(#000,#000) left/29% 100% no-repeat,linear-gradient(#000,#000) right/29% 100% no-repeat}
+.fm i::before{inset:0;border-radius:50%;padding:2px}
+.fm i::after{width:42%;height:42%;left:29%;top:29%;border-radius:50%;padding:2px}
+@keyframes floatsm{0%,100%{translate:0 0}50%{translate:0 -5px}}.fm span{animation:floatsm 4s ease-in-out infinite}.fm span:nth-child(1){animation-delay:var(--d,0s)}.fm span:nth-child(2){animation-delay:calc(var(--d,0s) - 1.3s)}.fm span:nth-child(3){animation-delay:calc(var(--d,0s) - 2.6s)}@media (prefers-reduced-motion:reduce){.fm span{animation:none}}
+.logo{display:inline-flex;align-items:center;gap:12px;color:#fff;animation:lp 5s ease-in-out var(--d,0s) infinite alternate}
+.logo .hm{flex:none;width:60px;height:48px;position:relative}
+.logo .hm .fm{position:absolute;left:0;top:0;transform:scale(.62);transform-origin:0 0}
+.logo .lt{display:flex;flex-direction:column;gap:5px}
+.logo .lv{font:500 11px var(--display);letter-spacing:.32em;line-height:1}
+.logo b{font:700 21px var(--display);letter-spacing:.1em;line-height:1;color:transparent;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;background-position:var(--p) var(--p)}
+@keyframes lp{to{--p:100%}}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+
 /* shell */
 .shell{display:grid;grid-template-columns:256px minmax(0,1fr);height:100vh}
 .side{display:flex;flex-direction:column;gap:4px;padding:8px 8px 8px 12px;overflow-y:auto}
-.sh{display:flex;align-items:center;gap:10px;height:56px;padding:0 6px;font:600 15px var(--display);letter-spacing:.01em}
+.sh{display:flex;align-items:center;height:64px;padding:0 6px;flex:none}
 .sg{padding:12px 0 0}
 .ni{display:flex;align-items:center;gap:10px;white-space:nowrap;width:100%;height:36px;padding:0 10px;border-radius:8px;border:0;background:none;color:var(--mute);text-align:left;font:500 14px var(--body);text-decoration:none}
 .ni:hover{background:rgba(255,255,255,.06);color:#fff}
@@ -249,7 +270,8 @@ const P={grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" he
  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',back:'<path d="m15 18-6-6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',log:'<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
-const LOGO='<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38E8FF"/><stop offset=".55" stop-color="#6C5CFF"/><stop offset="1" stop-color="#FF4FD8"/></linearGradient></defs><g fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linejoin="round"><rect x="8" y="16" width="22" height="32" rx="4" transform="rotate(-14 19 32)"/><rect x="34" y="16" width="22" height="32" rx="4" transform="rotate(14 45 32)"/><rect x="21" y="12" width="22" height="34" rx="4" fill="#14143A"/><circle cx="32" cy="29" r="6"/><circle cx="32" cy="29" r="2"/></g></svg>';
+/* o menu é redesenhado a cada ação: o atraso negativo mantém a animação no ponto em que ia */
+const logo=()=>`<span class="logo" role="img" aria-label="Virtual Cardshow" style="--d:-${(performance.now()/1000%60).toFixed(2)}s"><span class="hm" aria-hidden="true"><span class="fm"><span><i></i></span><span><i></i></span><span><i></i></span></span></span><span class="lt" aria-hidden="true"><span class="lv">VIRTUAL</span><b>CARDSHOW</b></span></span>`;
 const KIND={sugestao:'Sugestão',erro:'Erro',denuncia:'Denúncia',outro:'Outro'};
 const PLAN={col:['Colecionador','#A9A8D0'],ven:['Vendedor','#38E8FF'],dea:['Dealer','#FFC857']};
 const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',registo:'Registo'};
@@ -423,7 +445,7 @@ function cardsHTML(){
 /* ---------- registo ---------- */
 function logHTML(){return head('Registo','As últimas 100 ações feitas no admin e as suspensões automáticas.')+(!st.log?loading():st.log.length?`<div class="tw">${logRows(st.log,true)}</div>`:'<div class="empty">Ainda não há ações registadas.</div>')}
 
-function loginHTML(){return `<main class="login"><form class="lbox" id="lf"><div class="sh" style="padding:0">${LOGO}<span>Virtual Cardshow · Admin</span></div><h1>Entrar</h1>
+function loginHTML(){return `<main class="login"><form class="lbox" id="lf">${logo()}<h1>Entrar no admin</h1>
 <label>Email<input type="email" id="em" autocomplete="username" required></label>
 <label>Palavra-passe<input type="password" id="pw" autocomplete="current-password" required></label>
 <p class="err" id="er" role="alert">${esc(st.err)}</p>
@@ -433,7 +455,7 @@ function bellHTML(S){const l=[['mail','var(--cyan)','Contactos novos',S.contacts
  return `<h2 class="ct">Por tratar</h2>${l.length?`<ul class="ls">${l.map(x=>todo(...x)).join('')}</ul>`:'<p class="cd">Está tudo tratado.</p>'}`}
 function shell(inner){
  const S=st.stats||{},nc=S.contacts_new||0,nr=S.reports_open||0,nk=S.cardrep_open||0,nt=nc+nr+nk+(S.past_due||0);
- return `<div class="shell"><nav class="side" id="side" aria-label="Navegação"><div class="sh">${LOGO}<span>Virtual Cardshow</span></div>
+ return `<div class="shell"><nav class="side" id="side" aria-label="Navegação"><div class="sh">${logo()}</div>
  ${nc?`<a class="btn pri" href="#contactos" style="width:100%;justify-content:flex-start;margin:4px 0">${ic('mail')}<span>Contactos novos (${nc})</span></a>`:''}
  <div class="sg">${ni('painel','Dashboard','grid')}</div>
  <div class="sg">${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}</div>
