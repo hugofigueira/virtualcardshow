@@ -426,7 +426,7 @@ function ni(id,label,icon,n=0){const cur=st.view===id||(id==='utilizadores'&&st.
 function shell(inner){
  const S=st.stats||{},nc=S.contacts_new||0,nr=S.reports_open||0,nk=S.cardrep_open||0,nt=nc+nr+nk+(S.past_due||0);
  return `<div class="shell"><nav class="side" id="side" aria-label="Navegação"><div class="sh">${LOGO}<span>Virtual Cardshow</span></div>
- <a class="btn pri" href="#contactos" style="width:100%;justify-content:flex-start;margin:4px 0">${ic('mail')}<span>Contactos novos${nc?` (${nc})`:''}</span></a>
+ ${nc?`<a class="btn pri" href="#contactos" style="width:100%;justify-content:flex-start;margin:4px 0">${ic('mail')}<span>Contactos novos (${nc})</span></a>`:''}
  <div class="sg">${ni('painel','Painel','grid')}</div>
  <div class="sg"><div class="sl">Hoje</div>${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}</div>
  <div class="sg"><div class="sl">Comunidade</div>${ni('utilizadores','Utilizadores','users')}${ni('subscricoes','Subscrições','card',S.past_due||0)}</div>
