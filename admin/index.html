@@ -203,6 +203,10 @@ h1:focus{outline:none}
 .badge.ven{background:rgba(56,232,255,.16);color:var(--cyan)}
 .who{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .who .av{width:40px;height:40px;font-size:15px}
+.ubn{height:clamp(110px,18vw,200px);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--s1)}
+.ubn img{display:block;width:100%;height:100%;object-fit:cover}
+.ubn+.who{align-items:flex-end;padding:0 16px;margin-top:-36px;position:relative}
+.ubn+.who .av{width:80px;height:80px;font-size:28px;box-shadow:0 0 0 4px var(--bg)}
 .who .li-t{flex:1 1 220px}
 .who .li-t p{white-space:normal;overflow-wrap:anywhere}
 .case{background:var(--s1);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
@@ -436,7 +440,7 @@ function logRows(l,full){return `<ul class="ls logl">${l.map(x=>`<li><div class=
 function personHTML(){
  const back=`<a class="back" href="#utilizadores">${ic('back')}Utilizadores</a>`,u=st.person;
  if(!u)return back+'<h1 class="sr" tabindex="-1">Utilizador</h1>'+loading();
- return back+`<div class="who">${avt(u)}<div class="li-t"><h1 tabindex="-1" style="font:600 22px var(--display)">${esc(u.name)}</h1></div>${planB({plan:u.plan,trial:!!u.trial_until})}${suspB(u)}</div>
+ return back+`${u.banner?`<div class="ubn"><img src="${esc(u.banner)}" alt="Capa de ${esc(u.name)}" decoding="async"></div>`:''}<div class="who">${avt(u)}<div class="li-t"><h1 tabindex="-1" style="font:600 22px var(--display)">${esc(u.name)}</h1></div>${planB({plan:u.plan,trial:!!u.trial_until})}${suspB(u)}</div>
  ${u.suspended?`<p class="note warn" style="margin-top:12px">Suspensa desde ${when(u.susp_at)}. Motivo: ${esc(u.susp_reason||'sem motivo')}</p>`:''}
  <div class="acts" style="margin-top:16px">${u.suspended?`<button class="btn sm pri" data-unsusp="${esc(u.id)}">Levantar suspensão</button>`:`<button class="btn sm" data-susp="${esc(u.id)}">Suspender conta</button>`}<a class="btn sm" href="mailto:${esc(encodeURIComponent(u.email).replace(/%40/g,'@'))}">Enviar email</a><a class="btn sm" href="../#mesa-${esc(u.id)}" target="_blank" rel="noopener">Abrir a mesa ${ic('ext')}</a>${u.reports_total?`<a class="btn sm" href="#denuncias" data-rf="todas">Ver ${pl(u.reports_total,'denúncia','denúncias')}</a>`:''}</div>
  <div class="facts">${facts('Conta',[['Email',esc(u.email)],['Mesa',esc(u.table_code)+(u.table_open?'':' (fechada)')],['Localidade',esc(u.city)+', '+esc(u.district)],['Registo',day(u.created_at)],['Última entrada',u.last_sign_in?ago(u.last_sign_in):'nunca']])}
@@ -639,8 +643,8 @@ async function openConv(id,rid){
   if(st.conv[rid])st.conv[rid]=m}
  catch(e){console.error(e);delete st.conv[rid];toast(errTxt(e))}
  paint()}
-/* foto de perfil que não abre: fica a inicial, que está por baixo */
-root.addEventListener('error',e=>{if(e.target.matches('.av img'))e.target.remove()},true);
+/* foto de perfil que não abre: fica a inicial, que está por baixo. Capa que não abre: sai */
+root.addEventListener('error',e=>{if(e.target.matches('.av img'))e.target.remove();else if(e.target.matches('.ubn img'))e.target.parentNode.remove()},true);
 root.addEventListener('submit',async e=>{
  if(e.target.dataset.form==='card'){e.preventDefault();const f=e.target,[set,num]=f.dataset.k.split('|'),er=f.querySelector('.err'),b=f.querySelector('[type=submit]');er.textContent='';b.disabled=true;
   try{await rpc('admin_card_save',{p_set:set,p_number:num,p_name:f.n.value.trim(),p_rarity:f.r.value,p_image:f.i.value.trim()})}catch(x){console.error(x);b.disabled=false;er.textContent=errTxt(x);return}
