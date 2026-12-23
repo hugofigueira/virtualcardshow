@@ -47,11 +47,20 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .side{display:flex;flex-direction:column;gap:4px;padding:8px 8px 8px 12px;overflow-y:auto}
 .sh{display:flex;align-items:center;gap:10px;height:56px;padding:0 6px;font:600 15px var(--display);letter-spacing:.01em}
 .sg{padding:12px 0 0}
-.sl{padding:0 8px 6px;font-size:12px;color:var(--mute)}
 .ni{display:flex;align-items:center;gap:10px;white-space:nowrap;width:100%;height:36px;padding:0 10px;border-radius:8px;border:0;background:none;color:var(--mute);text-align:left;font:500 14px var(--body);text-decoration:none}
 .ni:hover{background:rgba(255,255,255,.06);color:#fff}
 .ni[aria-current=page]{background:rgba(255,255,255,.09);color:#fff;font-weight:600}
-.ni .cnt{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:var(--pink);color:var(--ink);font:700 12px var(--display);display:grid;place-items:center;padding:0 6px}
+.cnt{min-width:20px;height:20px;border-radius:10px;background:var(--pink);color:var(--ink);font:700 12px var(--display);display:grid;place-items:center;padding:0 6px}
+.ni .cnt{margin-left:auto}
+.bell{position:relative}
+.bell .cnt{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;font-size:11px}
+#bp{position:fixed;inset:60px 24px auto auto;width:min(320px,calc(100vw - 32px));margin:0;padding:0;background:var(--s1);color:var(--txt);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+#bp h2{padding:14px 16px;border-bottom:1px solid var(--line)}
+#bp p{padding:16px}
+#bp li{padding:0}
+#bp .tl{padding:12px 16px}
+#bp .tl:hover{background:rgba(255,255,255,.06)}
+#bp .tl:focus-visible{outline-offset:-2px}
 .sf{margin-top:auto;display:flex;flex-direction:column;gap:2px}
 .news{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px 14px;margin-bottom:8px;display:flex;flex-direction:column;gap:3px}
 .news b{font:600 13px var(--display)}
@@ -246,7 +255,7 @@ const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">
 const LOGO='<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38E8FF"/><stop offset=".55" stop-color="#6C5CFF"/><stop offset="1" stop-color="#FF4FD8"/></linearGradient></defs><g fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linejoin="round"><rect x="8" y="16" width="22" height="32" rx="4" transform="rotate(-14 19 32)"/><rect x="34" y="16" width="22" height="32" rx="4" transform="rotate(14 45 32)"/><rect x="21" y="12" width="22" height="34" rx="4" fill="#14143A"/><circle cx="32" cy="29" r="6"/><circle cx="32" cy="29" r="2"/></g></svg>';
 const KIND={sugestao:'Sugestão',erro:'Erro',denuncia:'Denúncia',outro:'Outro'};
 const PLAN={col:['Colecionador','#A9A8D0'],ven:['Vendedor','#38E8FF'],dea:['Dealer','#FFC857']};
-const VIEWS={painel:'Painel',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',registo:'Registo'};
+const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',registo:'Registo'};
 const RARS=['Common','Uncommon','Rare','Rare Holo','Fixed','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Mega Attack Rare','Mega Ultra Rare','ACE SPEC Rare','Shiny Rare','Shiny Ultra Rare','Black White Rare','Futuristic Rare','Art Rare','Special Art Rare','Super Rare','Character Rare','Character Super Rare','Shiny Super Rare','Triple Rare','Secret Rare','Radiant Rare','Amazing Rare','Shining Rare','Prism Rare','Trainer Rare','Rare PRIME','LEGEND','Pikachu Rare','Classic Collection','Promo','Black Star Promo'];
 const ACT={suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta'};
 const ERR={sem_permissao:'Esta conta não tem acesso ao admin.',falta_motivo:'Escreve o motivo da suspensão.',utilizador_inexistente:'Esta conta já não existe.',faltam_dados:'Preenche o nome da carta.',foto_nao_permitida:'Esse endereço de foto não é aceite. Usa uma foto do TCGdex, CardTrader, Limitless, pokemontcg.io, Serebii, artofpkm ou pokemon-card.com.',sem_denuncia:'Só podes ver conversas denunciadas.'};
@@ -300,7 +309,7 @@ function painelHTML(){
  const paying=s.pay_ven+s.pay_dea,mrr=s.pay_ven*4.99+s.pay_dea*9.99;
  const rows=st.series,tot=rows.reduce((a,r)=>a+r.signups,0);
  const planParts=[{l:'Colecionador',v:s.col,c:'#A9A8D0'},{l:'Vendedor',v:Math.max(0,s.ven),c:'#38E8FF'},{l:'Dealer',v:s.dea,c:'#FFC857'}];
- return `<div class="title"><div><h1 tabindex="-1">Painel</h1><p>Resumo do site em tempo real.</p></div></div>
+ return `<div class="title"><div><h1 tabindex="-1">Dashboard</h1><p>Resumo do site em tempo real.</p></div></div>
  <div class="grid">
  ${stat('Utilizadores',s.users,delta(s.new7,s.new_prev7,'novos vs semana anterior'))}
  ${stat('Subscritores a pagar',paying,`<span>${eur(mrr)}/mês bruto (com IVA)</span>`)}
@@ -423,19 +432,21 @@ function loginHTML(){return `<main class="login"><form class="lbox" id="lf"><div
 <p class="err" id="er" role="alert">${esc(st.err)}</p>
 <button class="btn pri" type="submit" style="height:40px">Entrar</button></form></main>`}
 function ni(id,label,icon,n=0){const cur=st.view===id||(id==='utilizadores'&&st.view==='utilizador');return `<a class="ni" href="#${id}" ${cur?'aria-current="page"':''}>${ic(icon)}<span>${label}</span>${n?`<span class="cnt"><span aria-hidden="true">${n}</span><span class="sr">, ${n} por tratar</span></span>`:''}</a>`}
+function bellHTML(S){const l=[['mail','var(--cyan)','Contactos novos',S.contacts_new,'contactos'],['flag','var(--gold)','Denúncias abertas',S.reports_open,'denuncias'],['layers','var(--pink)','Cartas reportadas',S.cardrep_open,'cartas'],['card','var(--violet)','Pagamentos em falta',S.past_due,'subscricoes','falta']].filter(x=>x[3]);
+ return `<h2 class="ct">Por tratar</h2>${l.length?`<ul class="ls">${l.map(x=>todo(...x)).join('')}</ul>`:'<p class="cd">Está tudo tratado.</p>'}`}
 function shell(inner){
  const S=st.stats||{},nc=S.contacts_new||0,nr=S.reports_open||0,nk=S.cardrep_open||0,nt=nc+nr+nk+(S.past_due||0);
  return `<div class="shell"><nav class="side" id="side" aria-label="Navegação"><div class="sh">${LOGO}<span>Virtual Cardshow</span></div>
  ${nc?`<a class="btn pri" href="#contactos" style="width:100%;justify-content:flex-start;margin:4px 0">${ic('mail')}<span>Contactos novos (${nc})</span></a>`:''}
- <div class="sg">${ni('painel','Painel','grid')}</div>
- <div class="sg"><div class="sl">Hoje</div>${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}</div>
- <div class="sg"><div class="sl">Comunidade</div>${ni('utilizadores','Utilizadores','users')}${ni('subscricoes','Subscrições','card',S.past_due||0)}</div>
- <div class="sg"><div class="sl">Sistema</div>${ni('registo','Registo','log')}</div>
+ <div class="sg">${ni('painel','Dashboard','grid')}</div>
+ <div class="sg">${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}</div>
+ <div class="sg">${ni('utilizadores','Utilizadores','users')}${ni('subscricoes','Subscrições','card',S.past_due||0)}</div>
+ <div class="sg">${ni('registo','Registo','log')}</div>
  <div class="sf"><div class="news"><b>Avisos do fim do teste Dealer</b><span>Enviados ao sino aos 7 e 2 dias.</span></div>
  <a class="ni" href="../" target="_blank" rel="noopener">${ic('ext')}<span>Abrir o site</span></a>
  <a class="ni" href="https://dashboard.stripe.com/" target="_blank" rel="noopener">${ic('ext')}<span>Stripe</span></a></div></nav><button class="scrim" id="mx" tabindex="-1" aria-label="Fechar menu"></button>
  <div class="panel"><header class="hd"><div class="hl"><button class="btn icon ghost menu" id="mn" aria-label="Menu" aria-controls="side" aria-expanded="${document.body.classList.contains('nav-open')}">${ic('menu')}</button><div class="crumb"><span>Admin</span><span aria-hidden="true">/</span><b>${VIEWS[st.view]}</b></div></div>
- <div class="hr"><button class="btn icon" id="rf" aria-label="Atualizar">${ic('refresh')}</button><a class="btn icon" href="#painel" aria-label="Por tratar: ${nt}" title="Por tratar: ${nt}">${ic('bell')}</a><span class="vsep"></span><button class="btn sm" id="out">${ic('out')}Sair</button></div></header>
+ <div class="hr"><button class="btn icon" id="rf" aria-label="Atualizar">${ic('refresh')}</button><button class="btn icon bell" id="bl" popovertarget="bp" aria-label="Por tratar: ${nt}" title="Por tratar">${ic('bell')}${nt?`<span class="cnt" aria-hidden="true">${nt>99?'99+':nt}</span>`:''}</button><div id="bp" popover role="dialog" aria-label="Por tratar">${bellHTML(S)}</div><span class="vsep"></span><button class="btn sm" id="out">${ic('out')}Sair</button></div></header>
  <main class="content" id="content">${inner}</main></div></div>`}
 const HTML={painel:painelHTML,contactos:contactsHTML,denuncias:reportsHTML,cartas:cardsHTML,utilizadores:usersHTML,utilizador:personHTML,subscricoes:subsHTML,registo:logHTML};
 /* a página é redesenhada por inteiro: guarda e repõe o foco no mesmo controlo */
@@ -526,7 +537,9 @@ root.addEventListener('click',async e=>{
  if(t.matches('.side a[href^="#"]')&&t.hash===location.hash){navOpen(false);return}
  if(d.f){st.filter=d.f;paint();return}
  if(d.rf){st.rf=d.rf;if(t.tagName==='BUTTON')paint();return}
- if(d.sf){st.sf=d.sf;if(t.tagName==='BUTTON')paint();return}
+ if(d.sf)st.sf=d.sf;
+ if(t.closest('#bp')&&t.hash===location.hash){e.preventDefault();paint(true);return}
+ if(d.sf){if(t.tagName==='BUTTON')paint();return}
  if(d.cf){st.cf=d.cf;st.edit=null;paint();return}
  if(d.uf){st.uf=d.uf;st.uo=0;paint();await refresh();return}
  if(t.id==='uprev'||t.id==='unext'){st.uo=Math.max(0,st.uo+(t.id==='unext'?PG:-PG));await refresh();document.getElementById('content').scrollTop=0;return}
