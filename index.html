@@ -1109,7 +1109,9 @@ function setFrom(txt,lg){
 function estadoFrom(txt){const t=nz(txt)||'nm',m={nm:0,'near mint':0,mint:0,ex:1,excellent:1,excelente:1,lp:2,'lightly played':2,'light played':2,good:2,pl:3,played:3,poor:3}[t];return m==null?null:ESTADOS[m][0]}
 const newRow=o=>{const r=Object.assign({id:'d'+DUID++,set:'',orig:'',num:'',estado:'Near Mint',qtd:1,preco:'',img:'',nome:'',rar:'',busca:''},o);r.num=numJunto(r.set,r.num);return r};
 /* número escrito sem a barra: 020707 é 0207/07 nos Gem Pack, 012165 é 012/165 nos outros sets */
-const numJunto=(set,n)=>/^\d{6}$/.test(n)&&SETINFO[set]?n.slice(0,/^CBB/.test(SETINFO[set].code)?4:3):n;
+/* promos inglesas: o TCGdex junta o código do set ao número (SWSH066); nós mostramos só 066 */
+const PREF={swshp:'SWSH',smp:'SM',xyp:'XY',bwp:'BW',hgssp:'HGSS',dpp:'DP',cel25cc:'CC'},semPref=(set,n)=>{const p=PREF[(SETINFO[set]||{}).ref];return p?n.replace(new RegExp('^'+p+'(?=\\d)','i'),''):n};
+const numJunto=(set,n)=>/^\d{6}$/.test(n)&&SETINFO[set]?n.slice(0,/^CBB/.test(SETINFO[set].code)?4:3):semPref(set,n);
 const cleanNum=n=>String(n||'').replace(/^'/,'').replace(/\s+/g,'').toUpperCase();
 /* 3, 003 e 003/165 são o mesmo número */
 const numKey=n=>cleanNum(n).replace(/^DPBP#?/,'').split('/')[0].replace(/^([A-Z]*)0+(?=\d)/,'$1');
@@ -1136,8 +1138,8 @@ const fotoC=(i,k,c,mini)=>{const l=i.lang.toLowerCase(),n=(FOTOP[l]||{})[i.ref];
 function fotoErr(e){const o=e.dataset.o;if(o){delete e.dataset.o;e.src=o}else e.replaceWith('Sem foto')}
 async function asiaCard(i,num){const k=numKey(num),c=(await setCartas(i))[k];return c?{num:c[0],nome:c[1],rar:c[2],img:fotoC(i,k,c)}:null}
 async function tcgdexCard(i,num){
- const n=cleanNum(num).split('/')[0],k=numKey(num),g=(n.match(/^(TG|GG|SV)\d/)||[])[1],id=g==='SV'&&i.ref==='sm115'?'sma':i.ref+(g?g.toLowerCase():'');
- for(const x of new Set([n,n.replace(/\d[A-Z]$/,m=>m.toLowerCase()),k,k.replace(/\d[A-Z]$/,m=>m.toLowerCase()),k.padStart(3,'0'),k.replace(/^([A-Z]+)(\d+)$/,(m,p,d)=>p+d.padStart(p==='SV'?3:2,'0'))])){const r=await ftime(`https://api.tcgdex.net/v2/en/sets/${id}/${encodeURIComponent(x)}`);if(r.ok){const c=await r.json();return{num:c.localId||x,nome:c.name||'',rar:/^(none)?$/i.test(c.rarity||'')?rarEN(i.ref,c.localId):c.rarity,img:c.image?c.image+'/low.webp':FOTOSEN.test(i.ref)?FOTOS+i.ref+'/'+(c.localId||x)+'.webp':''}}if(r.status!==404)throw new Error('tcgdex')}
+ const pf=PREF[i.ref]||'',n0=cleanNum(num).split('/')[0],n=pf&&/^\d/.test(n0)?pf+n0:n0,k=numKey(n),g=(n.match(/^(TG|GG|SV)\d/)||[])[1],id=g==='SV'&&i.ref==='sm115'?'sma':i.ref+(g?g.toLowerCase():'');
+ for(const x of new Set([n,n.replace(/\d[A-Z]$/,m=>m.toLowerCase()),k,k.replace(/\d[A-Z]$/,m=>m.toLowerCase()),k.padStart(3,'0'),k.replace(/^([A-Z]+)(\d+)$/,(m,p,d)=>p+d.padStart(p==='SV'?3:2,'0'))])){const r=await ftime(`https://api.tcgdex.net/v2/en/sets/${id}/${encodeURIComponent(x)}`);if(r.ok){const c=await r.json();return{num:(c.localId||x).replace(new RegExp('^'+pf),''),nome:c.name||'',rar:/^(none)?$/i.test(c.rarity||'')?rarEN(i.ref,c.localId):c.rarity,img:c.image?c.image+'/low.webp':FOTOSEN.test(i.ref)?FOTOS+i.ref+'/'+(c.localId||x)+'.webp':''}}if(r.status!==404)throw new Error('tcgdex')}
  return null}
 /* outras fontes via função no servidor. O CardTrader não separa idiomas, por isso só serve para inglês; o Serebii dá fotos inglesas. */
 const EDGE='https://plwzswvpurackrcgmhcy.supabase.co/functions/v1/card-lookup';
@@ -1157,7 +1159,7 @@ async function fotoCN(set,i,c){
  return ''}
 async function tcgCard(set,num){
  const i=SETINFO[set];if(!i)return null;
- let a=null,err=null;if(i.ref)try{a=await (i.lang==='EN'&&!/^[A-Z]/.test(i.ref)?tcgdexCard:asiaCard)(i,num)}catch(e){err=e}
+ let a=null,err=null;if(i.ref)try{a=await asiaCard(i,num);if(!a&&i.lang==='EN'&&!/^[A-Z]/.test(i.ref))a=await tcgdexCard(i,num)}catch(e){err=e}
  if(a&&i.lang==='EN')try{const k=numKey(a.num);a.img=fotoC(i,k,(await setCartas(i))[k])||a.img}catch(e){}
  if(a&&a.nome&&i.lang==='CN'){a.img=a.img||await fotoCN(set,i,a);return a}
  if(a&&a.nome&&i.lang==='TW')return a;
@@ -1227,11 +1229,11 @@ const catN=(set,k)=>st.draft.reduce((n,r)=>n+(r.set===set&&numKey(r.num)===k?+r.
 const CIDX={},catQ=q=>q.length>1||/\d/.test(q);
 async function catIdx(l){
  if(CIDX[l])return;CIDX[l]='a';
- try{const L=[];for(const [,a] of SETDB[l])for(const [c,n,ref] of a){if(!ref)continue;const s=n+' ('+l+')',ns=nz(n+' '+c);for(const [k,x] of Object.entries(await setCartas(SETINFO[s])))L.push({s,k,c:x,nn:nz(x[1]),ns})}CIDX[l]=L}catch(e){CIDX[l]='x'}
+ try{const L=[];for(const [,a] of SETDB[l])for(const [c,n,ref] of a){if(!ref)continue;const s=n+' ('+l+')',ns=nz(n+' '+c);for(const [k,x] of Object.entries(await setCartas(SETINFO[s])))L.push({s,k,c:x,nn:nz(x[1]),ns,pk:(PREF[ref]||'')+k})}CIDX[l]=L}catch(e){CIDX[l]='x'}
  const v=document.getElementById('catv');if(v&&!st.cst&&st.clg===l&&catQ(nz(st.cq2)))v.innerHTML=catSets()}
 function catFind(L,q){
  const W=q.split(/\s+/),o=x=>x.nn===q?0:x.nn.startsWith(q)?1:x.nn.includes(q)?2:3;
- return L.filter(x=>{let ok=false;for(const w of W){const n=x.nn.includes(w)||(/\d/.test(w)&&numKey(w)===x.k);if(n)ok=true;else if(!x.ns.includes(w))return false}return ok}).map((x,i)=>[o(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
+ return L.filter(x=>{let ok=false;for(const w of W){const n=x.nn.includes(w)||(/\d/.test(w)&&[x.k,x.pk].includes(numKey(w)));if(n)ok=true;else if(!x.ns.includes(w))return false}return ok}).map((x,i)=>[o(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
 function catCartas(q){
  const l=st.clg,I=CIDX[l];if(!catQ(q))return '';
  if(!I)catIdx(l);
@@ -1246,7 +1248,7 @@ function catSets(){
 /* cópias que já tens no stock, por set e número */
 function catHave(){const have={};sel(ME).stock.forEach(i=>{const c=cat(i.cid);if(c&&c.num&&i.qtd>0){const k=c.s+'|'+numKey(c.num);have[k]=(have[k]||0)+i.qtd}});return have}
 function catTiles(){
- const s=st.cst,q=nz(st.cq2),qk=numKey(st.cq2),have=catHave();
+ const s=st.cst,q=nz(st.cq2),qk=numKey(semPref(s,cleanNum(st.cq2))),have=catHave();
  const L=Object.entries(st.ccs||{}).filter(([k,c])=>!q||nz(c[1]).includes(q)||(qk&&k===qk)||nz(c[0]).startsWith(q));
  return L.length?`<div class="cgrid">${L.map(([k,c])=>catTile(s,k,c,have)).join('')}</div>`:'<p class="note">Nenhuma carta encontrada neste set.</p>'}
 function catTile(s,k,c,have,ms){const n=catN(s,k),h=have[s+'|'+k];return `<div class="ctile${n?' on':''}" data-s="${esc(s)}" data-k="${esc(k)}"><button type="button" data-act="catadd" data-s="${esc(s)}" data-k="${esc(k)}" aria-label="Adicionar ${esc(c[1])}, número ${esc(c[0])}"><span class="cph0">${c[3]?`<img src="${esc(fotoC(SETINFO[s],k,c,1))}" data-o="${esc(fotoDe(c[3],1))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="fotoErr(this)">`:'Sem foto'}</span><b>${esc(c[1])}</b><span class="note">${/^SN-/.test(c[0])?'Sem número':esc(c[0])}${c[2]?' · '+esc(rarNome(c[2])):''}${h?` · <span class="chv">Tens ${h}</span>`:''}</span>${ms?`<span class="note cst">${esc(s.replace(/ \(..\)$/,''))}</span>`:''}</button><span class="cqt"><button type="button" data-act="catrem" data-s="${esc(s)}" data-k="${esc(k)}" aria-label="Tirar uma ${esc(c[1])}">−</button><span>${n}</span></span></div>`}
