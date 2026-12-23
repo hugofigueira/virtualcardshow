@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin · Virtual Cardshow</title>
+<meta name="theme-color" content="#0B0B1E">
+<link rel="icon" href="../icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="VC Admin">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
@@ -263,7 +268,9 @@ dialog .acts{justify-content:flex-end}
  .hd,.content{padding-left:16px;padding-right:16px}
 }
 @media (max-width:760px){.hs{display:none}.crumb{white-space:nowrap}.crumb span{display:none}.cf2{grid-template-columns:1fr}.pager{flex-wrap:wrap}td,th{padding-left:12px;padding-right:12px}}
-@media (max-width:600px){.grid{grid-template-columns:1fr}.c2{grid-column:auto}}
+@media (max-width:600px){.grid{gap:12px}.grid>:not(.stat){grid-column:1/-1}.badge{white-space:nowrap}.hd{gap:8px}.hr{gap:8px}.hr .vsep{display:none}}
+@media (max-width:460px){#out{width:44px;padding:0}#out span{position:absolute;left:-9999px}}
+@media (max-width:760px),(pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -314,16 +321,16 @@ function delta(cur,prev,foot){
  return `<span class="dl ${up?'up':'down'}">${ic(up?'up':'down')}${Math.abs(p).toFixed(1).replace('.',',')}%</span><span>${foot}</span>`}
 
 /* ---------- gráficos ---------- */
-const AW=640,AH=230,AL=34,AR=10,AT=10,AB=26;
+const MOB=matchMedia('(max-width:600px)').matches,AW=MOB?330:640,AH=MOB?210:230,AL=MOB?26:34,AR=10,AT=10,AB=26;
 function areaMax(rows){return Math.ceil(Math.max(4,...rows.map(r=>r.signups))/4)*4}
 function areaChart(rows){
  const n=rows.length,ymax=areaMax(rows),x=i=>AL+(AW-AL-AR)*(n<2?0:i/(n-1)),y=v=>AT+(AH-AT-AB)*(1-v/ymax);
  const pts=rows.map((r,i)=>[x(i),y(r.signups)]);
  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
  const area=line+` L${x(n-1).toFixed(1)} ${AH-AB} L${x(0).toFixed(1)} ${AH-AB} Z`;
- const grid=[0,1,2,3,4].map(k=>{const v=ymax/4*k,yy=y(v);return `<line x1="${AL}" x2="${AW-AR}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.1)" stroke-dasharray="3 4"/><text x="${AL-8}" y="${yy+4}" text-anchor="end" fill="#A9A8D0" font-size="11">${Math.round(v)}</text>`}).join('');
- const every=Math.max(1,Math.round(n/6));
- const xt=rows.map((r,i)=>i%every===0||i===n-1?`<text x="${x(i)}" y="${AH-6}" text-anchor="${i===n-1?'end':i===0?'start':'middle'}" fill="#A9A8D0" font-size="11">${r.day.slice(8,10)}/${r.day.slice(5,7)}</text>`:'').join('');
+ const grid=[0,1,2,3,4].map(k=>{const v=ymax/4*k,yy=y(v);return `<line x1="${AL}" x2="${AW-AR}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.1)" stroke-dasharray="3 4"/><text x="${AL-8}" y="${yy+4}" text-anchor="end" fill="#A9A8D0" font-size="12">${Math.round(v)}</text>`}).join('');
+ const every=Math.max(1,Math.round(n/(MOB?4:6)));
+ const xt=rows.map((r,i)=>i%every===0||i===n-1?`<text x="${x(i)}" y="${AH-6}" text-anchor="${i===n-1?'end':i===0?'start':'middle'}" fill="#A9A8D0" font-size="12">${r.day.slice(8,10)}/${r.day.slice(5,7)}</text>`:'').join('');
  const tot=rows.reduce((a,r)=>a+r.signups,0);
  return `<div class="chart" id="ach"><svg viewBox="0 0 ${AW} ${AH}" role="img" aria-label="Novos utilizadores por dia: ${tot} nos últimos ${n} dias"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38E8FF" stop-opacity=".4"/><stop offset="1" stop-color="#38E8FF" stop-opacity="0"/></linearGradient></defs>${grid}${xt}<path d="${area}" fill="url(#ag)"/><path d="${line}" fill="none" stroke="#38E8FF" stroke-width="2" stroke-linejoin="round"/><line id="avl" y1="${AT}" y2="${AH-AB}" stroke="rgba(255,255,255,.3)" style="display:none"/><circle id="adot" r="4" fill="#38E8FF" stroke="#14143A" stroke-width="2" style="display:none"/><rect id="aov" x="${AL}" y="${AT}" width="${AW-AL-AR}" height="${AH-AT-AB}" fill="transparent"/></svg><div class="tip" id="atip"></div></div>`}
 function wireArea(rows){
@@ -565,7 +572,7 @@ function shell(inner){
  <div class="sf"><a class="ni" href="../" target="_blank" rel="noopener">${ic('ext')}<span>Abrir o site</span></a>
  <a class="ni" href="https://dashboard.stripe.com/" target="_blank" rel="noopener">${ic('ext')}<span>Stripe</span></a></div></nav><button class="scrim" id="mx" tabindex="-1" aria-label="Fechar menu"></button>
  <div class="panel"><header class="hd"><div class="hl"><button class="btn icon ghost menu" id="mn" aria-label="Menu" aria-controls="side" aria-expanded="${document.body.classList.contains('nav-open')}">${ic('menu')}</button><div class="crumb"><span>Admin</span><span aria-hidden="true">/</span><b>${VIEWS[st.view]}</b></div></div>
- <div class="hr"><button class="btn icon" id="rf" aria-label="Atualizar">${ic('refresh')}</button><button class="btn icon bell" id="bl" popovertarget="bp" aria-label="Por tratar: ${nt}" title="Por tratar">${ic('bell')}${nt?`<span class="cnt" aria-hidden="true">${nt>99?'99+':nt}</span>`:''}</button><div id="bp" popover role="dialog" aria-label="Por tratar">${bellHTML(S)}</div><span class="vsep"></span><button class="btn sm" id="out">${ic('out')}Sair</button></div></header>
+ <div class="hr"><button class="btn icon" id="rf" aria-label="Atualizar">${ic('refresh')}</button><button class="btn icon bell" id="bl" popovertarget="bp" aria-label="Por tratar: ${nt}" title="Por tratar">${ic('bell')}${nt?`<span class="cnt" aria-hidden="true">${nt>99?'99+':nt}</span>`:''}</button><div id="bp" popover role="dialog" aria-label="Por tratar">${bellHTML(S)}</div><span class="vsep"></span><button class="btn sm" id="out">${ic('out')}<span>Sair</span></button></div></header>
  <main class="content" id="content">${inner}</main></div></div>`}
 const HTML={painel:painelHTML,contactos:contactsHTML,denuncias:reportsHTML,cartas:cardsHTML,utilizadores:usersHTML,utilizador:personHTML,subscricoes:subsHTML,financas:finHTML,avaliacoes:reviewsHTML,registo:logHTML};
 /* a página é redesenhada por inteiro: guarda e repõe o foco no mesmo controlo */

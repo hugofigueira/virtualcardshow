@@ -1,0 +1,16 @@
+{
+  "name": "Virtual Cardshow",
+  "short_name": "Cardshow",
+  "description": "O cardshow que cabe no teu bolso. Compra, vende e troca cartas Pokémon TCG, sem comissões.",
+  "lang": "pt-PT",
+  "id": "/virtualcardshow/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0B1E",
+  "theme_color": "#0B0B1E",
+  "icons": [
+    { "src": "icones/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
