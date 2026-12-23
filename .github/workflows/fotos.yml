@@ -1,0 +1,32 @@
+name: Fotos das cartas
+# corre quando muda tools/fotos/pedido.txt: "teste 40" copia só uma amostra, "tudo" copia e publica
+on:
+  push:
+    paths: [tools/fotos/pedido.txt]
+permissions:
+  contents: read
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        projeto: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - name: Copiar fotos
+        run: python3 tools/fotos/fotos.py ${{ matrix.projeto }} $(sed -n 's/^teste \([0-9]\+\)$/\1/p' tools/fotos/pedido.txt)
+      - name: Enviar para o Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          P: vcardshow-fotos-${{ matrix.projeto }}
+        run: |
+          if ! grep -qx tudo tools/fotos/pedido.txt; then echo "Teste, sem envio"; exit 0; fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Falta o segredo CLOUDFLARE_API_TOKEN"; exit 1; fi
+          export CLOUDFLARE_ACCOUNT_ID=$(curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
+          npx --yes wrangler@4 pages project create "$P" --production-branch main || true
+          npx --yes wrangler@4 pages deploy fotos-out --project-name "$P" --branch main --commit-dirty=true
+          curl -sf "https://$P.pages.dev/falhas.json" > /dev/null && echo "::notice title=site $P::no ar"
