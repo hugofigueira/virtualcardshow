@@ -8,7 +8,8 @@ OUT = 'fotos-out'
 SITE = f'https://vcardshow-fotos-{PROJ}.pages.dev/'
 ORIGEM = {'~': 'https://www.pokemon-card.com/assets/images/card_images/large/',
           '^': 'https://hugofigueira.github.io/virtualcardshow/cartas/fotos/',
-          '+': 'https://assets.tcgdex.net/en/', '*': 'https://www.cardtrader.com/uploads/blueprints/image/'}
+          '+': 'https://assets.tcgdex.net/en/', '*': 'https://www.cardtrader.com/uploads/blueprints/image/',
+          '!': 'https://cdn.artofpkm.com/'}
 nome = lambda k: re.sub(r'[^A-Za-z0-9-]', lambda m: '_%x' % ord(m[0]), k)
 def origem(p):
     u = ORIGEM[p[0]] + p[1:] if p[0] in ORIGEM else p
