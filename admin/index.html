@@ -185,6 +185,7 @@ td.m{color:var(--mute);width:48%;max-width:0;white-space:nowrap;overflow:hidden;
 .empty{border:1px dashed var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--mute)}
 
 /* contacts */
+.rep{border-left:2px solid var(--cyan);padding-left:12px;display:flex;flex-direction:column;gap:4px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .tab{height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--line);background:none;color:var(--mute);font:500 13px var(--body)}
 .tab[aria-pressed=true]{background:rgba(255,255,255,.09);color:#fff;border-color:rgba(255,255,255,.4)}
@@ -312,8 +313,8 @@ const KIND={sugestao:'Sugestão',erro:'Erro',denuncia:'Denúncia',outro:'Outro'}
 const PLAN={col:['Colecionador','#A9A8D0'],ven:['Vendedor','#38E8FF'],dea:['Dealer','#FFC857']};
 const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',avaliacoes:'Avaliações',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',financas:'Finanças',registo:'Registo'};
 const RARS=['Common','Uncommon','Rare','Rare Holo','Fixed','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Mega Attack Rare','Mega Ultra Rare','ACE SPEC Rare','Shiny Rare','Shiny Ultra Rare','Black White Rare','Futuristic Rare','Art Rare','Special Art Rare','Super Rare','Character Rare','Character Super Rare','Shiny Super Rare','Triple Rare','Secret Rare','Radiant Rare','Amazing Rare','Shining Rare','Prism Rare','Trainer Rare','Rare PRIME','LEGEND','Pikachu Rare','Classic Collection','Promo','Black Star Promo'];
-const ACT={suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta',esconder_avaliacao:'Avaliação escondida',mostrar_avaliacao:'Avaliação visível de novo',manter_avaliacao:'Avaliação reportada mantida'};
-const ERR={avaliacao_inexistente:'Esta avaliação já não existe.',sem_permissao:'Esta conta não tem acesso ao admin.',falta_motivo:'Escreve o motivo da suspensão.',utilizador_inexistente:'Esta conta já não existe.',faltam_dados:'Preenche o nome da carta.',foto_nao_permitida:'Esse endereço de foto não é aceite. Usa uma foto do TCGdex, CardTrader, Limitless, pokemontcg.io, Serebii, artofpkm ou pokemon-card.com.',sem_denuncia:'Só podes ver conversas denunciadas.'};
+const ACT={suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta',esconder_avaliacao:'Avaliação escondida',mostrar_avaliacao:'Avaliação visível de novo',manter_avaliacao:'Avaliação reportada mantida',responder_contacto:'Contacto respondido'};
+const ERR={resposta_invalida:'Escreve a resposta.',ja_respondido:'Este contacto já tem resposta.',sem_email:'Este contacto não deixou email.',avaliacao_inexistente:'Esta avaliação já não existe.',sem_permissao:'Esta conta não tem acesso ao admin.',falta_motivo:'Escreve o motivo da suspensão.',utilizador_inexistente:'Esta conta já não existe.',faltam_dados:'Preenche o nome da carta.',foto_nao_permitida:'Esse endereço de foto não é aceite. Usa uma foto do TCGdex, CardTrader, Limitless, pokemontcg.io, Serebii, artofpkm ou pokemon-card.com.',sem_denuncia:'Só podes ver conversas denunciadas.'};
 const errTxt=e=>{const m=String(e&&e.message||'');return ERR[m]||(/image_url/.test(m)?ERR.foto_nao_permitida:'Não foi possível concluir. Verifica a ligação e tenta outra vez.')};
 const st={view:'painel',uid:null,stats:null,series:[],days:30,recent:[],contacts:[],filter:'nova',err:'',user:null,
  reports:null,rf:'rever',conv:{},users:null,uq:'',uf:'todos',uo:0,person:null,subs:null,sf:'pagar',revs:null,vf:'todas',vn:50,fin:null,fm:'',pf:'todos',pn:20,cards:null,cf:'aberto',edit:null,log:null,fail:''};
@@ -392,7 +393,8 @@ function contactsHTML(){
   return `<article class="msg ${esc(c.status)}"><div class="mh"><span class="badge k-${esc(c.kind)}">${esc(KIND[c.kind]||c.kind)}</span><span class="meta">${esc(d)}</span>${c.status==='nova'?'<span class="badge nova">Nova</span>':''}</div>
   <div class="meta">${esc(c.name||'Sem nome')} · ${c.email?esc(c.email):'sem email'}</div>
   <p class="body">${esc(c.message)}</p>
-  <div class="acts">${mail?`<a class="btn sm pri" href="${mail}">Responder por email</a>`:''}
+  ${c.reply?`<div class="rep"><span class="meta">A tua resposta · ${esc(new Date(c.replied_at).toLocaleString('pt-PT',{dateStyle:'medium',timeStyle:'short'}))}</span><p class="body">${esc(c.reply)}</p></div>`:''}
+  <div class="acts">${mail?(c.reply?`<a class="btn sm" href="${mail}">Escrever outro email</a>`:`<button class="btn sm pri" data-reply="${esc(c.id)}">Responder por email</button>`):''}
   ${c.status!=='lida'?`<button class="btn sm" data-set="${esc(c.id)}" data-s="lida">Marcar como lida</button>`:''}
   ${c.status!=='resolvida'?`<button class="btn sm" data-set="${esc(c.id)}" data-s="resolvida">Marcar como resolvida</button>`:`<button class="btn sm" data-set="${esc(c.id)}" data-s="nova">Reabrir</button>`}</div></article>`}).join(''):`<div class="empty">Sem mensagens nesta lista.</div>`}`}
 
@@ -635,6 +637,15 @@ function askSuspend(id){
   b.disabled=true;try{await rpc('admin_suspend',{p_user:id,p_reason:r})}catch(x){console.error(x);b.disabled=false;d.querySelector('#se').textContent=errTxt(x);return}
   d.close();toast(`Conta de ${u.name||'utilizador'} suspensa.`);await refresh()};
  d.showModal();d.querySelector('#sr').focus()}
+function askReply(id){
+ const c=st.contacts.find(x=>x.id===id),d=document.getElementById('dlg');if(!c)return;
+ d.innerHTML=`<form method="dialog" id="rf2"><h2 id="dlgt">Responder a ${esc(c.name||c.email)}</h2><p class="note" style="max-height:120px;overflow:auto;white-space:pre-wrap">${esc(c.message)}</p><label for="rt">Resposta<textarea id="rt" maxlength="3000" rows="7" required aria-describedby="rth"></textarea><span class="hint" id="rth" style="font-weight:400;font-size:12px">Segue por email para ${esc(c.email)}, com a mensagem original. O contacto fica resolvido.</span></label><p class="err" id="re" role="alert"></p><div class="acts"><button class="btn" type="button" id="rx">Cancelar</button><button class="btn pri" type="submit">Enviar resposta</button></div></form>`;
+ d.querySelector('#rt').value=c.name?`Olá, ${c.name}.\n\n`:'Olá.\n\n';
+ d.querySelector('#rx').onclick=()=>d.close();
+ d.querySelector('#rf2').onsubmit=async e=>{e.preventDefault();const t=d.querySelector('#rt').value.trim(),b=d.querySelector('[type=submit]');if(t.length<2){d.querySelector('#re').textContent=ERR.resposta_invalida;d.querySelector('#rt').focus();return}
+  b.disabled=true;try{await rpc('admin_contact_reply',{p_id:id,p_text:t})}catch(x){console.error(x);b.disabled=false;d.querySelector('#re').textContent=errTxt(x);return}
+  d.close();toast('Resposta registada. O email segue dentro de 1 minuto.');await refresh()};
+ d.showModal();const t=d.querySelector('#rt');t.focus();t.setSelectionRange(t.value.length,t.value.length)}
 async function openConv(id,rid){
  if(st.conv[rid]){delete st.conv[rid];paint();return}
  st.conv[rid]='load';paint();
@@ -688,6 +699,7 @@ root.addEventListener('click',async e=>{
  if(t.id==='uprev'||t.id==='unext'){st.uo=Math.max(0,st.uo+(t.id==='unext'?PG:-PG));await refresh();document.getElementById('content').scrollTop=0;return}
  if(d.conv){await openConv(d.conv,d.r);return}
  if(d.susp){askSuspend(d.susp);return}
+ if(d.reply){askReply(d.reply);return}
  if(d.unsusp){await act(t,()=>rpc('admin_unsuspend',{p_user:d.unsusp}),'Suspensão levantada. A mesa voltou à sala.');return}
  if(d.arch){await act(t,()=>rpc('admin_reports_archive',{p_user:d.arch}),'Denúncias arquivadas.');return}
  if('edit' in d){const k=d.edit||st.edit;st.edit=d.edit||null;paint();const e2=st.edit?root.querySelector('form[data-form=card] input'):root.querySelector(`[data-edit="${CSS.escape(k)}"]`);if(e2)e2.focus();return}
