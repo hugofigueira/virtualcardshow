@@ -781,10 +781,10 @@ function viewPainel(){
  const resumo=me.dea?dashDealer(me,total,val,secE('bt g',''),secR('bt w','')):`<div class="dash" style="display:flex;flex-direction:column;gap:24px">
   ${me.cert?`<section class="card lockc" style="padding:24px;gap:16px;border-style:dashed;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between"><div style="flex:1 1 320px"><h2 style="font-size:18px">Dashboard completo</h2><p class="note" style="margin:6px 0 0;max-width:560px;line-height:1.6">Visitas à tua mesa e cartas mais vistas, para perceberes o que atrai compradores. Exclusivo do plano Dealer.</p></div><div>${lockLnk('Upgrade para Dealer · 9,99€/mês','#upgrade-dea')}</div></section>`:`<section class="card lockc" style="padding:24px;gap:16px;border-style:dashed;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between"><div style="flex:1 1 320px"><h2 style="font-size:18px">Um dashboard melhor</h2><p class="note" style="margin:6px 0 0;max-width:560px;line-height:1.6">Com o plano <b>Vendedor</b> ganhas o stock por estado e por raridade. Com o <b>Dealer</b> tens ainda as visitas à tua mesa e as cartas mais vistas.</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">${lockLnk('Upgrade para Vendedor · 4,99€/mês','#upgrade-ven')}${lockLnk('Upgrade para Dealer · 9,99€/mês','#upgrade-dea')}</div></section>`}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">${kp.map(([n,l,s])=>`<div class="card shine" style="padding:22px;gap:4px"><div class="note" style="font-weight:600">${l}</div><div style="font:700 30px var(--display)">${n}</div><div class="note">${s}</div></div>`).join('')}</div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:20px">
    ${me.cert?secE('card','padding:24px')+secR('card','padding:24px'):''}
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;align-items:start">${histCard('sales')}${histCard('buys')}</div></div>`;
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:20px;align-items:start">${histCard('sales')}${histCard('buys')}</div></div>`;
  /* ---- Stock ---- */
  const mL=LIM(me),meter=me.dea?'':`<div class="card" style="padding:18px 22px;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:18px">Cartas na mesa</h2><b style="font-size:14px">${total} / ${mL}</b></div><div style="height:8px;border-radius:99px;background:var(--line);overflow:hidden"><div style="height:100%;width:${Math.min(100,total/mL*100)}%;background:var(--lime)"></div></div>${total>=mL?`<p style="margin:2px 0 0;color:#FF8FA3;font-weight:600">Chegaste ao limite. <a href="#upgrade-${me.cert?'dea':'ven'}">Passa a ${me.cert?'Dealer':'Vendedor'}</a> para continuar a adicionar cartas.</p>`:''}</div>`;
  const sfe=st.sfe||'Todos',vs=st.vstock==='grid'?'grid':'list';
@@ -818,7 +818,7 @@ ${me.cert?featHTML(me):featLock(me)}
  <p class="note" style="margin:0">Sem comissão por venda. <a href="#planos">Comparar planos</a></p>
  <div class="chips" role="group" aria-label="Mudar de plano (teste)" style="align-items:center"><span class="note" style="font-weight:600">Mudar de plano (teste)</span>${['col','ven','dea'].map(k=>`<button class="chip" aria-pressed="${pk===k}" data-act="asplan" data-v="${k}">${PLN[k].n}</button>`).join('')}</div></div>`;
  const binders=`<div style="display:flex;flex-direction:column;gap:24px">${bindSec(me)}</div>`;
- const neg=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;align-items:start">${dealCard('buys')}${dealCard('sales')}</div>`;
+ const neg=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:20px;align-items:start">${dealCard('buys')}${dealCard('sales')}</div>`;
  const body={resumo,neg,stock,binders,mesa,plano}[tab];
  return `<section style="display:flex;flex-direction:column;gap:28px">${head}<div id="pp" role="tabpanel" aria-labelledby="pt-${tab}" tabindex="0" style="outline:none">${body}</div></section>`}
 
@@ -1536,7 +1536,7 @@ function liveAct(d){
   case'rsact':return false;
   case'ship':{const i=it();if(i&&i.deal)rpcDeal('confirm_shipping',{p_deal:i.deal.id,p_track:(d.tk!=null?d.tk:(g('tk-'+d.id)||'')).trim().toUpperCase()},'Envio confirmado. A carta saiu do teu stock.');return true}
   case'nread':st.notifs.forEach(n=>n.unread=false);render();SB.from('notifications').update({unread:false}).eq('user_id',ME).eq('unread',true).then(()=>{lastSig=''});return true;
-  case'nopen':{const n=st.notifs.find(x=>x.id===d.id);if(n){n.unread=false;SB.from('notifications').update({unread:false}).eq('id',n.id).then(()=>{});if(n.conv){st.thread=n.conv;st.mopen=true;markReadLive(n.conv)}}st.nopen=false;if(n&&n.k==='trial'){if(location.hash==='#planos')render();else location.hash='#planos';window.scrollTo(0,0);return true}if(location.hash==='#mensagens')render();else location.hash='#mensagens';window.scrollTo(0,0);return true}
+  case'nopen':{const n=st.notifs.find(x=>x.id===d.id);if(n){n.unread=false;SB.from('notifications').update({unread:false}).eq('id',n.id).then(()=>{});if(n.conv){st.thread=n.conv;st.mopen=true;markReadLive(n.conv)}}st.nopen=false;if(n&&n.k==='trial'){if(location.hash==='#planos')render();else location.hash='#planos';window.scrollTo(0,0);return true}if(location.hash==='#mensagens')render();else{st.keepM=!!(n&&n.conv);location.hash='#mensagens'}window.scrollTo(0,0);return true}
   case'thread':{st.thread=d.id;st.mopen=true;window.scrollTo(0,0);markReadLive(d.id);render();return true}
  }
  return false;
@@ -1819,7 +1819,7 @@ document.addEventListener('click',e=>{
   case'mrm':{const k=st.thread||(st.convs[0]||{}).id,a=(st.matt||{})[k];if(a){a.splice(+d.i,1);const v=(document.getElementById('msg')||{}).value||'';render();const n=document.getElementById('msg');if(n)n.value=v}return}
   case'bell':{st.nopen=!st.nopen;st.dOpen='';const hc=b.closest('.hic');if(!hc){render();return}hc.querySelectorAll('.npanel').forEach(x=>x.remove());b.setAttribute('aria-expanded',!!st.nopen);if(st.nopen){hc.insertAdjacentHTML('beforeend',notifPanel());const pn=hc.querySelector('.npanel');if(pn&&!RM()&&matchMedia('(min-width:721px)').matches)advOpen(pn)}return}
   case'nread':st.notifs.forEach(n=>n.unread=false);render();return
-  case'nopen':{const n=st.notifs.find(x=>x.id===d.id);if(n){n.unread=false;if(n.conv){st.thread=n.conv;st.mopen=true;const c=st.convs.find(x=>x.id===n.conv);if(c)c.unread=false}}st.nopen=false;if(location.hash==='#mensagens')render();else location.hash='#mensagens';window.scrollTo(0,0);return}
+  case'nopen':{const n=st.notifs.find(x=>x.id===d.id);if(n){n.unread=false;if(n.conv){st.thread=n.conv;st.mopen=true;const c=st.convs.find(x=>x.id===n.conv);if(c)c.unread=false}}st.nopen=false;if(location.hash==='#mensagens')render();else{st.keepM=!!(n&&n.conv);location.hash='#mensagens'}window.scrollTo(0,0);return}
   case'mseltog':st.msel=(Array.isArray(st.msel)&&st.mselSid===d.sid)?null:[];st.mselSid=d.sid;render();return
   case'msel':{const a=Array.isArray(st.msel)?st.msel:(st.msel=[]),k=a.indexOf(d.cid);if(k<0)a.push(d.cid);else a.splice(k,1);render();return}
   case'askbundle':{const a=st.msel||[];if(!a.length)return;if(a.length===1){st.msel=null;openChat(d.sid,a[0]);return}openBundle(d.sid,a);return}
