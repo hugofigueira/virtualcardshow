@@ -263,11 +263,11 @@ input[type=checkbox]{--fc:var(--lime)}
 @keyframes hfl{0%,100%{translate:0 0}50%{translate:0 -14px}}
 .hc::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.6) 36%,rgba(255,79,216,.4) 44%,rgba(56,232,255,.45) 52%,rgba(215,255,62,.35) 60%,transparent 78%);background-size:260% 260%;background-position:var(--sx,var(--s,0%)) 50%;mix-blend-mode:soft-light;pointer-events:none}
 .hrig.hov .hc::after{transition:background-position .2s}
-.hcf{position:absolute;inset:9px;border-radius:6px;background:rgba(11,11,30,.3);border:1.5px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:#0B0B1E}
-.hcf svg{width:72px;height:72px;opacity:.9}
-.hcs{position:absolute;top:10px;left:12px;font:700 12px var(--display);letter-spacing:.12em;color:#0B0B1E}
-.hcl{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:6px}.hcl i{display:block;height:6px;border-radius:3px;background:rgba(11,11,30,.55)}.hcl i+i{width:60%}
-.hcp{position:absolute;right:12px;top:8px;padding:2px 10px;border-radius:99px;background:#0B0B1E;color:var(--lime);font:700 15px var(--display)}
+.hcf{position:absolute;inset:24px 20px;display:flex;flex-direction:column;gap:14px}.hcf i{display:block;flex:none;height:15px;border-radius:8px;background:#0B0B1E;opacity:.38}.hcf i:first-child{height:112px;border-radius:6px}.hcf i:nth-child(2){margin-top:auto}.hcf i:last-child{width:62%}
+
+
+
+
 .hch{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:16px;background:rgba(20,20,58,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 34px rgba(0,0,0,.45);font:600 14px var(--display);color:#fff;white-space:nowrap;transform:translateZ(110px);animation:hfl 5s ease-in-out infinite}
 .hk{flex:none;width:12px;height:12px;border-radius:50%}.hk.q{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;background:var(--pink);color:#0B0B1E;font-weight:800;font-size:15px;box-shadow:none}
 .k1{left:0;top:6%}.k2{right:-4%;top:15%;animation-delay:-1.5s}.k3{left:2%;bottom:4%;animation-delay:-3s}.k4{right:-2%;bottom:20%;animation-delay:-4s}.k5{left:-6%;top:45%;animation-delay:-2.2s}
@@ -276,6 +276,7 @@ input[type=checkbox]{--fc:var(--lime)}
 @keyframes htw{0%,100%{opacity:.15;scale:.5}50%{opacity:1;scale:1.15}}
 .hero h1{text-shadow:0 4px 40px rgba(108,92,255,.45)}
 @media (max-width:720px){.hstage{flex:1 1 100%;height:330px;margin-top:6px}.hrig{scale:.66}.hch{font-size:15px}.k3,.k4{display:none}.k1{left:-2%;top:3%}.k2{right:-4%;top:21%}.k5{left:0;top:auto;bottom:6%}section.hero{margin-top:0!important;overflow:hidden!important}.hmc{display:none!important}.hero::before{width:360px;height:360px}}
+@media (max-width:405px){.hch.k5{left:-24%}}
 @media (prefers-reduced-motion:reduce){.hrig,.hc,.hch,.hsp,.hero::before,.hero::after,.hc::after{animation:none!important}}
 /* hero style carried to other highlight components */
 .card{position:relative;background:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(145deg,rgba(108,92,255,.16),rgba(20,20,58,.9) 62%);box-shadow:0 14px 40px rgba(0,0,0,.28)}
@@ -580,7 +581,7 @@ function viewLanding(rows,open){
  <a href="#sala" style="font-weight:600;text-decoration:underline">Ver as mesas que já estão abertas</a></div>
  ${heroStage()}</section>
  <section style="display:flex;flex-direction:column;gap:24px"><h2 style="font-size:clamp(24px,3vw,36px)">Como funciona</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">${step('1','Cria a tua mesa','Regista-te em 1 minuto e fica com a tua mesa pública, com o teu distrito e cidade.')}${step('2','Junta as tuas cartas','Adiciona cartas à mão ou importa uma lista, com estado e preço.')}${step('3','Combina com compradores','Eles encontram-te na sala, falam contigo e combinam o pagamento e a entrega diretamente.')}</div></section>
- <section style="display:flex;flex-direction:column;gap:24px"><div><h2 style="font-size:clamp(24px,3vw,36px)">Tudo o que precisas numa mesa</h2><p class="note" style="margin:8px 0 0;font-size:14px">Mostra, fala, combina. Sem comissões.</p></div><div class="bn">
+ <section style="display:flex;flex-direction:column;gap:24px"><div><h2 style="font-size:clamp(24px,3vw,36px)">Tudo o que precisas</h2><p class="note" style="margin:8px 0 0;font-size:14px">Mostra, fala, combina. Sem comissões.</p></div><div class="bn">
  <article class="bt a"><span class="k">A tua mesa</span><h3>Uma mesa pública só tua</h3><p>Com o teu distrito, as tuas cartas e o teu estilo. Os compradores encontram-te na sala.</p>${BANCA}</article>
  <article class="bt z"><span class="k">Comissão</span><p class="big" style="color:var(--ink)">0%</p><p>em todas as vendas.</p></article>
  <article class="bt c"><span class="k">Chat</span><h3>Fala diretamente</h3><div class="bub" aria-hidden="true"><span>Ainda tens esta?</span><span class="me">Sim! Queres ficar com ela?</span><span class="me typ"><i></i><i></i><i></i></span></div></article>
@@ -1756,9 +1757,8 @@ function chatScene(){
  offer=ic('M4 19v-6a4 4 0 0 1 4-4h11M15 5l5 4-5 4','#6C5CFF'),acc=ic('M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3','#D7FF3E'),ship=ic('M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8','#38E8FF'),ok=ic('M5 12.5l4.5 4.5L19 7.5','#D7FF3E');
  const m=[['me','Olá! Ainda tens a Umbreon VMAX?'],['th','Tenho sim, Near Mint por 85€.'],['me hb v',offer+'<span><b>Ofereço 80€</b><small>Aguarda resposta</small></span>'],['th hb l',acc+'<span><b>Oferta aceite</b><small>Envio hoje mesmo</small></span>'],['th hb c',ship+'<span><b>Enviada</b><small>CTT · rastreio 123456789</small></span>'],['me hb l',ok+'<span><b>Recebi a carta</b><small>Obrigado!</small></span>']];
  return `<div class="hv hv3"><div class="hcw"><div class="hcwh"><span class="hcwa">M</span><span><b>Marta</b><small>Mesa O1 · online</small></span></div>${m.map((x,i)=>`<div class="hm ${x[0]}" style="animation-name:cb${i+1}">${x[1]}</div>`).join('')}</div></div>`}
-function heroStage(){const ball='<svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h13M30 24h13"/><circle cx="24" cy="24" r="6"/></svg>';
- const card=(c,g,st,p)=>`<div class="hc ${c}" style="background:${g}"><div class="hcf"><span class="hcs">${st}</span>${ball}<span class="hcl"><i></i><i></i></span>${p?`<b class="hcp">${p}</b>`:''}</div></div>`;
- return `<div class="hstage" aria-hidden="true"><div class="hv hv1"><div class="hrig">${card('hc1','linear-gradient(145deg,#FF4FD8,#6C5CFF)','★★','')}${card('hc2','linear-gradient(145deg,#38E8FF,#6C5CFF)','★','')}${card('hc3','linear-gradient(145deg,#D7FF3E,#38E8FF)','★★★','')}
+function heroStage(){const card=(c,g)=>`<div class="hc ${c}" style="background:${g}"><div class="hcf"><i></i><i></i><i></i></div></div>`;
+ return `<div class="hstage" aria-hidden="true"><div class="hv hv1"><div class="hrig">${card('hc1','linear-gradient(145deg,#FF4FD8,#6C5CFF)')}${card('hc2','linear-gradient(145deg,#38E8FF,#6C5CFF)')}${card('hc3','linear-gradient(145deg,#D7FF3E,#38E8FF)')}
  <div class="hch k1"><span class="hk" style="background:var(--lime)"></span>0% comissão</div><div class="hch k2"><span class="hk" style="background:var(--pink)"></span>Gere a tua mesa, vende as tuas cartas</div><div class="hch k3"><span class="hk" style="background:var(--cyan)"></span>Soluções à medida da tua coleção</div><div class="hch k4"><span class="hk" style="background:var(--violet)"></span>Fala diretamente com o vendedor</div><div class="hch k5"><span class="hk" style="background:#FFC857"></span>3 planos: colecionador, vendedor ou dealer</div></div></div>${floorPlan()}${chatScene()}</div>`}
 document.addEventListener('pointermove',e=>{const r=document.querySelector('.hrig');if(!r||!(e.target.closest&&e.target.closest('.hero')))return;const b=r.parentNode.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/(b.width*.7))),dy=Math.max(-1,Math.min(1,(e.clientY-b.top-b.height/2)/(b.height*.9)));r.classList.add('hov');[r,...document.querySelectorAll('.hv2,.hv3')].forEach(t=>{t.style.setProperty('--ry',(dx*16)+'deg');t.style.setProperty('--rx',(-dy*11)+'deg');t.style.setProperty('--sx',(50+dx*50)+'%')})});
 (()=>{/* Bordas a ~15 imagens/s e logótipo/textos a metade, só nos elementos visíveis; as cenas do início param quando não se veem. */
