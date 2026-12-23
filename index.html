@@ -1056,7 +1056,7 @@ function viewPerfil(){
  <div><label for="pd" class="note lbl">Distrito</label>${distSel("pd",DIST_OF[me.loc]||"","pl")}</div><div><label for="pl" class="note lbl">Cidade</label>${citySel("pl",DIST_OF[me.loc]||"",me.loc)}<span class="note" style="display:block;margin-top:8px">Serve para ordenar as mesas por proximidade.</span></div>
  <div><label for="pb" class="note lbl">Sobre ti (máx. 140 caracteres)</label><textarea id="pb" class="field" maxlength="140" rows="3" style="min-height:96px;padding:14px 18px;resize:vertical" placeholder="Ex.: Coleciono Umbreon desde 2016. Aceito trocas.">${esc(pf.bio)}</textarea></div></div>
  <div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:22px">Entrega</h2><span class="note">O pagamento e a entrega combinam-se diretamente com o comprador. Isto aparece na tua mesa.</span>${cb('pm','Entrega em mão',pf.mao)}${cb('pv','Envio registado (CTT)',pf.envio)}${cb('ptr','Interessado em trocas',pf.trocas)}</div>
- <div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:22px">Notificações por email</h2>${cb('pnm','Quando recebo uma mensagem',pf.nmsg)}${cb('pnp','Novidades do Virtual Cardshow',pf.promo)}</div>
+ <div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size:22px">Notificações por email</h2>${cb('pnd','Ofertas, compras e vendas',pf.nneg!==false)}${cb('pnm','Mensagens por ler há mais de 1 hora',pf.nmsg)}${cb('pna','Cartas dos meus alertas à venda',pf.nale!==false)}${cb('pnp','Novidades do Virtual Cardshow',pf.promo)}<span class="note">Os emails da conta e do plano são sempre enviados.</span></div>
  <div id="perr" style="color:#FF8FA3;font-weight:600" role="alert"></div>
  <div><button class="btn pri" style="min-height:56px;font-family:var(--display);padding:0 36px">Guardar alterações</button></div></form>
  <aside style="flex:0 1 340px;display:flex;flex-direction:column;gap:24px"><div class="card${me.cert?' pg':''}" style="padding:28px;gap:14px;border-color:${planOf(me)==='dea'?'#FFC857':me.cert?'var(--lime)':'var(--line)'};${planBg(planOf(me))}"><span class="note" style="font-weight:600">O teu plano</span><div><span class="ctag" style="font-size:14px;padding:8px 16px;${me.cert?'':'background:rgba(255,255,255,.16);color:var(--text)'}">${plnTag(me)}</span></div><div style="font:700 32px var(--display)">${me.trial&&trialInfo(me)?'Grátis<span style="font-size:16px;font-weight:400;color:var(--mute)"> até '+trialInfo(me).txt+'</span>':me.cert?PLN[planOf(me)].p+'<span style="font-size:16px;font-weight:400;color:var(--mute)"> /mês</span>':'Grátis'}</div><p style="margin:0;color:var(--mute)">${planOf(me)==='dea'?'Tudo do Vendedor, cartas sem limite, dashboard completo, Excel e binders.':me.cert?'Até 150 cartas, selo ✓, capa personalizada e destaque na sala.':'Até 30 cartas e foto de perfil.'}</p>${me.cert?'<a class="btn" href="#painel">Gerir plano</a>':'<a class="btn pri" style="font-family:var(--display);flex-direction:column;gap:2px;min-height:60px;text-align:center;line-height:1.2" href="#upgrade-ven"><span>Upgrade para Vendedor</span><small style="font:600 13px var(--display);opacity:.8">4,99€/mês</small></a>'}</div>
@@ -1328,7 +1328,7 @@ async function loadAll(){
  const my=++loadSeq;
  try{
   const [ps,cs,ss,bnd,rvs]=await Promise.all([
-   fetchAll('profiles','id,name,district,city,table_code,cert,bio,hand_delivery,shipping,notify_messages,notify_news,table_open,avatar_url,banner_url,featured_cards,dealer,dealer_until,trades,suspended'),
+   fetchAll('profiles','id,name,district,city,table_code,cert,bio,hand_delivery,shipping,notify_messages,notify_news,notify_deals,notify_alerts,table_open,avatar_url,banner_url,featured_cards,dealer,dealer_until,trades,suspended'),
    fetchAll('cards','id,game,set_name,number,name,rarity,image_url'),
    fetchAll('stock','id,user_id,card_id,condition,qty,price,binder_id,obs,oculta'),fetchAll('binders','id,user_id,name,color'),fetchAll('reviews',REVC).catch(e=>{console.error(e);return []})]);
   let fv=[],bl=[];
@@ -1338,11 +1338,11 @@ async function loadAll(){
   if(my!==loadSeq)return;
   CAT=cs.map(c=>({id:String(c.id),n:c.name,g:c.game,c:HUES[c.id%HUES.length],s:c.set_name,r:c.rarity||'',num:c.number,img:c.image_url||''}));
   const by={};ss.forEach(x=>{(by[x.user_id]=by[x.user_id]||[]).push({sid:x.id,cid:String(x.card_id),preco:Number(x.price),estado:x.condition,qtd:x.qty,obs:x.obs||'',ocu:!!x.oculta,b:x.binder_id||undefined})});const bb={};bnd.forEach(x=>{(bb[x.user_id]=bb[x.user_id]||[]).push({id:x.id,n:x.name,c:x.color==null?undefined:x.color})});
-  sellers=ps.map(p=>({id:p.id,n:p.name,t:p.table_code,loc:p.city,dist:p.district,cert:p.cert,dea:!!p.dealer,trial:p.dealer_until||null,binders:bb[p.id]||[],open:p.table_open,bio:p.bio||'',mao:p.hand_delivery,envio:p.shipping,trocas:p.trades,nmsg:p.notify_messages,promo:p.notify_news,img:p.avatar_url,ban:p.banner_url,feat:p.featured_cards||null,stock:by[p.id]||[]}));
+  sellers=ps.map(p=>({id:p.id,n:p.name,t:p.table_code,loc:p.city,dist:p.district,cert:p.cert,dea:!!p.dealer,trial:p.dealer_until||null,binders:bb[p.id]||[],open:p.table_open,bio:p.bio||'',mao:p.hand_delivery,envio:p.shipping,trocas:p.trades,nmsg:p.notify_messages,nneg:p.notify_deals,nale:p.notify_alerts,promo:p.notify_news,img:p.avatar_url,ban:p.banner_url,feat:p.featured_cards||null,stock:by[p.id]||[]}));
   st.revs=revMap(rvs);
   st.favs=fv.filter(id=>sellers.some(s=>s.id===id));st.blocked=bl;st.susp=ps.filter(p=>p.suspended).map(p=>p.id);
   const me=ME&&sel(ME);
-  if(me){st.pf={bio:me.bio,mao:me.mao,envio:me.envio,trocas:me.trocas,nmsg:me.nmsg,promo:me.promo};st.on=me.open!==false;if(CITIES[me.loc])st.myloc=me.loc}
+  if(me){st.pf={bio:me.bio,mao:me.mao,envio:me.envio,trocas:me.trocas,nmsg:me.nmsg,nneg:me.nneg,nale:me.nale,promo:me.promo};st.on=me.open!==false;if(CITIES[me.loc])st.myloc=me.loc}
  }catch(e){if(my!==loadSeq)return;console.error(e);toast('Não consegui carregar os dados. Tenta recarregar a página.')}
  if(my===loadSeq){st.ready=true;render();if(ME){lastSig='';await loadMsgs();if(!rtCh)startRealtime()}else{stopRealtime();st.convs=[];st.notifs=[]}}
 }
@@ -1422,7 +1422,7 @@ async function saveProfile(){
  if(!/^[A-Za-z0-9_]{3,16}$/.test(n)){er.textContent='O nome de utilizador tem 3 a 16 caracteres, só letras, números e _, sem espaços.';return}
  if(!g('pd').value||!g('pl').value){er.textContent='Escolhe o distrito e a cidade.';return}
  er.textContent='';
- const {error}=await SB.from('profiles').update({name:n,district:g('pd').value,city:g('pl').value,bio:g('pb').value.trim().slice(0,140),hand_delivery:g('pm').checked,shipping:g('pv').checked,trades:g('ptr').checked,notify_messages:g('pnm').checked,notify_news:g('pnp').checked}).eq('id',ME);
+ const {error}=await SB.from('profiles').update({name:n,district:g('pd').value,city:g('pl').value,bio:g('pb').value.trim().slice(0,140),hand_delivery:g('pm').checked,shipping:g('pv').checked,trades:g('ptr').checked,notify_messages:g('pnm').checked,notify_deals:g('pnd').checked,notify_alerts:g('pna').checked,notify_news:g('pnp').checked}).eq('id',ME);
  if(error){er.textContent=dbErr(error);return}
  await loadAll();toast('Perfil guardado');
 }
