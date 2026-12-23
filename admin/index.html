@@ -153,6 +153,9 @@ svg.pm:not(.ic){fill:currentColor}
 .stars svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
 .stars .on{fill:var(--gold)}
 
+.rrep{border:1px solid rgba(255,200,87,.45);background:rgba(255,200,87,.08);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.rrep b{font-weight:600;color:var(--gold)}
+
 /* lists */
 ul.ls{list-style:none;margin:0;padding:0}
 ul.ls li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
@@ -296,7 +299,7 @@ const KIND={sugestao:'Sugestão',erro:'Erro',denuncia:'Denúncia',outro:'Outro'}
 const PLAN={col:['Colecionador','#A9A8D0'],ven:['Vendedor','#38E8FF'],dea:['Dealer','#FFC857']};
 const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',avaliacoes:'Avaliações',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',financas:'Finanças',registo:'Registo'};
 const RARS=['Common','Uncommon','Rare','Rare Holo','Fixed','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Mega Attack Rare','Mega Ultra Rare','ACE SPEC Rare','Shiny Rare','Shiny Ultra Rare','Black White Rare','Futuristic Rare','Art Rare','Special Art Rare','Super Rare','Character Rare','Character Super Rare','Shiny Super Rare','Triple Rare','Secret Rare','Radiant Rare','Amazing Rare','Shining Rare','Prism Rare','Trainer Rare','Rare PRIME','LEGEND','Pikachu Rare','Classic Collection','Promo','Black Star Promo'];
-const ACT={suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta',esconder_avaliacao:'Avaliação escondida',mostrar_avaliacao:'Avaliação visível de novo'};
+const ACT={suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta',esconder_avaliacao:'Avaliação escondida',mostrar_avaliacao:'Avaliação visível de novo',manter_avaliacao:'Avaliação reportada mantida'};
 const ERR={avaliacao_inexistente:'Esta avaliação já não existe.',sem_permissao:'Esta conta não tem acesso ao admin.',falta_motivo:'Escreve o motivo da suspensão.',utilizador_inexistente:'Esta conta já não existe.',faltam_dados:'Preenche o nome da carta.',foto_nao_permitida:'Esse endereço de foto não é aceite. Usa uma foto do TCGdex, CardTrader, Limitless, pokemontcg.io, Serebii, artofpkm ou pokemon-card.com.',sem_denuncia:'Só podes ver conversas denunciadas.'};
 const errTxt=e=>{const m=String(e&&e.message||'');return ERR[m]||(/image_url/.test(m)?ERR.foto_nao_permitida:'Não foi possível concluir. Verifica a ligação e tenta outra vez.')};
 const st={view:'painel',uid:null,stats:null,series:[],days:30,recent:[],contacts:[],filter:'nova',err:'',user:null,
@@ -342,7 +345,7 @@ function bars(rows){const m=Math.max(1,...rows.map(r=>r.v));return `<div class="
 /* ---------- vistas ---------- */
 function stat(label,val,foot){return `<section class="card stat"><div class="ch"><h2 class="lab" style="font-weight:400">${label}</h2></div><p class="val">${val}</p><div class="foot">${foot}</div></section>`}
 const PRICE={ven:4.99,dea:9.99};
-function todo(icon,color,label,n,view,sf=''){const inner=`<span class="ico" style="color:${color}">${ic(icon)}</span><span>${label}</span><b class="num">${n}</b>`;return `<li>${view?`<a class="tl" href="#${view}" ${sf?`data-sf="${sf}"`:''}>${inner}</a>`:`<div class="tl">${inner}</div>`}</li>`}
+function todo(icon,color,label,n,view,sf='',attr='sf'){const inner=`<span class="ico" style="color:${color}">${ic(icon)}</span><span>${label}</span><b class="num">${n}</b>`;return `<li>${view?`<a class="tl" href="#${view}" ${sf?`data-${attr}="${sf}"`:''}>${inner}</a>`:`<div class="tl">${inner}</div>`}</li>`}
 function painelHTML(){
  const s=st.stats;if(!s)return '<p class="cd">A carregar…</p>';
  const paying=s.pay_ven+s.pay_dea,mrr=s.pay_ven*4.99+s.pay_dea*9.99;
@@ -363,7 +366,7 @@ function painelHTML(){
   ${st.contacts.length?`<table><thead><tr><th scope="col">De</th><th scope="col">Tipo</th><th scope="col" class="hs">Mensagem</th><th scope="col" class="hs">Quando</th><th scope="col" style="text-align:right">Estado</th></tr></thead><tbody>${st.contacts.slice(0,5).map(c=>`<tr><td style="font-weight:500">${esc(c.name||'Sem nome')}</td><td><span class="badge k-${esc(c.kind)}">${esc(KIND[c.kind]||c.kind)}</span></td><td class="m hs">${esc(c.message)}</td><td class="meta hs">${ago(c.created_at)}</td><td style="text-align:right"><span class="badge ${esc(c.status)}">${c.status==='nova'?'Nova':c.status==='lida'?'Lida':'Resolvida'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="cd" style="padding:24px 16px">Sem mensagens por agora.</p>'}
   <div class="cf"><a class="btn sm ghost" href="#contactos">Ver todos os contactos ${ic('arrow')}</a></div></section>
  <section class="card"><div class="ch bb"><h2 class="ct">Por tratar</h2><p class="cd">O que precisa de ti</p></div>
-  <ul class="ls">${todo('mail','var(--cyan)','Contactos novos',s.contacts_new,'contactos')}${todo('flag','var(--gold)','Denúncias abertas',s.reports_open,'denuncias')}${todo('layers','var(--pink)','Cartas reportadas',s.cardrep_open,'cartas')}${todo('card','var(--violet)','Pagamentos em falta',s.past_due,'subscricoes','falta')}${todo('clock','var(--lime)','Testes a acabar',s.trial_ending,'subscricoes','teste')}</ul></section>
+  <ul class="ls">${todo('mail','var(--cyan)','Contactos novos',s.contacts_new,'contactos')}${todo('flag','var(--gold)','Denúncias abertas',s.reports_open,'denuncias')}${todo('layers','var(--pink)','Cartas reportadas',s.cardrep_open,'cartas')}${s.revrep_open?todo('star','var(--gold)','Avaliações reportadas',s.revrep_open,'avaliacoes','reportadas','vf'):''}${todo('card','var(--violet)','Pagamentos em falta',s.past_due,'subscricoes','falta')}${todo('clock','var(--lime)','Testes a acabar',s.trial_ending,'subscricoes','teste')}</ul></section>
  </div>`}
 function contactsHTML(){
  const f=[['nova','Novas'],['lida','Lidas'],['resolvida','Resolvidas'],['todas','Todas']];
@@ -518,11 +521,14 @@ const starsT=n=>`<span class="stars" role="img" aria-label="${pl(n,'estrela','es
 function reviewsHTML(){
  const h=head('Avaliações','O que os compradores dizem dos vendedores. Esconder uma avaliação tira o comentário e as estrelas do site.'),R=st.revs;
  if(!R)return h+loading();
- const who=(id,n)=>`<a class="lnk" href="#utilizador-${esc(id)}">${esc(n)}</a>`,cnt={todas:R.total,baixas:R.low,escondidas:R.hidden}[st.vf];
- const none={todas:'Ainda não há avaliações. Aparecem aqui quando um comprador receber a carta e avaliar o vendedor.',baixas:'Nenhuma avaliação com 1 ou 2 estrelas.',escondidas:'Nenhuma avaliação escondida.'}[st.vf];
- return h+tabs([['todas','Todas',R.total],['baixas','1 ou 2 estrelas',R.low],['escondidas','Escondidas',R.hidden]],st.vf,'vf','Filtrar avaliações')+
+ const who=(id,n)=>`<a class="lnk" href="#utilizador-${esc(id)}">${esc(n)}</a>`,cnt={todas:R.total,baixas:R.low,escondidas:R.hidden,reportadas:R.reported}[st.vf];
+ const none={todas:'Ainda não há avaliações. Aparecem aqui quando um comprador receber a carta e avaliar o vendedor.',baixas:'Nenhuma avaliação com 1 ou 2 estrelas.',escondidas:'Nenhuma avaliação escondida.',reportadas:'Nenhuma avaliação reportada por rever.'}[st.vf];
+ /* denúncia feita pelo vendedor: fica aberta até se decidir */
+ const rep=r=>!r.report?'':r.report.status==='aberto'?`<div class="rrep"><p><b>${esc(r.seller)} reportou:</b> ${esc(r.report.reason)}</p><p class="body">${esc(r.report.body)}</p><p class="meta">${ago(r.report.created_at)}</p></div>`:`<p class="meta">Reportada por ${esc(r.seller)}. ${r.report.status==='ocultada'?'Escondida':'Mantida no site'} a ${day(r.report.decided_at)}.</p>`;
+ const acts=r=>r.report&&r.report.status==='aberto'?`<button class="btn sm" data-revd="${r.id}" data-hide="1" aria-label="Esconder avaliação de ${esc(r.buyer)} a ${esc(r.seller)}">Esconder avaliação</button><button class="btn sm" data-revd="${r.id}" data-hide="0" aria-label="Manter no site a avaliação de ${esc(r.buyer)} a ${esc(r.seller)}">Manter no site</button>`:`<button class="btn sm" data-rev="${r.id}" aria-label="${r.hidden?'Voltar a mostrar':'Esconder'} a avaliação de ${esc(r.buyer)} a ${esc(r.seller)}">${r.hidden?'Voltar a mostrar':'Esconder'}</button>`;
+ return h+tabs([...(R.reported==null?[]:[['reportadas','Reportadas',R.reported]]),['todas','Todas',R.total],['baixas','1 ou 2 estrelas',R.low],['escondidas','Escondidas',R.hidden]],st.vf,'vf','Filtrar avaliações')+
  (R.total&&R.avg!=null&&st.vf==='todas'?`<p class="note" style="margin-bottom:12px">Média das avaliações visíveis: <b style="color:var(--txt)">${Number(R.avg).toFixed(1).replace('.',',')}</b> em 5.</p>`:'')+
- (R.rows.length?R.rows.map(r=>`<article class="msg"><div class="mh">${starsT(r.stars)}<span>${who(r.buyer_id,r.buyer)} avaliou ${who(r.seller_id,r.seller)}</span>${r.hidden?'<span class="badge susp">Escondida</span>':''}<span class="meta" style="margin-left:auto">${ago(r.created_at)}</span></div>${r.body?`<p class="body">${esc(r.body)}</p>`:'<p class="cd">Sem comentário.</p>'}${r.card?`<p class="meta">Carta: ${esc(r.card)}</p>`:''}<div class="acts"><button class="btn sm" data-rev="${r.id}" aria-label="${r.hidden?'Voltar a mostrar':'Esconder'} a avaliação de ${esc(r.buyer)} a ${esc(r.seller)}">${r.hidden?'Voltar a mostrar':'Esconder'}</button></div></article>`).join('')+(cnt>R.rows.length?'<div class="cf" style="border:0"><button class="btn sm" id="vmore">Ver mais avaliações</button></div>':''):`<div class="empty">${none}</div>`)}
+ (R.rows.length?R.rows.map(r=>`<article class="msg"><div class="mh">${starsT(r.stars)}<span>${who(r.buyer_id,r.buyer)} avaliou ${who(r.seller_id,r.seller)}</span>${r.hidden?'<span class="badge susp">Escondida</span>':''}<span class="meta" style="margin-left:auto">${ago(r.created_at)}</span></div>${r.body?`<p class="body">${esc(r.body)}</p>`:'<p class="cd">Sem comentário.</p>'}${r.card?`<p class="meta">Carta: ${esc(r.card)}</p>`:''}${rep(r)}<div class="acts">${acts(r)}</div></article>`).join('')+(cnt>R.rows.length?'<div class="cf" style="border:0"><button class="btn sm" id="vmore">Ver mais avaliações</button></div>':''):`<div class="empty">${none}</div>`)}
 
 /* ---------- cartas reportadas ---------- */
 function cardsHTML(){
@@ -545,14 +551,14 @@ function loginHTML(){return `<main class="login"><form class="lbox" id="lf">${lo
 <p class="err" id="er" role="alert">${esc(st.err)}</p>
 <button class="btn pri" type="submit" style="height:40px">Entrar</button></form></main>`}
 function ni(id,label,icon,n=0){const cur=st.view===id||(id==='utilizadores'&&st.view==='utilizador');return `<a class="ni" href="#${id}" ${cur?'aria-current="page"':''}>${ic(icon)}<span>${label}</span>${n?`<span class="cnt"><span aria-hidden="true">${n}</span><span class="sr">, ${n} por tratar</span></span>`:''}</a>`}
-function bellHTML(S){const l=[['mail','var(--cyan)','Contactos novos',S.contacts_new,'contactos'],['flag','var(--gold)','Denúncias abertas',S.reports_open,'denuncias'],['layers','var(--pink)','Cartas reportadas',S.cardrep_open,'cartas'],['card','var(--violet)','Pagamentos em falta',S.past_due,'subscricoes','falta']].filter(x=>x[3]);
+function bellHTML(S){const l=[['mail','var(--cyan)','Contactos novos',S.contacts_new,'contactos'],['flag','var(--gold)','Denúncias abertas',S.reports_open,'denuncias'],['layers','var(--pink)','Cartas reportadas',S.cardrep_open,'cartas'],['star','var(--gold)','Avaliações reportadas',S.revrep_open,'avaliacoes','reportadas','vf'],['card','var(--violet)','Pagamentos em falta',S.past_due,'subscricoes','falta']].filter(x=>x[3]);
  return `<h2 class="ct">Por tratar</h2>${l.length?`<ul class="ls">${l.map(x=>todo(...x)).join('')}</ul>`:'<p class="cd">Está tudo tratado.</p>'}`}
 function shell(inner){
- const S=st.stats||{},nc=S.contacts_new||0,nr=S.reports_open||0,nk=S.cardrep_open||0,nt=nc+nr+nk+(S.past_due||0);
+ const S=st.stats||{},nc=S.contacts_new||0,nr=S.reports_open||0,nk=S.cardrep_open||0,nv=S.revrep_open||0,nt=nc+nr+nk+nv+(S.past_due||0);
  return `<div class="shell"><nav class="side" id="side" aria-label="Navegação"><div class="sh">${logo()}</div>
  ${nc?`<a class="btn pri" href="#contactos" style="width:100%;justify-content:flex-start;margin:4px 0">${ic('mail')}<span>Contactos novos (${nc})</span></a>`:''}
  <div class="sg">${ni('painel','Dashboard','grid')}</div>
- <div class="sg">${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}${ni('avaliacoes','Avaliações','star')}</div>
+ <div class="sg">${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}${ni('avaliacoes','Avaliações','star',nv)}</div>
  <div class="sg">${ni('utilizadores','Utilizadores','users')}${ni('subscricoes','Subscrições','card',S.past_due||0)}${ni('financas','Finanças','euro')}</div>
  <div class="sg">${ni('registo','Registo','log')}</div>
  <div class="sf"><a class="ni" href="../" target="_blank" rel="noopener">${ic('ext')}<span>Abrir o site</span></a>
@@ -653,7 +659,8 @@ root.addEventListener('click',async e=>{
  if(d.f){st.filter=d.f;paint();return}
  if(d.rf){st.rf=d.rf;if(t.tagName==='BUTTON')paint();return}
  if(d.pf){st.pf=d.pf;st.pn=20;paint();return}
- if(d.vf){st.vf=d.vf;st.vn=50;await refresh();return}
+ if(d.vf){st.vf=d.vf;st.vn=50;if(t.tagName==='BUTTON'||t.hash===location.hash){e.preventDefault();await refresh();return}st.revs=null}
+ if(d.revd){const hide=d.hide==='1';await act(t,()=>rpc('admin_review_decide',{p_id:+d.revd,p_hide:hide}),hide?'Avaliação escondida do site.':'Avaliação mantida no site.');return}
  if(t.id==='vmore'){st.vn+=50;await refresh();return}
  if(d.rev){const hide=!st.revs.rows.find(r=>r.id===+d.rev).hidden;await act(t,()=>rpc('admin_review_set',{p_id:+d.rev,p_hidden:hide}),hide?'Avaliação escondida do site.':'Avaliação visível no site.');return}
  if(t.id==='pmore'){st.pn+=50;paint();return}
