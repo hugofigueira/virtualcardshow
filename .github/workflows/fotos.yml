@@ -3,6 +3,8 @@ name: Fotos das cartas
 on:
   push:
     paths: [tools/fotos/pedido.txt]
+env:
+  CLOUDFLARE_ACCOUNT_ID: 9ad5773ad03255266d727abd754ca6bc
 permissions:
   contents: read
 jobs:
@@ -22,13 +24,7 @@ jobs:
         run: |
           grep -qx tudo tools/fotos/pedido.txt || exit 0
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Falta o segredo CLOUDFLARE_API_TOKEN"; exit 1; fi
-          ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id // empty')
-          if [ -z "$ID" ]; then
-            V=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify | jq -r '(.result.status // "inválido") + " " + ((.errors // []) | map(.message) | join("; "))')
-            echo "::error::O token não mostra nenhuma conta. Estado do token: $V. Tamanho: ${#CLOUDFLARE_API_TOKEN}"; exit 1
-          fi
-          echo "::add-mask::$ID"; echo "CLOUDFLARE_ACCOUNT_ID=$ID" >> "$GITHUB_ENV"
-          C=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$ID/pages/projects")
+          C=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects")
           if [ "$C" != 200 ]; then echo "::error::O token não consegue ver o Cloudflare Pages ($C)"; exit 1; fi
       - run: pip install -q pillow
       - name: Copiar fotos
