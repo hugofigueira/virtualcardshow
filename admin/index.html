@@ -149,6 +149,10 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .pm{width:14px;height:14px;color:var(--txt)}
 svg.pm:not(.ic){fill:currentColor}
 
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
+.stars .on{fill:var(--gold)}
+
 /* lists */
 ul.ls{list-style:none;margin:0;padding:0}
 ul.ls li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
@@ -283,19 +287,20 @@ const P={grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" he
  mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',back:'<path d="m15 18-6-6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',log:'<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
  euro:'<path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',down2:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
+ star:'<path d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5l-6 3.3 1.3-6.7-5-4.6 6.8-.8z"/>',
  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 /* o menu é redesenhado a cada ação: o atraso negativo mantém a animação no ponto em que ia */
 const logo=()=>`<span class="logo" role="img" aria-label="Virtual Cardshow" style="--d:-${(performance.now()/1000%60).toFixed(2)}s"><span class="hm" aria-hidden="true"><span class="fm"><span><i></i></span><span><i></i></span><span><i></i></span></span></span><span class="lt" aria-hidden="true"><span class="lv">VIRTUAL</span><b>CARDSHOW</b></span></span>`;
 const KIND={sugestao:'Sugestão',erro:'Erro',denuncia:'Denúncia',outro:'Outro'};
 const PLAN={col:['Colecionador','#A9A8D0'],ven:['Vendedor','#38E8FF'],dea:['Dealer','#FFC857']};
-const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',financas:'Finanças',registo:'Registo'};
+const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',avaliacoes:'Avaliações',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',financas:'Finanças',registo:'Registo'};
 const RARS=['Common','Uncommon','Rare','Rare Holo','Fixed','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Mega Attack Rare','Mega Ultra Rare','ACE SPEC Rare','Shiny Rare','Shiny Ultra Rare','Black White Rare','Futuristic Rare','Art Rare','Special Art Rare','Super Rare','Character Rare','Character Super Rare','Shiny Super Rare','Triple Rare','Secret Rare','Radiant Rare','Amazing Rare','Shining Rare','Prism Rare','Trainer Rare','Rare PRIME','LEGEND','Pikachu Rare','Classic Collection','Promo','Black Star Promo'];
-const ACT={suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta'};
-const ERR={sem_permissao:'Esta conta não tem acesso ao admin.',falta_motivo:'Escreve o motivo da suspensão.',utilizador_inexistente:'Esta conta já não existe.',faltam_dados:'Preenche o nome da carta.',foto_nao_permitida:'Esse endereço de foto não é aceite. Usa uma foto do TCGdex, CardTrader, Limitless, pokemontcg.io, Serebii, artofpkm ou pokemon-card.com.',sem_denuncia:'Só podes ver conversas denunciadas.'};
+const ACT={suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta',esconder_avaliacao:'Avaliação escondida',mostrar_avaliacao:'Avaliação visível de novo'};
+const ERR={avaliacao_inexistente:'Esta avaliação já não existe.',sem_permissao:'Esta conta não tem acesso ao admin.',falta_motivo:'Escreve o motivo da suspensão.',utilizador_inexistente:'Esta conta já não existe.',faltam_dados:'Preenche o nome da carta.',foto_nao_permitida:'Esse endereço de foto não é aceite. Usa uma foto do TCGdex, CardTrader, Limitless, pokemontcg.io, Serebii, artofpkm ou pokemon-card.com.',sem_denuncia:'Só podes ver conversas denunciadas.'};
 const errTxt=e=>{const m=String(e&&e.message||'');return ERR[m]||(/image_url/.test(m)?ERR.foto_nao_permitida:'Não foi possível concluir. Verifica a ligação e tenta outra vez.')};
 const st={view:'painel',uid:null,stats:null,series:[],days:30,recent:[],contacts:[],filter:'nova',err:'',user:null,
- reports:null,rf:'rever',conv:{},users:null,uq:'',uf:'todos',uo:0,person:null,subs:null,sf:'pagar',fin:null,fm:'',pf:'todos',pn:20,cards:null,cf:'aberto',edit:null,log:null,fail:''};
+ reports:null,rf:'rever',conv:{},users:null,uq:'',uf:'todos',uo:0,person:null,subs:null,sf:'pagar',revs:null,vf:'todas',vn:50,fin:null,fm:'',pf:'todos',pn:20,cards:null,cf:'aberto',edit:null,log:null,fail:''};
 const eur=n=>n.toFixed(2).replace('.',',')+'€';
 function ago(iso){const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));if(m<1)return 'agora mesmo';if(m<60)return `há ${m} min`;const h=Math.round(m/60);if(h<24)return `há ${h} h`;const d=Math.round(h/24);return d===1?'ontem':`há ${d} dias`}
 function delta(cur,prev,foot){
@@ -508,6 +513,17 @@ function finCsv(){const F=st.fin,ch=Object.fromEntries((F.charges||[]).map(c=>[c
  return '\ufeff'+['Data;Tipo;Utilizador;Email;Valor;IVA retido;Taxas;Líquido;Moeda;Referência',...rows].join('\r\n')}
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Ficheiro descarregado.')}
 
+/* ---------- avaliações ---------- */
+const starsT=n=>`<span class="stars" role="img" aria-label="${pl(n,'estrela','estrelas')} em 5">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${i<=n?'on':''}"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5l-6 3.3 1.3-6.7-5-4.6 6.8-.8z"/></svg>`).join('')}</span>`;
+function reviewsHTML(){
+ const h=head('Avaliações','O que os compradores dizem dos vendedores. Esconder uma avaliação tira o comentário e as estrelas do site.'),R=st.revs;
+ if(!R)return h+loading();
+ const who=(id,n)=>`<a class="lnk" href="#utilizador-${esc(id)}">${esc(n)}</a>`,cnt={todas:R.total,baixas:R.low,escondidas:R.hidden}[st.vf];
+ const none={todas:'Ainda não há avaliações. Aparecem aqui quando um comprador receber a carta e avaliar o vendedor.',baixas:'Nenhuma avaliação com 1 ou 2 estrelas.',escondidas:'Nenhuma avaliação escondida.'}[st.vf];
+ return h+tabs([['todas','Todas',R.total],['baixas','1 ou 2 estrelas',R.low],['escondidas','Escondidas',R.hidden]],st.vf,'vf','Filtrar avaliações')+
+ (R.total&&R.avg!=null&&st.vf==='todas'?`<p class="note" style="margin-bottom:12px">Média das avaliações visíveis: <b style="color:var(--txt)">${Number(R.avg).toFixed(1).replace('.',',')}</b> em 5.</p>`:'')+
+ (R.rows.length?R.rows.map(r=>`<article class="msg"><div class="mh">${starsT(r.stars)}<span>${who(r.buyer_id,r.buyer)} avaliou ${who(r.seller_id,r.seller)}</span>${r.hidden?'<span class="badge susp">Escondida</span>':''}<span class="meta" style="margin-left:auto">${ago(r.created_at)}</span></div>${r.body?`<p class="body">${esc(r.body)}</p>`:'<p class="cd">Sem comentário.</p>'}${r.card?`<p class="meta">Carta: ${esc(r.card)}</p>`:''}<div class="acts"><button class="btn sm" data-rev="${r.id}" aria-label="${r.hidden?'Voltar a mostrar':'Esconder'} a avaliação de ${esc(r.buyer)} a ${esc(r.seller)}">${r.hidden?'Voltar a mostrar':'Esconder'}</button></div></article>`).join('')+(cnt>R.rows.length?'<div class="cf" style="border:0"><button class="btn sm" id="vmore">Ver mais avaliações</button></div>':''):`<div class="empty">${none}</div>`)}
+
 /* ---------- cartas reportadas ---------- */
 function cardsHTML(){
  const h=head('Cartas reportadas','Cartas que os utilizadores não encontraram ao adicionar stock. Guarda-as e ficam logo disponíveis no site.');
@@ -536,7 +552,7 @@ function shell(inner){
  return `<div class="shell"><nav class="side" id="side" aria-label="Navegação"><div class="sh">${logo()}</div>
  ${nc?`<a class="btn pri" href="#contactos" style="width:100%;justify-content:flex-start;margin:4px 0">${ic('mail')}<span>Contactos novos (${nc})</span></a>`:''}
  <div class="sg">${ni('painel','Dashboard','grid')}</div>
- <div class="sg">${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}</div>
+ <div class="sg">${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}${ni('avaliacoes','Avaliações','star')}</div>
  <div class="sg">${ni('utilizadores','Utilizadores','users')}${ni('subscricoes','Subscrições','card',S.past_due||0)}${ni('financas','Finanças','euro')}</div>
  <div class="sg">${ni('registo','Registo','log')}</div>
  <div class="sf"><a class="ni" href="../" target="_blank" rel="noopener">${ic('ext')}<span>Abrir o site</span></a>
@@ -544,7 +560,7 @@ function shell(inner){
  <div class="panel"><header class="hd"><div class="hl"><button class="btn icon ghost menu" id="mn" aria-label="Menu" aria-controls="side" aria-expanded="${document.body.classList.contains('nav-open')}">${ic('menu')}</button><div class="crumb"><span>Admin</span><span aria-hidden="true">/</span><b>${VIEWS[st.view]}</b></div></div>
  <div class="hr"><button class="btn icon" id="rf" aria-label="Atualizar">${ic('refresh')}</button><button class="btn icon bell" id="bl" popovertarget="bp" aria-label="Por tratar: ${nt}" title="Por tratar">${ic('bell')}${nt?`<span class="cnt" aria-hidden="true">${nt>99?'99+':nt}</span>`:''}</button><div id="bp" popover role="dialog" aria-label="Por tratar">${bellHTML(S)}</div><span class="vsep"></span><button class="btn sm" id="out">${ic('out')}Sair</button></div></header>
  <main class="content" id="content">${inner}</main></div></div>`}
-const HTML={painel:painelHTML,contactos:contactsHTML,denuncias:reportsHTML,cartas:cardsHTML,utilizadores:usersHTML,utilizador:personHTML,subscricoes:subsHTML,financas:finHTML,registo:logHTML};
+const HTML={painel:painelHTML,contactos:contactsHTML,denuncias:reportsHTML,cartas:cardsHTML,utilizadores:usersHTML,utilizador:personHTML,subscricoes:subsHTML,financas:finHTML,avaliacoes:reviewsHTML,registo:logHTML};
 /* a página é redesenhada por inteiro: guarda e repõe o foco no mesmo controlo */
 function focusKey(){const e=document.activeElement;if(!e||!root.contains(e))return null;if(e.tagName==='H1')return {q:'h1'};if(e.id)return {q:'#'+CSS.escape(e.id),s:e.selectionStart};
  const d=[...e.attributes].filter(x=>x.name.startsWith('data-')||x.name==='href').map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('');return d?{q:e.tagName+d}:null}
@@ -571,6 +587,7 @@ const LOAD={
  utilizadores:async()=>{const r=await rpc('admin_users',{p_q:st.uq,p_filter:st.uf,p_offset:st.uo,p_limit:PG});return ()=>{st.users=r}},
  utilizador:async()=>{const r=await rpc('admin_user',{p_id:st.uid});return ()=>{st.person=r}},
  subscricoes:async()=>{const r=await rpc('admin_subs');return ()=>{st.subs=r}},
+ avaliacoes:async()=>{const r=await rpc('admin_reviews',{p_filter:st.vf,p_limit:st.vn});return ()=>{st.revs=r}},
  financas:async()=>{const {data,error}=await SB.functions.invoke('admin-finance',{body:{}});if(error)throw error;return ()=>{st.fin=data;if(!lastMonths(12).includes(st.fm))st.fm=lastMonths(1)[0]}},
  registo:async()=>{const r=await rpc('admin_log_list',{p_limit:100});return ()=>{st.log=r||[]}}};
 /* só o último pedido conta: respostas atrasadas são ignoradas */
@@ -628,7 +645,7 @@ function navOpen(v){document.body.classList.toggle('nav-open',v);const m=documen
 root.addEventListener('click',async e=>{
  const t=e.target.closest('button,a');if(!t)return;
  const d=t.dataset;
- if(t.id==='out'){await SB.auth.signOut();Object.assign(st,{user:null,stats:null,reports:null,users:null,person:null,subs:null,fin:null,cards:null,log:null,contacts:[],recent:[],conv:{},err:''});paint();return}
+ if(t.id==='out'){await SB.auth.signOut();Object.assign(st,{user:null,stats:null,reports:null,users:null,person:null,subs:null,fin:null,revs:null,cards:null,log:null,contacts:[],recent:[],conv:{},err:''});paint();return}
  if(t.id==='rf'||t.id==='again'){st.fail='';await refresh();if(!st.fail)toast('Dados atualizados.');return}
  if(t.id==='mn'){navOpen(!document.body.classList.contains('nav-open'));return}
  if(t.id==='mx'){navOpen(false);return}
@@ -636,6 +653,9 @@ root.addEventListener('click',async e=>{
  if(d.f){st.filter=d.f;paint();return}
  if(d.rf){st.rf=d.rf;if(t.tagName==='BUTTON')paint();return}
  if(d.pf){st.pf=d.pf;st.pn=20;paint();return}
+ if(d.vf){st.vf=d.vf;st.vn=50;await refresh();return}
+ if(t.id==='vmore'){st.vn+=50;await refresh();return}
+ if(d.rev){const hide=!st.revs.rows.find(r=>r.id===+d.rev).hidden;await act(t,()=>rpc('admin_review_set',{p_id:+d.rev,p_hidden:hide}),hide?'Avaliação escondida do site.':'Avaliação visível no site.');return}
  if(t.id==='pmore'){st.pn+=50;paint();return}
  if(t.id==='csv'){download(`virtual-cardshow-${st.fm}.csv`,finCsv());return}
  if(d.sf)st.sf=d.sf;
