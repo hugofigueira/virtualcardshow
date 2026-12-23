@@ -51,9 +51,6 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .ni{display:flex;align-items:center;gap:10px;white-space:nowrap;width:100%;height:36px;padding:0 10px;border-radius:8px;border:0;background:none;color:var(--mute);text-align:left;font:500 14px var(--body);text-decoration:none}
 .ni:hover{background:rgba(255,255,255,.06);color:#fff}
 .ni[aria-current=page]{background:rgba(255,255,255,.09);color:#fff;font-weight:600}
-.ni.off{opacity:.5;cursor:default}
-.ni.off:hover{background:none;color:var(--mute)}
-.ni .soon{margin-left:auto;white-space:nowrap;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 7px;line-height:18px}
 .ni .cnt{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:var(--pink);color:var(--ink);font:700 12px var(--display);display:grid;place-items:center;padding:0 6px}
 .sf{margin-top:auto;display:flex;flex-direction:column;gap:2px}
 .news{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px 14px;margin-bottom:8px;display:flex;flex-direction:column;gap:3px}
@@ -249,13 +246,13 @@ const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">
 const LOGO='<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38E8FF"/><stop offset=".55" stop-color="#6C5CFF"/><stop offset="1" stop-color="#FF4FD8"/></linearGradient></defs><g fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linejoin="round"><rect x="8" y="16" width="22" height="32" rx="4" transform="rotate(-14 19 32)"/><rect x="34" y="16" width="22" height="32" rx="4" transform="rotate(14 45 32)"/><rect x="21" y="12" width="22" height="34" rx="4" fill="#14143A"/><circle cx="32" cy="29" r="6"/><circle cx="32" cy="29" r="2"/></g></svg>';
 const KIND={sugestao:'Sugestão',erro:'Erro',denuncia:'Denúncia',outro:'Outro'};
 const PLAN={col:['Colecionador','#A9A8D0'],ven:['Vendedor','#38E8FF'],dea:['Dealer','#FFC857']};
-const VIEWS={painel:'Painel',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',utilizadores:'Utilizadores',utilizador:'Utilizador',registo:'Registo'};
+const VIEWS={painel:'Painel',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',registo:'Registo'};
 const RARS=['Common','Uncommon','Rare','Rare Holo','Fixed','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Mega Attack Rare','Mega Ultra Rare','ACE SPEC Rare','Shiny Rare','Shiny Ultra Rare','Black White Rare','Futuristic Rare','Art Rare','Special Art Rare','Super Rare','Character Rare','Character Super Rare','Shiny Super Rare','Triple Rare','Secret Rare','Radiant Rare','Amazing Rare','Shining Rare','Prism Rare','Trainer Rare','Rare PRIME','LEGEND','Pikachu Rare','Classic Collection','Promo','Black Star Promo'];
 const ACT={suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta'};
 const ERR={sem_permissao:'Esta conta não tem acesso ao admin.',falta_motivo:'Escreve o motivo da suspensão.',utilizador_inexistente:'Esta conta já não existe.',faltam_dados:'Preenche o nome da carta.',foto_nao_permitida:'Esse endereço de foto não é aceite. Usa uma foto do TCGdex, CardTrader, Limitless, pokemontcg.io, Serebii, artofpkm ou pokemon-card.com.',sem_denuncia:'Só podes ver conversas denunciadas.'};
 const errTxt=e=>{const m=String(e&&e.message||'');return ERR[m]||(/image_url/.test(m)?ERR.foto_nao_permitida:'Não foi possível concluir. Verifica a ligação e tenta outra vez.')};
 const st={view:'painel',uid:null,stats:null,series:[],days:30,recent:[],contacts:[],filter:'nova',err:'',user:null,
- reports:null,rf:'rever',conv:{},users:null,uq:'',uf:'todos',uo:0,person:null,cards:null,cf:'aberto',edit:null,log:null,fail:''};
+ reports:null,rf:'rever',conv:{},users:null,uq:'',uf:'todos',uo:0,person:null,subs:null,sf:'pagar',cards:null,cf:'aberto',edit:null,log:null,fail:''};
 const eur=n=>n.toFixed(2).replace('.',',')+'€';
 function ago(iso){const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));if(m<1)return 'agora mesmo';if(m<60)return `há ${m} min`;const h=Math.round(m/60);if(h<24)return `há ${h} h`;const d=Math.round(h/24);return d===1?'ontem':`há ${d} dias`}
 function delta(cur,prev,foot){
@@ -296,7 +293,8 @@ function bars(rows){const m=Math.max(1,...rows.map(r=>r.v));return `<div class="
 
 /* ---------- vistas ---------- */
 function stat(label,val,foot){return `<section class="card stat"><div class="ch"><h2 class="lab" style="font-weight:400">${label}</h2></div><p class="val">${val}</p><div class="foot">${foot}</div></section>`}
-function todo(icon,color,label,n,view){const inner=`<span class="ico" style="color:${color}">${ic(icon)}</span><span>${label}</span><b class="num">${n}</b>`;return `<li>${view?`<a class="tl" href="#${view}">${inner}</a>`:`<div class="tl">${inner}</div>`}</li>`}
+const PRICE={ven:4.99,dea:9.99};
+function todo(icon,color,label,n,view,sf=''){const inner=`<span class="ico" style="color:${color}">${ic(icon)}</span><span>${label}</span><b class="num">${n}</b>`;return `<li>${view?`<a class="tl" href="#${view}" ${sf?`data-sf="${sf}"`:''}>${inner}</a>`:`<div class="tl">${inner}</div>`}</li>`}
 function painelHTML(){
  const s=st.stats;if(!s)return '<p class="cd">A carregar…</p>';
  const paying=s.pay_ven+s.pay_dea,mrr=s.pay_ven*4.99+s.pay_dea*9.99;
@@ -317,7 +315,7 @@ function painelHTML(){
   ${st.contacts.length?`<table><thead><tr><th scope="col">De</th><th scope="col">Tipo</th><th scope="col" class="hs">Mensagem</th><th scope="col" class="hs">Quando</th><th scope="col" style="text-align:right">Estado</th></tr></thead><tbody>${st.contacts.slice(0,5).map(c=>`<tr><td style="font-weight:500">${esc(c.name||'Sem nome')}</td><td><span class="badge k-${esc(c.kind)}">${esc(KIND[c.kind]||c.kind)}</span></td><td class="m hs">${esc(c.message)}</td><td class="meta hs">${ago(c.created_at)}</td><td style="text-align:right"><span class="badge ${esc(c.status)}">${c.status==='nova'?'Nova':c.status==='lida'?'Lida':'Resolvida'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="cd" style="padding:24px 16px">Sem mensagens por agora.</p>'}
   <div class="cf"><a class="btn sm ghost" href="#contactos">Ver todos os contactos ${ic('arrow')}</a></div></section>
  <section class="card"><div class="ch bb"><h2 class="ct">Por tratar</h2><p class="cd">O que precisa de ti</p></div>
-  <ul class="ls">${todo('mail','var(--cyan)','Contactos novos',s.contacts_new,'contactos')}${todo('flag','var(--gold)','Denúncias abertas',s.reports_open,'denuncias')}${todo('layers','var(--pink)','Cartas reportadas',s.cardrep_open,'cartas')}${todo('clock','var(--lime)','Testes a acabar',s.trial_ending)}</ul></section>
+  <ul class="ls">${todo('mail','var(--cyan)','Contactos novos',s.contacts_new,'contactos')}${todo('flag','var(--gold)','Denúncias abertas',s.reports_open,'denuncias')}${todo('layers','var(--pink)','Cartas reportadas',s.cardrep_open,'cartas')}${todo('card','var(--violet)','Pagamentos em falta',s.past_due,'subscricoes','falta')}${todo('clock','var(--lime)','Testes a acabar',s.trial_ending,'subscricoes','teste')}</ul></section>
  </div>`}
 function contactsHTML(){
  const f=[['nova','Novas'],['lida','Lidas'],['resolvida','Resolvidas'],['todas','Todas']];
@@ -386,6 +384,24 @@ function personHTML(){
  ${facts('Atividade',[['Cartas à venda',u.units+(Number(u.hidden)?` (${u.hidden} ocultas)`:'')],['Valor pedido',eurS(u.value)],['Conversas',u.convs],['Vendas enviadas',u.sales],['Compras',u.buys],['Bloqueada por',pl(u.blocked_by,'pessoa','pessoas')]])}</div>
  <section class="card"><div class="ch ${u.log.length?'bb':''}"><h2 class="ct">Histórico</h2><p class="cd">${u.log.length?'Decisões tomadas sobre esta conta':'Ainda não houve decisões sobre esta conta.'}</p></div>${u.log.length?logRows(u.log):''}</section>`}
 
+/* ---------- subscrições ---------- */
+const left=iso=>{const d=Math.ceil((new Date(iso)-Date.now())/864e5);return d<=0?'acaba hoje':d===1?'falta 1 dia':`faltam ${d} dias`};
+const SUBSEL={pagar:x=>x.status==='active'||x.status==='past_due',falta:x=>x.status==='past_due',cancelar:x=>x.status!=='canceled'&&!!x.cancel_at,canceladas:x=>x.status==='canceled'};
+function subsHTML(){
+ const h=head('Subscrições','Quem paga, quem está a sair e que testes grátis estão a acabar. Cobranças e reembolsos fazem-se no Stripe.');
+ if(!st.subs)return h+loading();
+ const {subs,trials}=st.subs,n=k=>subs.filter(SUBSEL[k]).length,pay=subs.filter(SUBSEL.pagar),by=p=>pay.filter(x=>x.plan===p).length,mrr=pay.reduce((a,x)=>a+(PRICE[x.plan]||0),0),soon=trials.filter(t=>new Date(t.until)-Date.now()<=7*864e5).length;
+ const who=x=>`<td>${x.name?`<a class="lnk" href="#utilizador-${esc(x.user_id)}">${esc(x.name)}</a>`:'Sem perfil'}<span class="sub">${esc(x.email)}</span></td>`;
+ const rows=st.sf==='teste'?trials:subs.filter(SUBSEL[st.sf]);
+ const next=x=>x.status==='canceled'?`Terminou a ${day(x.canceled_at)}`:x.cancel_at?`Acaba a ${day(x.cancel_at)}`:x.status==='past_due'?'O Stripe volta a tentar cobrar':x.period_end?`Renova a ${day(x.period_end)}`:'À espera do Stripe';
+ const table=st.sf==='teste'?`<table><thead><tr><th scope="col">Utilizador</th><th scope="col">Acaba</th><th scope="col" class="hs">Mesa</th><th scope="col" class="hs n">Cartas</th></tr></thead><tbody>${rows.map(t=>`<tr>${who(t)}<td>${day(t.until)}<span class="sub">${left(t.until)}</span></td><td class="hs">${esc(t.table_code)}</td><td class="hs n">${t.units}${Number(t.units)>30?`<span class="sub">${t.units-30} ficam ocultas</span>`:''}</td></tr>`).join('')}</tbody></table>`
+ :`<table><thead><tr><th scope="col">Utilizador</th><th scope="col">Plano</th><th scope="col" class="hs">Situação</th><th scope="col" class="hs">Desde</th><th scope="col"><span class="sr">Stripe</span></th></tr></thead><tbody>${rows.map(x=>`<tr>${who(x)}<td><div class="bs"><span class="badge ${esc(x.plan)}">${PLAN[x.plan]?PLAN[x.plan][0]:esc(x.plan)}</span>${x.status==='past_due'?'<span class="badge susp">Pagamento em falta</span>':x.status==='canceled'?'<span class="badge">Cancelada</span>':x.cancel_at?'<span class="badge k-denuncia">A cancelar</span>':''}${x.suspended?'<span class="badge susp">Conta suspensa</span>':''}</div></td><td class="hs">${next(x)}<span class="sub">${PRICE[x.plan]?eur(PRICE[x.plan])+'/mês':''}</span></td><td class="hs meta">${day(x.started_at)}</td><td class="n"><a class="btn sm" href="https://dashboard.stripe.com/customers/${esc(encodeURIComponent(x.customer_id))}" target="_blank" rel="noopener" aria-label="Abrir ${esc(x.name||x.email)} no Stripe">Stripe ${ic('ext')}</a></td></tr>`).join('')}</tbody></table>`;
+ const none={pagar:'Ainda ninguém paga subscrição. Aparece aqui quem escolher Vendedor ou Dealer.',falta:'Nenhum pagamento em falta.',cancelar:'Ninguém marcou o cancelamento.',teste:'Não há testes grátis a decorrer.',canceladas:'Ainda não houve cancelamentos.'}[st.sf];
+ return h+`<div class="grid" style="margin-bottom:24px">${stat('A pagar',pay.length,`<span>${by('ven')} Vendedor, ${by('dea')} Dealer</span>`)}${stat('Receita mensal',eur(mrr),'<span>bruta, com IVA e antes das taxas do Stripe</span>')}${stat('A sair',n('cancelar'),`<span>${pl(n('falta'),'pagamento em falta','pagamentos em falta')}</span>`)}${stat('Em teste grátis',trials.length,`<span>${soon} a acabar em 7 dias</span>`)}</div>`+
+ tabs([['pagar','A pagar',pay.length],['falta','Em falta',n('falta')],['cancelar','A cancelar',n('cancelar')],['teste','Em teste',trials.length],['canceladas','Canceladas',n('canceladas')]],st.sf,'sf','Filtrar subscrições')+
+ (st.sf==='teste'&&rows.length?'<p class="note" style="margin-bottom:12px">Quem não escolher um plano passa a Colecionador, com 30 cartas visíveis. As outras ficam ocultas, sem serem apagadas.</p>':'')+
+ (rows.length?`<div class="tw">${table}</div>`:`<div class="empty">${none}</div>`)}
+
 /* ---------- cartas reportadas ---------- */
 function cardsHTML(){
  const h=head('Cartas reportadas','Cartas que os utilizadores não encontraram ao adicionar stock. Guarda-as e ficam logo disponíveis no site.');
@@ -407,14 +423,13 @@ function loginHTML(){return `<main class="login"><form class="lbox" id="lf"><div
 <p class="err" id="er" role="alert">${esc(st.err)}</p>
 <button class="btn pri" type="submit" style="height:40px">Entrar</button></form></main>`}
 function ni(id,label,icon,n=0){const cur=st.view===id||(id==='utilizadores'&&st.view==='utilizador');return `<a class="ni" href="#${id}" ${cur?'aria-current="page"':''}>${ic(icon)}<span>${label}</span>${n?`<span class="cnt"><span aria-hidden="true">${n}</span><span class="sr">, ${n} por tratar</span></span>`:''}</a>`}
-function off(label,icon){return `<button class="ni off" disabled aria-disabled="true">${ic(icon)}<span>${label}</span><span class="soon">em breve</span></button>`}
 function shell(inner){
- const S=st.stats||{},nc=S.contacts_new||0,nr=S.reports_open||0,nk=S.cardrep_open||0,nt=nc+nr+nk;
+ const S=st.stats||{},nc=S.contacts_new||0,nr=S.reports_open||0,nk=S.cardrep_open||0,nt=nc+nr+nk+(S.past_due||0);
  return `<div class="shell"><nav class="side" id="side" aria-label="Navegação"><div class="sh">${LOGO}<span>Virtual Cardshow</span></div>
  <a class="btn pri" href="#contactos" style="width:100%;justify-content:flex-start;margin:4px 0">${ic('mail')}<span>Contactos novos${nc?` (${nc})`:''}</span></a>
  <div class="sg">${ni('painel','Painel','grid')}</div>
  <div class="sg"><div class="sl">Hoje</div>${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}</div>
- <div class="sg"><div class="sl">Comunidade</div>${ni('utilizadores','Utilizadores','users')}${off('Subscrições','card')}</div>
+ <div class="sg"><div class="sl">Comunidade</div>${ni('utilizadores','Utilizadores','users')}${ni('subscricoes','Subscrições','card',S.past_due||0)}</div>
  <div class="sg"><div class="sl">Sistema</div>${ni('registo','Registo','log')}</div>
  <div class="sf"><div class="news"><b>Avisos do fim do teste Dealer</b><span>Enviados ao sino aos 7 e 2 dias.</span></div>
  <a class="ni" href="../" target="_blank" rel="noopener">${ic('ext')}<span>Abrir o site</span></a>
@@ -422,7 +437,7 @@ function shell(inner){
  <div class="panel"><header class="hd"><div class="hl"><button class="btn icon ghost menu" id="mn" aria-label="Menu" aria-controls="side" aria-expanded="${document.body.classList.contains('nav-open')}">${ic('menu')}</button><div class="crumb"><span>Admin</span><span aria-hidden="true">/</span><b>${VIEWS[st.view]}</b></div></div>
  <div class="hr"><button class="btn icon" id="rf" aria-label="Atualizar">${ic('refresh')}</button><a class="btn icon" href="#painel" aria-label="Por tratar: ${nt}" title="Por tratar: ${nt}">${ic('bell')}</a><span class="vsep"></span><button class="btn sm" id="out">${ic('out')}Sair</button></div></header>
  <main class="content" id="content">${inner}</main></div></div>`}
-const HTML={painel:painelHTML,contactos:contactsHTML,denuncias:reportsHTML,cartas:cardsHTML,utilizadores:usersHTML,utilizador:personHTML,registo:logHTML};
+const HTML={painel:painelHTML,contactos:contactsHTML,denuncias:reportsHTML,cartas:cardsHTML,utilizadores:usersHTML,utilizador:personHTML,subscricoes:subsHTML,registo:logHTML};
 /* a página é redesenhada por inteiro: guarda e repõe o foco no mesmo controlo */
 function focusKey(){const e=document.activeElement;if(!e||!root.contains(e))return null;if(e.tagName==='H1')return {q:'h1'};if(e.id)return {q:'#'+CSS.escape(e.id),s:e.selectionStart};
  const d=[...e.attributes].filter(x=>x.name.startsWith('data-')||x.name==='href').map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('');return d?{q:e.tagName+d}:null}
@@ -448,6 +463,7 @@ const LOAD={
  cartas:async()=>{const r=await rpc('admin_card_reports');return ()=>{st.cards=r||[]}},
  utilizadores:async()=>{const r=await rpc('admin_users',{p_q:st.uq,p_filter:st.uf,p_offset:st.uo,p_limit:PG});return ()=>{st.users=r}},
  utilizador:async()=>{const r=await rpc('admin_user',{p_id:st.uid});return ()=>{st.person=r}},
+ subscricoes:async()=>{const r=await rpc('admin_subs');return ()=>{st.subs=r}},
  registo:async()=>{const r=await rpc('admin_log_list',{p_limit:100});return ()=>{st.log=r||[]}}};
 /* só o último pedido conta: respostas atrasadas são ignoradas */
 let seq=0;
@@ -503,13 +519,14 @@ function navOpen(v){document.body.classList.toggle('nav-open',v);const m=documen
 root.addEventListener('click',async e=>{
  const t=e.target.closest('button,a');if(!t)return;
  const d=t.dataset;
- if(t.id==='out'){await SB.auth.signOut();Object.assign(st,{user:null,stats:null,reports:null,users:null,person:null,cards:null,log:null,contacts:[],recent:[],conv:{},err:''});paint();return}
+ if(t.id==='out'){await SB.auth.signOut();Object.assign(st,{user:null,stats:null,reports:null,users:null,person:null,subs:null,cards:null,log:null,contacts:[],recent:[],conv:{},err:''});paint();return}
  if(t.id==='rf'||t.id==='again'){st.fail='';await refresh();if(!st.fail)toast('Dados atualizados.');return}
  if(t.id==='mn'){navOpen(!document.body.classList.contains('nav-open'));return}
  if(t.id==='mx'){navOpen(false);return}
  if(t.matches('.side a[href^="#"]')&&t.hash===location.hash){navOpen(false);return}
  if(d.f){st.filter=d.f;paint();return}
  if(d.rf){st.rf=d.rf;if(t.tagName==='BUTTON')paint();return}
+ if(d.sf){st.sf=d.sf;if(t.tagName==='BUTTON')paint();return}
  if(d.cf){st.cf=d.cf;st.edit=null;paint();return}
  if(d.uf){st.uf=d.uf;st.uo=0;paint();await refresh();return}
  if(t.id==='uprev'||t.id==='unext'){st.uo=Math.max(0,st.uo+(t.id==='unext'?PG:-PG));await refresh();document.getElementById('content').scrollTop=0;return}
