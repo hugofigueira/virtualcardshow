@@ -6,6 +6,7 @@ Um ficheiro por idioma: `{código do set: cartas}`. Cada carta: `número: [núme
 - `cn.json` (chinês simplificado): a partir de [zsjy947/PTCG-card-data](https://github.com/zsjy947/PTCG-card-data) (CC0). Fotos do CardTrader.
 - `tw.json` (chinês tradicional): 70 sets de Sword & Shield em diante. Imagens do artofpkm (com autorização); números e raridades lidos nas cartas, nomes ingleses a partir da carta japonesa com a mesma ilustração.
 - 62 sets antigos e promocionais (índice com o código em maiúsculas, ex.: `PCG4`) vêm do CardTrader. `SN-01` são cartas sem número impresso.
+- `sets.json`: nome de cada set, para a página "Cartas do site" do admin. Feito por `tools/montra/sets.js` a partir do `SETDB` do `index.html`.
 - `en.json`: nomes, números e fotos da [TCGdex](https://github.com/tcgdex/cards-database) (MIT); fotos em falta do CardTrader. A raridade vem da TCGdex quando a carta é adicionada.
 
 Os dados foram convertidos em 2026-12-21. Os nomes ingleses das cartas japonesas foram gerados a partir do número da Pokédex e do nome original; quando não foi possível, fica o nome original.

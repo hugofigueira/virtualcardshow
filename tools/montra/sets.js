@@ -1,0 +1,3 @@
+// Nomes dos sets para o admin: node tools/montra/sets.js cartas/sets.json (correr quando se junta um set ao SETDB do index.html)
+const fs=require('fs');const h=fs.readFileSync('index.html','utf8'),i=h.indexOf('const SETDB=')+12;let j=i,n=0,q=0;for(;;j++){const c=h[j];if(q){if(c==='\\')j++;else if(c==='"')q=0;continue}if(c==='"')q=1;else if('{['.includes(c))n++;else if('}]'.includes(c)&&!--n)break}const D=new Function('return '+h.slice(i,j+1))();const o={};for(const [k,g] of Object.entries(D)){o[k.toLowerCase()]={};for(const [,a] of g)for(const [c,n,r] of a)if(r)o[k.toLowerCase()][r]=n}
+fs.writeFileSync(process.argv[2],JSON.stringify(o));console.log(Object.entries(o).map(([k,v])=>k+Object.keys(v).length).join(' '))
