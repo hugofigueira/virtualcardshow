@@ -470,6 +470,17 @@ body.kb .chatr{display:none!important}body.kb .chatc{display:none!important}
 @media (max-width:860px){.addc{grid-template-columns:1fr}.addo{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:18px;align-items:center}.addo .ico{grid-row:1/3;margin:0}.addo>b{align-self:end}.addo>.note{align-self:start}}
 @media (max-width:720px){.addb{width:100%}.addm.cat,.addm.num{padding:0;align-items:stretch}.addm.cat .cp,.addm.num .cp{width:100%;max-width:none;height:100dvh;border-radius:0;border:0;padding:14px 16px;gap:12px;margin:0;animation:none}.addm.num .cp{overflow:auto}.catb{gap:12px}.catt{gap:10px}.catt .lseg,.catt .lseg+.cqw{flex:1 1 100%}.catt .btn+.cqw{flex:1 1 0;min-width:0}.catt .btn{padding:0 14px}.lseg{grid-template-columns:1fr 1fr}.lseg button{padding:0 6px;font-size:14px}.cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.csets{grid-template-columns:1fr}.addf .btn{flex:1 1 100%}.addf{padding-top:12px;gap:8px}.ctile{contain-intrinsic-size:auto 200px}}
 @media (max-width:350px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qks{display:flex;flex-direction:column;gap:22px;padding:28px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(135deg,rgba(108,92,255,.3),rgba(20,20,58,.9) 60%)}.qks h1{font-size:clamp(26px,3.4vw,40px)}.qks p{margin:8px 0 0;color:#DCDAF5}
+.qkg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.qk{position:relative;display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:20px;border:2px solid var(--line);background:rgba(11,11,30,.55);color:var(--text);text-decoration:none;min-width:0;transition:border-color .2s,transform .16s}.qk:hover,.qk:focus-visible{border-color:var(--qc)}.qk:active{transform:scale(.98)}
+.qk .ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--qc);color:var(--ink);margin-bottom:8px}.qk b{font:700 16px/1.25 var(--display)}.qk .note{font-size:13px}
+.qb{position:absolute;top:14px;right:14px;min-width:24px;height:24px;padding:0 7px;box-sizing:border-box;border-radius:99px;background:var(--pink);color:var(--ink);font:700 13px/24px var(--body);text-align:center}
+.fnd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding:36px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(315deg,rgba(56,232,255,.22),rgba(20,20,58,.9) 55%)}.fnd>:only-child{grid-column:1/-1}
+.fnl h2{font-size:clamp(28px,3.4vw,44px)}#app .fnd h2::after{display:none}.fnl p{margin:12px 0 0;color:#DCDAF5}.fnl .hf{display:flex;gap:12px;margin-top:22px}.fnl .field{flex:1 1 0;min-width:0;min-height:56px}.fnl .btn.pri{min-height:56px;font-family:var(--display)}.fnk{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px}.fnk a,.fnt a{min-height:44px;display:inline-flex;align-items:center;color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.fnt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}.fnr h3{font-size:16px}.fnr ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.fnr li a{display:flex;flex-direction:column;gap:4px;color:var(--text);text-decoration:none}.fnr b{font-size:14px;line-height:1.3;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fnr li a>span{color:var(--lime);font:700 16px var(--display)}.fnr small{color:var(--mute);font-size:13px}.fnr li{min-width:0}.fnr li a.fnu{flex-direction:row;align-items:center;gap:10px;margin-top:8px;min-height:44px}.fnr li a.fnu>span:last-child{min-width:0;display:flex;flex-direction:column;color:var(--text);font:inherit}.fnu strong{font-size:14px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fnu small{line-height:1.3;white-space:nowrap}.fnu:hover strong{text-decoration:underline;text-underline-offset:3px}.fnu .rva{flex:none}.fnu .onl{display:none}.fnu .rva .sstar.rt{width:17px;height:17px;top:-5px;right:-6px}.fnu .rva .sstar.rt svg{width:10px;height:10px}
+@media (max-width:1000px){.qkg{gap:10px}.qk{padding:14px}.qk b{font-size:14px}.fnd{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:760px){.qks{gap:16px;padding:20px 16px;border-radius:24px}.qkg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:128px;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 6px;scroll-padding:0 16px;scrollbar-width:none}.qkg::-webkit-scrollbar{display:none}.qk{scroll-snap-align:start;padding:14px;border-radius:16px}.qk b{font-size:14px}
+.fnd{padding:24px 16px;border-radius:24px}.fnr ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:128px;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:0 16px 6px;scroll-padding:0 16px;scrollbar-width:none}.fnr ul::-webkit-scrollbar{display:none}.fnr li{scroll-snap-align:start}}
 </style>
 <header class="hdr" id="hdr"></header>
 <main id="app"></main><footer id="ftr"></footer>
@@ -691,16 +702,29 @@ function viewLanding(rows,open){
 </div></section>
  ${rows.length?`<section style="display:flex;flex-direction:column;gap:24px"><div><h2 style="font-size:clamp(24px,3vw,36px)">Mesas em destaque</h2><p class="note" style="margin:8px 0 0;font-size:14px">${open} mesa${open===1?'':'s'} aberta${open===1?'':'s'} agora.</p></div><div class="tg" style="${GRID}">${rows.slice(0,4).map(tileHTML).join('')}</div><div style="display:flex;justify-content:center"><a class="btn" style="min-height:52px" href="#sala">Ver todas as mesas (${rows.length})</a></div></section>`:''}
  <section class="card" style="padding:36px;gap:16px;align-items:flex-start"><h2 style="font-size:clamp(24px,3vw,36px);margin:0">Pronto para abrir a tua mesa?</h2><p style="margin:0;color:var(--mute)">É grátis e demora menos de um minuto.</p><button type="button" class="btn pri" style="min-height:56px;padding:0 32px;font-family:var(--display)" data-act="wzgo">Começar agora</button></section>`}
+function quickSec(){
+ const me=sel(ME);if(!me)return '';
+ const n=me.stock.reduce((a,i)=>a+i.qtd,0),nd=needN(),m=unread(),pl=(k,a,b)=>k===1?a:b;
+ const w=['A próxima carta da tua coleção pode estar na mesa ao lado.','Baralha, escolhe e faz negócio.','Há sempre uma carta que ainda falta.','A sala está aberta. Bons achados!'][Math.floor(Date.now()/864e5)%4];
+ const ic=p=>`<span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></span>`;
+ const t=(c,p,l,d,at,b)=>`<a class="qk" style="--qc:var(--${c})" ${at}>${ic(p)}<b>${l}</b><span class="note">${d}</span>${b?`<span class="qb" aria-hidden="true">${b}</span>`:''}</a>`,tab=v=>`href="#painel" data-act="ptab" data-v="${v}"`;
+ return `<section class="qks" aria-labelledby="qkh"><div><h1 id="qkh">Olá, ${esc(me.n)}</h1><p>${w}</p></div>
+ <nav class="qkg" aria-label="Atalhos">${t('lime','M12 5v14M5 12h14','Adicionar','Cartas ao teu stock','href="#painel" data-act="qadd"')}${t('cyan','M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4','Stock',`${n} ${pl(n,'carta','cartas')}, ${eur(me.stock.reduce((a,i)=>a+i.preco*i.qtd,0))}`,tab('stock'))}${t('pink','M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7','Compras e vendas',nd?`${nd} à tua espera`:'Tudo em dia',tab('neg'),nd)}${t('gold','M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-5 4v-4H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8 10.5h.01M12 10.5h.01M16 10.5h.01','Mensagens',m?`${m} por ler`:'Tudo lido','href="#mensagens"',m)}${t('violet','M4 20V10M10 20V4M16 20v-7M21 20H3','Dashboard','Indicadores da tua mesa',tab('resumo'))}</nav></section>`}
+/* "há 5 min", "há 3 h", "há 2 dias" */
+function agoTxt(ts){const m=Math.floor((Date.now()-ts)/6e4);if(m<1)return 'agora mesmo';if(m<60)return `há ${m} min`;const h=Math.floor(m/60);if(h<24)return `há ${h} h`;const d=Math.floor(h/24);return `há ${d} dia${d===1?'':'s'}`}
+/* quando entrou a oferta mais recente desta carta */
+const lastIn=o=>Math.max(...o.map(y=>y.i.ts||0));
+/* Pesquisa e últimas cartas à venda, para quem tem sessão iniciada */
+function findSec(){
+ const L=[...cartasBase()].map(([cid,o])=>({cid,o:o.filter(x=>x.s.id!==ME)})).filter(x=>x.o.length).map(x=>({...x,k:lastIn(x.o)})).sort((a,b)=>b.k-a.k).slice(0,4);
+ return `<section class="fnd" aria-labelledby="fndh"><div class="fnl"><h2 id="fndh">Que carta procuras hoje?</h2><p>Escreve o nome e vê que mesas a têm.</p>
+ <form data-form="homeq" class="hf"><label for="hq" class="sr">Procura por carta ou mesa</label><input id="hq" class="field" placeholder="Procura por carta ou mesa" autocomplete="off"><button class="btn pri">Procurar</button></form>
+ <div class="fnk"><a href="#sala">Explorar a sala</a><a href="#cartas">Todas as cartas</a></div></div>
+ ${L.length?`<div class="fnr"><div class="fnt"><h3>Últimas cartas à venda</h3><a href="#cartas" data-act="crec" aria-label="Ver mais cartas recentes">Ver mais</a></div><ul>${L.map(x=>{const c=cat(x.cid),u=x.o.find(y=>y.i.ts===x.k)||x.o[0];return `<li><a href="#carta-${x.cid}">${art(x.cid)}<b>${esc(c.n)}</b><span>${eur(u.i.preco)}</span></a><a class="fnu" href="#mesa-${u.s.id}" title="Ver a mesa de ${esc(u.s.n)}">${avb(u.s.n,38,u.s)}<span><strong>${esc(u.s.n)}</strong>${x.k?`<small>${agoTxt(x.k)}</small>`:''}</span></a></li>`}).join('')}</ul></div>`:''}</section>`}
 function viewHome(){
  const {rows,open}=salaRows0();
  if(!st.logged)return viewLanding(rows,open);
- return `<section class="hero"><div class="hh" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:28px;position:relative;z-index:1"><div class="hmc" aria-hidden="true"><div class="fc" style="rotate:-14deg;background:linear-gradient(135deg,#FF4FD8,#6C5CFF)"><i></i></div><div class="fc" style="rotate:13deg;background:linear-gradient(135deg,#38E8FF,#6C5CFF);animation-delay:-2s"><i></i></div><div class="fc" style="background:linear-gradient(135deg,#D7FF3E,#38E8FF);z-index:1;animation-delay:-1s"><i></i></div></div>
-
- <h1 style="font-size:clamp(34px,6vw,76px);line-height:.98">O cardshow que <span class="gt">cabe no teu bolso.</span></h1>
- <p class="hp" style="margin:0;max-width:520px;font-size:19px;line-height:1.6;color:#DCDAF5">Procura uma carta e vê que mesas a têm. Fala diretamente com o vendedor.</p>
- <form data-form="homeq" class="hf" style="display:flex;flex-wrap:wrap;gap:12px;max-width:560px"><label for="hq" class="sr">Procura por carta ou mesa</label><input id="hq" class="field" style="flex:1 1 260px;min-height:56px" placeholder="Procura por carta ou mesa" autocomplete="off"><button class="btn pri" style="min-height:56px;font-family:var(--display)">Procurar</button></form>
- <div class="hl" style="display:flex;flex-wrap:wrap;gap:16px"><a class="btn" style="min-height:48px" href="#sala">Explorar a sala</a><a class="btn" style="min-height:48px;border-color:transparent;text-decoration:underline" href="#planos">Ver planos</a></div></div>
- ${heroStage()}</section>
+ return `${quickSec()}${findSec()}
  ${favSec()}${!rows.length?emptyRoom('A sala espera pela primeira mesa','Ainda não há mesas abertas. A primeira pode ser a tua.'):`<section style="display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end"><div><h2 style="font-size:clamp(24px,3vw,36px)">Mesas em destaque</h2><p class="note" style="margin:8px 0 0;font-size:14px">${open} mesa${open===1?'':'s'} aberta${open===1?'':'s'} agora. Primeiro os Dealers e Vendedores, depois as mais perto de ti.</p></div></div>
  <div class="tg" style="${GRID}">${rows.slice(0,PAGE).map(tileHTML).join('')}</div>
  <div style="display:flex;justify-content:center;padding-top:8px"><a class="btn pri" style="min-height:56px;font-family:var(--display);padding:0 36px" href="#sala">Ver todas as mesas (${rows.length})</a></div></section>`}`}
@@ -1445,14 +1469,14 @@ async function loadAll(){
   const [ps,cs,ss,bnd,rvs]=await Promise.all([
    fetchAll('profiles','id,name,district,city,table_code,cert,bio,hand_delivery,shipping,notify_messages,notify_news,notify_deals,notify_alerts,table_open,avatar_url,banner_url,featured_cards,dealer,dealer_until,trades,suspended'),
    fetchAll('cards','id,game,set_name,number,name,rarity,image_url'),
-   fetchAll('stock','id,user_id,card_id,condition,qty,price,binder_id,obs,oculta'),fetchAll('binders','id,user_id,name,color'),fetchAll('reviews',REVC).catch(e=>{console.error(e);return []})]);
+   fetchAll('stock','id,user_id,card_id,condition,qty,price,binder_id,obs,oculta,created_at'),fetchAll('binders','id,user_id,name,color'),fetchAll('reviews',REVC).catch(e=>{console.error(e);return []})]);
   let fv=[],bl=[];
   if(ME){const [f,b]=await Promise.all([SB.from('favorites').select('seller_id').eq('user_id',ME),SB.from('blocks').select('blocked_id').eq('user_id',ME)]);
    if(f.error)throw f.error;if(b.error)throw b.error;fv=f.data.map(x=>x.seller_id);bl=b.data.map(x=>x.blocked_id)}
   await Promise.all([loadAlerts(),loadRvr()].map(q=>q.catch(e=>console.error(e))));
   if(my!==loadSeq)return;
   CAT=cs.map(c=>({id:String(c.id),n:c.name,g:c.game,c:HUES[c.id%HUES.length],s:c.set_name,r:c.rarity||'',num:c.number,img:c.image_url||''}));
-  const by={};ss.forEach(x=>{(by[x.user_id]=by[x.user_id]||[]).push({sid:x.id,cid:String(x.card_id),preco:Number(x.price),estado:x.condition,qtd:x.qty,obs:x.obs||'',ocu:!!x.oculta,b:x.binder_id||undefined})});const bb={};bnd.forEach(x=>{(bb[x.user_id]=bb[x.user_id]||[]).push({id:x.id,n:x.name,c:x.color==null?undefined:x.color})});
+  const by={};ss.forEach(x=>{(by[x.user_id]=by[x.user_id]||[]).push({sid:x.id,ts:Date.parse(x.created_at),cid:String(x.card_id),preco:Number(x.price),estado:x.condition,qtd:x.qty,obs:x.obs||'',ocu:!!x.oculta,b:x.binder_id||undefined})});const bb={};bnd.forEach(x=>{(bb[x.user_id]=bb[x.user_id]||[]).push({id:x.id,n:x.name,c:x.color==null?undefined:x.color})});
   sellers=ps.map(p=>({id:p.id,n:p.name,t:p.table_code,loc:p.city,dist:p.district,cert:p.cert,dea:!!p.dealer,trial:p.dealer_until||null,binders:bb[p.id]||[],open:p.table_open,bio:p.bio||'',mao:p.hand_delivery,envio:p.shipping,trocas:p.trades,nmsg:p.notify_messages,nneg:p.notify_deals,nale:p.notify_alerts,promo:p.notify_news,img:p.avatar_url,ban:p.banner_url,feat:p.featured_cards||null,stock:by[p.id]||[]}));
   st.revs=revMap(rvs);
   st.favs=fv.filter(id=>sellers.some(s=>s.id===id));st.blocked=bl;st.susp=ps.filter(p=>p.suspended).map(p=>p.id);
@@ -1641,7 +1665,7 @@ async function sendDraft(){
     }
     const x=m.stock.find(i=>i.cid===c.id&&i.estado===r.estado);
     if(x){const {error}=await SB.from('stock').update({qty:x.qtd+q,price:+r.preco}).eq('id',x.sid);if(error)throw error;x.qtd+=q;x.preco=+r.preco}
-    else{const {data,error}=await SB.from('stock').insert({user_id:ME,card_id:+c.id,condition:r.estado,qty:q,price:+r.preco}).select('id').single();if(error)throw error;m.stock.push({sid:data.id,cid:c.id,preco:+r.preco,estado:r.estado,qtd:q})}
+    else{const {data,error}=await SB.from('stock').insert({user_id:ME,card_id:+c.id,condition:r.estado,qty:q,price:+r.preco}).select('id').single();if(error)throw error;m.stock.push({sid:data.id,ts:Date.now(),cid:c.id,preco:+r.preco,estado:r.estado,qtd:q})}
     sent++;pieces+=q;
    }catch(e){
     if(/limite_\d+_cartas/.test(String((e&&e.message)||e))){r.limite=true;hitLimit=String((e&&e.message)||e)}else toast(dbErr(e));
@@ -1678,7 +1702,7 @@ async function addFromCardLive(d){const cid=d.cid,ee=document.getElementById('ca
  const m=sel(ME),x=m.stock.find(i=>i.cid===cid&&i.estado===es);
  try{
   if(x){const {error}=await SB.from('stock').update({qty:x.qtd+q,price:p}).eq('id',x.sid);if(error)throw error;x.qtd+=q;x.preco=p}
-  else{const {data,error}=await SB.from('stock').insert({user_id:ME,card_id:+cid,condition:es,qty:q,price:p}).select('id').single();if(error)throw error;m.stock.push({sid:data.id,cid,preco:p,estado:es,qtd:q})}
+  else{const {data,error}=await SB.from('stock').insert({user_id:ME,card_id:+cid,condition:es,qty:q,price:p}).select('id').single();if(error)throw error;m.stock.push({sid:data.id,ts:Date.now(),cid,preco:p,estado:es,qtd:q})}
   toast(cat(cid).n+' adicionada ao teu stock');render()
  }catch(e){toast(dbErr(e))}}
 
@@ -1913,10 +1937,11 @@ function render(){
  const fp={};if(!RM())document.querySelectorAll('button.mrow[data-id]').forEach(e=>{fp[e.dataset.id]=e.getBoundingClientRect().top});
  const sy=window.scrollY,a=document.activeElement,aid=a&&a.id,ss=a&&a.selectionStart;
  const ccO=document.querySelector('.cchips'),ccL=ccO?ccO.scrollLeft:0,ccI=ccO&&ccO.closest('[id]')?ccO.closest('[id]').id:'';
+ const hsL=['.qkg','.fnr ul'].map(q=>[q,(document.querySelector(q)||{}).scrollLeft||0]);
  const r=route();
  assignT();document.getElementById('hdr').innerHTML=header(r);document.getElementById('hdr').classList.toggle('mo',!!st.menu);document.documentElement.classList.toggle('mnl',!!st.menu);
  const v=!st.ready?'<p class="note" style="padding:64px 0;text-align:center">A carregar…</p>':{home:viewHome,sala:viewSala,cartas:viewCartas,carta:()=>viewCarta(r.id),mesa:()=>viewMesa(r.id),painel:viewPainel,mensagens:viewMsgs,planos:viewPlanos,upgrade:()=>viewUpgrade(r.id),perfil:viewPerfil,entrar:viewEntrar,nova:viewNova,info:()=>viewInfo(r.id),criar:()=>viewCriar(r.id)}[r.p]();
- document.getElementById('app').innerHTML=v;document.getElementById('ftr').innerHTML=footerHTML();window.scrollTo(0,sy);
+ document.getElementById('app').innerHTML=v;document.getElementById('ftr').innerHTML=footerHTML();window.scrollTo(0,sy);hsL.forEach(([q,x])=>{const e=x&&document.querySelector(q);if(e)e.scrollLeft=x});
  document.title='Virtual Cardshow';trackV();
  if(aid){const e=document.getElementById(aid);if(e){e.focus();try{e.setSelectionRange(ss,ss)}catch(_){}}}
  document.querySelectorAll('.msgs').forEach(m=>m.scrollTop=m.scrollHeight);
@@ -1948,7 +1973,7 @@ function cartasBase(){const m=new Map();sellers.forEach(s=>{if(isBl(s.id)||isSus
 const nSel=o=>new Set(o.map(x=>x.s.id)).size;
 function cartasRows(){const q=st.cq.trim().toLowerCase(),lo=parseFloat(st.cpmin),hi=parseFloat(st.cpmax);
  let r=[...cartasBase()].map(([cid,o])=>({cid,c:cat(cid),o,m:o.filter(x=>(st.cest==='Todos'||x.i.estado===st.cest)&&(isNaN(lo)||x.i.preco>=lo)&&(isNaN(hi)||x.i.preco<=hi))})).filter(x=>{const c=x.c;return x.m.length&&(st.cset==='Todos'||c.s===st.cset)&&(st.crar==='Todas'||rarNome(c.r)===st.crar)&&(st.clang==='Todos'||langOf(c)===st.clang)&&(!q||c.n.toLowerCase().includes(q)||String(c.num||'').toLowerCase().includes(q))});
- const byN=(a,b)=>a.c.n.localeCompare(b.c.n,'pt'),rc=x=>isFinite(+x.cid)?+x.cid:CAT.findIndex(c=>c.id===x.cid);
+ const byN=(a,b)=>a.c.n.localeCompare(b.c.n,'pt'),rc=x=>lastIn(x.o);
  if(st.csort==='pop'){const pp=x=>{let s=nSel(x.o);st.convs.forEach(cv=>(cv.items||[]).forEach(i=>{if(i.cid===x.cid){s+=1;if(i.deal&&(i.deal.status==='enviado'||i.deal.status==='recebida'))s+=3}}));return s};r.sort((a,b)=>pp(b)-pp(a)||byN(a,b))}
  else if(st.csort==='rec')r.sort((a,b)=>rc(b)-rc(a)||byN(a,b));
  else if(st.csort==='precoalto')r.sort((a,b)=>b.m[0].i.preco-a.m[0].i.preco||byN(a,b));
@@ -2223,6 +2248,8 @@ document.addEventListener('click',e=>{
   case'march':st.mArchOpen=!st.mArchOpen;render();return
   case'thread':st.mKeep=st.mTop&&st.mTop.includes(d.id)?d.id:null;st.mOrder=null;st.thread=d.id;st.mopen=true;st.mBase=false;window.scrollTo(0,0);{const c=st.convs.find(x=>x.id===d.id);if(c)c.unread=false}break;
   case'onoff':toggleOpen();return;
+  case'crec':Object.assign(st,{csort:'rec',cq:'',clang:'Todos',cset:'Todos',crar:'Todas',cest:'Todos',cpmin:'',cpmax:'',cshown:24});break;
+  case'qadd':st.ptab='stock';setTimeout(()=>addGo('menu'),80);break;
   case'ptab':hMark('#pp');st.ptab=d.v;break;
   case'mb':st.mb=d.v;break;
   case'bcol':setBinderColor(d.id,+d.v);return;case'bnc':st.bnc=+d.v;break;case'bncancel':st.bno=false;st.bnc=null;render();return;case'bnopen':st.bno=true;render();setTimeout(()=>{const e=document.getElementById('bnn');if(e)e.focus()},0);return;case'bdel':delBinder(d.id);return
