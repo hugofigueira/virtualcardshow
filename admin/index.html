@@ -284,14 +284,24 @@ dialog .acts{justify-content:flex-end}
 .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px 14px;list-style:none;margin:0;padding:0}
 .mg li{min-width:0;display:flex;flex-direction:column;gap:6px;position:relative}.mg img{width:100%;aspect-ratio:8/11;object-fit:cover;border-radius:7px;background:rgba(255,255,255,.08);display:block}
 .mg b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}.mg .s{font-size:12px;color:var(--mute);overflow-wrap:anywhere}.mg .btn{width:100%;margin-top:auto}
-.mbox{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:28px}.mbox h2,.mh2{margin:0 0 14px}
-.mbf{display:grid;grid-template-columns:200px 1fr;gap:12px;margin-bottom:16px}.mbf label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}@media (max-width:640px){.mbf{grid-template-columns:1fr}}
+.mtb{display:flex;gap:12px;margin-bottom:20px}.mtq{position:relative;flex:1 1 auto;min-width:0}.mtq .ic{position:absolute;left:12px;top:50%;translate:0 -50%;color:var(--mute);pointer-events:none}.mtq input{padding-left:40px}.mtb .btn{height:40px;flex:none}
+html:has(.mtp[open]){overflow:hidden}
+.mtp{width:min(1120px,calc(100vw - 32px));height:calc(100dvh - 48px);max-width:none;max-height:none;padding:0;overflow:hidden}.mtp[open]{display:flex;flex-direction:column}
+.mth{display:flex;align-items:center;gap:12px;padding:20px 24px 0}.mth h2{flex:1;min-width:0;font:600 20px/1.25 var(--display);outline:0;overflow-wrap:anywhere}.mth .btn{width:44px;height:44px;padding:0;flex:none}
+.mtt{display:flex;flex-wrap:wrap;gap:12px;padding:16px 24px}.mtt .mtq{flex:1 1 240px}.mtt input{height:44px}
+.mtl{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:12px;min-width:0;overflow-x:auto;scrollbar-width:none}.mtl::-webkit-scrollbar{display:none}.mtl button{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--mute);font:600 13px var(--display);white-space:nowrap;flex:none;cursor:pointer}.mtl svg{width:20px;height:13px;border-radius:3px;flex:none}.mtl button:hover{color:var(--txt)}.mtl button[aria-pressed=true]{background:rgba(215,255,62,.14);color:var(--lime)}
+.mtv{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 24px 24px;scrollbar-color:var(--line) transparent}.mtv h3{display:flex;align-items:baseline;gap:10px;font:600 15px var(--display);margin:22px 0 12px}.mtv h3:first-child{margin-top:4px}.mtv h3 small{font:400 13px var(--body);color:var(--mute)}
+.mts2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.mts2 button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:600 14px/1.3 var(--display);text-align:left;cursor:pointer}@media (hover:hover){.mts2 button:hover{border-color:var(--cyan)}}.mts2 i{font:400 12px var(--body);color:var(--mute);flex:none}
+.mtc{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px 14px}.mtc button{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;padding:0;border:0;background:none;color:var(--txt);font:inherit;text-align:left;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 240px}.mtc img{width:100%;box-sizing:border-box;aspect-ratio:63/88;object-fit:cover;border-radius:10px;border:3px solid transparent;background:rgba(255,255,255,.08);background-clip:padding-box}@media (hover:hover){.mtc [aria-pressed=false]:hover img{border-color:var(--cyan)}}.mtc [aria-pressed=true] img{border-color:var(--lime)}.mtc b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}.mtc .s{font-size:12px;color:var(--mute);overflow-wrap:anywhere}.mtc .ok{position:absolute;top:9px;right:9px;display:none;align-items:center;gap:4px;height:26px;padding:0 10px 0 7px;border-radius:99px;background:var(--lime);color:var(--ink);font:700 12px var(--display)}.mtc .ok .ic{width:14px;height:14px;stroke-width:3}.mtc [aria-pressed=true] .ok{display:flex}.mtc [aria-busy=true]{opacity:.6}
+.mtf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-top:1px solid var(--line)}.mtf .btn{height:44px;padding:0 22px}.mtf .bad{color:var(--pink)}
+@media (max-width:640px){.mtb{flex-wrap:wrap}.mtb .mtq{flex:1 1 100%}.mtb .btn{flex:1 1 100%;height:44px}.mtp{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}.mth{padding:12px 16px 0}.mtt{padding:12px 16px}.mtt .mtl,.mtt .mtq{flex:1 1 100%}.mtl button{min-height:44px}.mtv{padding:2px 16px 20px}.mtf{padding:12px 16px}.mts2{grid-template-columns:1fr}.mtc{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.mtc .ok{top:6px;right:6px;padding:0;width:24px;height:24px;justify-content:center;font-size:0;gap:0}}
 </style>
 </head>
 <body>
 <div id="root"></div>
 <div class="toast" id="toast" role="status"></div>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<dialog id="mtp" class="mtp" aria-labelledby="mtpt"></dialog>
 <script src="../vendor/supabase.js"></script>
 <script>
 const SB=window.supabase.createClient('https://plwzswvpurackrcgmhcy.supabase.co','sb_publishable_wdqxdtY_FwUqQub7F059uA_6xBYAKi6',{auth:{storageKey:'vc-admin-auth',persistSession:true}});
@@ -310,7 +320,7 @@ const P={grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" he
  ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
  arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
  mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
- out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',back:'<path d="m15 18-6-6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',log:'<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
+ check:'<path d="m5 12 5 5 9-10"/>',x:'<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',back:'<path d="m15 18-6-6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',log:'<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
  euro:'<path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',down2:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
  star:'<path d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5l-6 3.3 1.3-6.7-5-4.6 6.8-.8z"/>',
  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'};
@@ -327,7 +337,7 @@ const RARS=['Common','Uncommon','Rare','Rare Holo','Fixed','Double Rare','Ultra 
 const ACT={montra_juntar:'Carta juntada ao site',montra_tirar:'Carta tirada do site',suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta',esconder_avaliacao:'Avaliação escondida',mostrar_avaliacao:'Avaliação visível de novo',manter_avaliacao:'Avaliação reportada mantida',responder_contacto:'Contacto respondido'};
 const ERR={resposta_invalida:'Escreve a resposta.',ja_respondido:'Este contacto já tem resposta.',sem_email:'Este contacto não deixou email.',avaliacao_inexistente:'Esta avaliação já não existe.',sem_permissao:'Esta conta não tem acesso ao admin.',falta_motivo:'Escreve o motivo da suspensão.',utilizador_inexistente:'Esta conta já não existe.',faltam_dados:'Preenche o nome da carta.',foto_nao_permitida:'Esse endereço de foto não é aceite. Usa uma foto do TCGdex, CardTrader, Limitless, pokemontcg.io, Serebii, artofpkm ou pokemon-card.com.',sem_denuncia:'Só podes ver conversas denunciadas.'};
 const errTxt=e=>{const m=String(e&&e.message||'');return ERR[m]||(/image_url/.test(m)?ERR.foto_nao_permitida:'Não foi possível concluir. Verifica a ligação e tenta outra vez.')};
-const st={view:'painel',mt:null,mq:'',ml:'en',mc:{},mn:24,uid:null,stats:null,series:[],days:30,recent:[],contacts:[],filter:'nova',err:'',user:null,
+const st={view:'painel',mt:null,mq:'',mc:{},mp:{l:'en',s:'',q:'',n:60,add:0},uid:null,stats:null,series:[],days:30,recent:[],contacts:[],filter:'nova',err:'',user:null,
  reports:null,rf:'rever',conv:{},users:null,uq:'',uf:'todos',uo:0,person:null,subs:null,sf:'pagar',revs:null,vf:'todas',vn:50,fin:null,fm:'',pf:'todos',pn:20,cards:null,cf:'aberto',edit:null,log:null,fail:''};
 const eur=n=>n.toFixed(2).replace('.',',')+'€';
 function ago(iso){const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));if(m<1)return 'agora mesmo';if(m<60)return `há ${m} min`;const h=Math.round(m/60);if(h<24)return `há ${h} h`;const d=Math.round(h/24);return d===1?'ontem':`há ${d} dias`}
@@ -580,16 +590,52 @@ const MTL={en:'Inglês',jp:'Japonês',cn:'Chinês simplificado',tw:'Chinês trad
 let mtF={},mtN={};
 const mtUrl=p=>{const [l,r]=p.split('/'),n=(mtF[l]||{})[r];return n?`https://vcardshow-fotos-${n}.pages.dev/m/${p}.webp`:''};
 const mtJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('catalogo');return r.json()});
-async function mtCat(l){if(!mtF.en)[mtF,mtN]=await Promise.all([mtJ('../cartas/fotos.json'),mtJ('../cartas/sets.json')]);if(st.mc[l])return;
- const d=await mtJ(`../cartas/${l}.json`),L=[];for(const [ref,cs] of Object.entries(d)){if(!(mtF[l]||{})[ref])continue;const sn=(mtN[l]||{})[ref]||ref;for(const [k,c] of Object.entries(cs))if(c[3])L.push({p:`${l}/${ref}/${k.replace(/[^A-Za-z0-9-]/g,x=>'_'+x.charCodeAt(0).toString(16))}${c[4]?'-'+c[4]:''}`,n:c[1],s:sn,num:c[0],q:nz(`${c[1]} ${sn} ${ref} ${c[0]} ${k}`)})}st.mc[l]=L}
+const mtBase=async()=>{if(!mtF.en)[mtF,mtN]=await Promise.all([mtJ('../cartas/fotos.json'),mtJ('../cartas/sets.json')])};
+async function mtCat(l){await mtBase();if(st.mc[l])return;
+ const d=await mtJ(`../cartas/${l}.json`),L=[];for(const [,,a] of mtN.eras[l])for(const [cod,ref] of a){if(!(mtF[l]||{})[ref])continue;const sn=mtN[l][ref];for(const [k,c] of Object.entries(d[ref]||{}))if(c[3])L.push({p:`${l}/${ref}/${k.replace(/[^A-Za-z0-9-]/g,x=>'_'+x.charCodeAt(0).toString(16))}${c[4]?'-'+c[4]:''}`,r:ref,n:c[1],s:sn,num:/^SN-/.test(c[0])?'Sem número':c[0],q:nz(`${c[1]} ${sn} ${cod} ${ref} ${c[0]} ${k}`)})}st.mc[l]=L}
 const mtSet=p=>{const [l,r]=p.split('/');return ((mtN[l]||{})[r]||r)+' · '+p.split('/')[2]};
 const mtCard=(p,n,sub,b)=>`<li><img src="${esc(mtUrl(p))}" alt="" loading="lazy" decoding="async"><b>${esc(n)}</b><span class="s">${esc(sub)}</span>${b}</li>`;
-function mtRes(){const L=st.mc[st.ml],w=nz(st.mq).split(/\s+/).filter(Boolean);if(!L)return '<p class="cd">Não foi possível abrir o catálogo. Carrega em Atualizar.</p>';if(nz(st.mq).trim().length<2)return '<p class="cd">Escreve o nome da carta. Podes juntar o set ou o número, por exemplo "umbreon prismatic" ou "charizard 199".</p>';
- const a=L.filter(c=>w.every(x=>c.q.includes(x))),on=new Set(st.mt.map(c=>c.path));
- return a.length?`<ul class="mg">${a.slice(0,st.mn).map(c=>mtCard(c.p,c.n,c.s+' · '+c.num,on.has(c.p)?'<button class="btn sm" disabled>Já está</button>':`<button class="btn sm pri" data-mta="${esc(c.p)}" data-n="${esc(c.n)}" aria-label="Juntar ${esc(c.n)}, ${esc(c.s)} ${esc(c.num)}">Juntar</button>`)).join('')}</ul>${a.length>st.mn?`<button class="btn" id="mtmais" style="margin-top:16px">Mostrar mais (${a.length-st.mn})</button>`:''}`:'<p class="cd">Nenhuma carta encontrada neste idioma.</p>'}
+const mtW=q=>nz(q).split(/\s+/).filter(Boolean);
+/* a lista do site, filtrada pela pesquisa da página */
+function mtLista(){if(!st.mt.length)return '<div class="empty">A lista está vazia. O site usa a seleção inicial de 82 cartas.</div>';
+ const w=mtW(st.mq),L=st.mt.filter(c=>{const q=nz(`${c.name} ${mtSet(c.path)} ${c.path} ${MTL[c.path.split('/')[0]]||''}`);return w.every(x=>q.includes(x))});
+ return `<h2 class="ct" style="margin:0 0 14px" role="status">${w.length?`${L.length} de ${st.mt.length} cartas`:st.mt.length===1?'1 carta':`${st.mt.length} cartas`}</h2>${!w.length&&st.mt.length<30?'<p class="cd" style="margin:0 0 14px">Com menos de 30 cartas, algumas aparecem repetidas na mesma página.</p>':''}${L.length?`<ul class="mg">${L.map(c=>mtCard(c.path,c.name,mtSet(c.path),`<button class="btn sm" data-mtd="${esc(c.path)}" data-n="${esc(c.name)}" aria-label="Tirar ${esc(c.name)}, ${esc(mtSet(c.path))}">Tirar</button>`)).join('')}</ul>`:'<div class="empty"><p style="margin:0 0 14px">Esta carta ainda não está no site.</p><button class="btn" data-mto="1">Procurar no catálogo</button></div>'}`}
 function montraHTML(){const h=head('Cartas do site','Cartas que decoram a página inicial e os Planos. O site sorteia-as desta lista em cada visita.');if(!st.mt)return h+loading();
- return h+`<section class="mbox"><h2 class="ct">Juntar cartas</h2><div class="mbf"><label for="ml">Idioma<select class="fsel" id="ml">${Object.entries(MTL).map(([k,v])=>`<option value="${k}" ${st.ml===k?'selected':''}>${v}</option>`).join('')}</select></label><label for="mq">Procurar<input id="mq" type="search" autocomplete="off" value="${esc(st.mq)}" placeholder="Nome, set ou número"></label></div><div id="mtr" aria-live="polite">${mtRes()}</div></section>
- <h2 class="ct mh2">Na lista (${st.mt.length})</h2>${st.mt.length&&st.mt.length<30?'<p class="cd" style="margin:0 0 14px">Com menos de 30 cartas, algumas aparecem repetidas na mesma página.</p>':''}${st.mt.length?`<ul class="mg">${st.mt.map(c=>mtCard(c.path,c.name,mtSet(c.path),`<button class="btn sm" data-mtd="${esc(c.path)}" data-n="${esc(c.name)}" aria-label="Tirar ${esc(c.name)}, ${esc(mtSet(c.path))}">Tirar</button>`)).join('')}</ul>`:'<div class="empty">A lista está vazia. O site usa a seleção inicial de 82 cartas.</div>'}`}
+ return h+`<div class="mtb"><div class="mtq">${ic('search')}<input id="mq" type="search" autocomplete="off" value="${esc(st.mq)}" placeholder="Procurar nas cartas do site" aria-label="Procurar nas cartas do site"></div><button class="btn pri" id="mto" data-mto="">Adicionar cartas</button></div><div id="mtr">${mtLista()}</div>`}
+/* pop-up do catálogo: idioma, sets por coleção e cartas, como no adicionar stock do site */
+const mtp=document.getElementById('mtp');
+const MTB={EN:'<svg viewBox="0 0 60 40" preserveAspectRatio="none"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg>',JP:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="12" fill="#BC002D"/></svg>',CN:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><path fill="#FFDE00" d="M12 5l2.4 7.4h7.8l-6.3 4.6 2.4 7.4-6.3-4.6-6.3 4.6 2.4-7.4-6.3-4.6h7.8z"/><circle cx="26" cy="6" r="1.8" fill="#FFDE00"/><circle cx="31" cy="12" r="1.8" fill="#FFDE00"/><circle cx="31" cy="19" r="1.8" fill="#FFDE00"/><circle cx="26" cy="25" r="1.8" fill="#FFDE00"/></svg>',TW:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#FE0000"/><rect width="30" height="20" fill="#000095"/><path fill="#fff" d="M15 2l1.3 3.2 2.7-2.1-.5 3.4 3.4-.5-2.1 2.7L23 10l-3.2 1.3 2.1 2.7-3.4-.5.5 3.4-2.7-2.1L15 18l-1.3-3.2-2.7 2.1.5-3.4-3.4.5 2.1-2.7L7 10l3.2-1.3-2.1-2.7 3.4.5-.5-3.4 2.7 2.1z"/><circle cx="15" cy="10" r="4" fill="#000095"/><circle cx="15" cy="10" r="3.3" fill="#fff"/></svg>'};
+const mtTile=(c,on,set)=>`<button type="button" data-p="${esc(c.p)}" data-n="${esc(c.n)}" aria-pressed="${on.has(c.p)}" aria-label="${esc(c.n)}, ${esc(c.s)}, ${esc(c.num)}"><img src="${esc(mtUrl(c.p))}" alt="" loading="lazy" decoding="async"><span class="ok">${ic('check')}No site</span><b>${esc(c.n)}</b><span class="s">${esc(set?c.s+' · '+c.num:c.num)}</span></button>`;
+function mtVista(){const m=st.mp,L=st.mc[m.l],w=mtW(m.q);if(m.err)return '<p class="cd">Não foi possível abrir o catálogo.</p><button type="button" class="btn" data-mpr style="margin-top:12px">Tentar outra vez</button>';if(!L)return '<p class="cd" role="status">A abrir o catálogo…</p>';
+ const on=new Set(st.mt.map(c=>c.path)),grade=(a,set)=>`<div class="mtc">${a.slice(0,m.n).map(c=>mtTile(c,on,set)).join('')}</div>${a.length>m.n?`<button type="button" class="btn" data-mpm style="margin:20px auto 0;display:flex">Mostrar mais cartas</button>`:''}`;
+ if(m.s){const a=L.filter(c=>c.r===m.s&&w.every(x=>c.q.includes(x)));return a.length?grade(a):'<p class="cd">Nenhuma carta encontrada neste set.</p>'}
+ const tem=new Set(L.map(c=>c.r)),sets=mtN.eras[m.l].map(([e,anos,a])=>{const x=a.filter(([cod,ref])=>tem.has(ref)&&w.every(k=>nz(`${mtN[m.l][ref]} ${cod} ${e}`).includes(k)));return x.length?`<h3>${esc(e)}${anos?`<small>${esc(anos)}</small>`:''}</h3><div class="mts2">${x.map(([cod,ref])=>`<button type="button" data-mps="${esc(ref)}"><span>${esc(mtN[m.l][ref])}</span><i>${esc(cod)}</i></button>`).join('')}</div>`:''}).join('');
+ const a=nz(m.q).trim().length>1?L.filter(c=>w.every(x=>c.q.includes(x))):[],nome=a.filter(c=>w.some(x=>nz(c.n).includes(x))),v=sets&&!nome.length?[]:a;
+ return sets+(v.length?`<h3>${v.length===1?'1 carta':v.length+' cartas'}</h3>${grade(v,1)}`:'')||'<p class="cd">Nenhuma carta ou set encontrado neste idioma. Experimenta o nome em inglês.</p>'}
+function mtRod(e){const f=document.getElementById('mtpe');if(!f)return;const m=st.mp,n=st.mt.length;f.className=e?'bad':'cd';f.textContent=e||(m.add?`${m.add===1?'1 carta adicionada':m.add+' cartas adicionadas'}. `:'')+`${n===1?'1 carta':n+' cartas'} no site.`}
+function mtPinta(foco){const m=st.mp;
+ mtp.innerHTML=`<div class="mth">${m.s?`<button type="button" class="btn" data-mps="" aria-label="Voltar aos sets">${ic('back')}</button>`:''}<h2 id="mtpt" tabindex="-1">${esc(m.s?mtN[m.l][m.s]:'Adicionar cartas')}</h2><button type="button" class="btn" data-mpx aria-label="Fechar">${ic('x')}</button></div>
+ <div class="mtt">${m.s?'':`<div class="mtl" role="group" aria-label="Idioma das cartas">${Object.entries(MTL).map(([k,v])=>`<button type="button" data-mpl="${k}" aria-pressed="${m.l===k}">${MTB[k.toUpperCase()]}${v.replace('simplificado','simpl.').replace('tradicional','trad.')}</button>`).join('')}</div>`}<div class="mtq">${ic('search')}<input id="mpq" type="search" autocomplete="off" value="${esc(m.q)}" placeholder="${m.s?'Nome ou número da carta':'Set, nome ou número'}" aria-label="${m.s?'Procurar carta neste set':'Procurar por set, nome ou número'}"></div></div>
+ <div class="mtv" id="mtv" tabindex="-1">${mtVista()}</div><div class="mtf"><span id="mtpe" role="status"></span><button type="button" class="btn pri" data-mpx>Concluir</button></div>`;
+ mtRod();if(foco){const e=mtp.querySelector(foco);if(e)e.focus({preventScroll:true})}const b=mtp.querySelector('.mtl [aria-pressed=true]');if(b)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-(b.parentNode.clientWidth-b.offsetWidth)/2}
+async function mtAbre(l,foco){const m=st.mp;Object.assign(m,{l,s:'',n:60,err:false});mtPinta(foco);if(st.mc[l])return;try{await mtCat(l)}catch(e){console.error(e);if(m.l===l)m.err=true}
+ if(m.l===l&&mtp.open)document.getElementById('mtv').innerHTML=mtVista()}
+mtp.addEventListener('close',()=>{mtp.innerHTML='';if(st.view!=='montra'||!st.mt)return;paint();const b=document.getElementById('mto');if(b)b.focus()});
+addEventListener('hashchange',()=>{if(mtp.open)mtp.close()});
+mtp.addEventListener('input',e=>{if(e.target.id!=='mpq')return;st.mp.q=e.target.value;st.mp.n=60;clearTimeout(qT);qT=setTimeout(()=>{const v=document.getElementById('mtv');if(v){v.innerHTML=mtVista();v.scrollTop=0}},150)});
+mtp.addEventListener('click',async e=>{
+ if(e.target===mtp){const b=mtp.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)mtp.close();return}
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset,m=st.mp,v=document.getElementById('mtv');
+ if('mpx' in d){mtp.close();return}
+ if('mpr' in d){mtAbre(m.l,'#mtpt');return}
+ if(d.mpl){mtAbre(d.mpl,`[data-mpl=${d.mpl}]`);return}
+ if('mps' in d){m.s=d.mps;m.q='';m.n=60;mtPinta('#mtpt');return}
+ if('mpm' in d){const y=v.scrollTop,o=m.n;m.n+=60;v.innerHTML=mtVista();v.scrollTop=y;const b=v.querySelectorAll('[data-p]')[o];if(b)b.focus({preventScroll:true});return}
+ if(!d.p||t.getAttribute('aria-busy')==='true')return;
+ const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-busy','true');
+ try{await rpc('admin_montra_set',{p_path:d.p,p_name:d.n,p_on:on});st.mt=st.mt.filter(c=>c.path!==d.p);if(on)st.mt.unshift({path:d.p,name:d.n});m.add=Math.max(0,m.add+(on?1:-1));mtRod()}catch(x){console.error(x);mtRod(errTxt(x))}
+ const b=mtp.querySelector(`[data-p="${CSS.escape(d.p)}"]`);if(b){b.removeAttribute('aria-busy');b.setAttribute('aria-pressed',st.mt.some(c=>c.path===d.p))}
+});
 
 function loginHTML(){return `<main class="login"><form class="lbox" id="lf">${logo()}<h1>Entrar no admin</h1>
 <label>Email<input type="email" id="em" autocomplete="username" required></label>
@@ -632,7 +678,7 @@ function paint(toTop){
 let tT;function toast(m){const t=document.getElementById('toast');t.textContent=m;clearTimeout(tT);tT=setTimeout(()=>t.textContent='',5000)}
 const rpc=async(n,a)=>{const {data,error}=await SB.rpc(n,a);if(error)throw error;return data};
 const LOAD={
- montra:async()=>{const [r]=await Promise.all([rpc('admin_montra'),mtCat(st.ml).catch(()=>{})]);return ()=>{st.mt=r||[]}},
+ montra:async()=>{const [r]=await Promise.all([rpc('admin_montra'),mtBase().catch(()=>{})]);return ()=>{st.mt=r||[]}},
  painel:async()=>{const [a,b,c,o]=await Promise.all([rpc('admin_series',{p_days:st.days}),rpc('admin_users',{p_limit:6}),rpc('admin_contacts'),rpc('admin_online').catch(()=>null)]);return ()=>{st.online=o;st.series=a||[];st.recent=b?b.rows:[];st.contacts=c||[]}},
  contactos:async()=>{const c=await rpc('admin_contacts');return ()=>{st.contacts=c||[]}},
  denuncias:async()=>{const r=await rpc('admin_reports');return ()=>{st.reports=r||[]}},
@@ -700,11 +746,10 @@ root.addEventListener('submit',async e=>{
  await afterLogin(data.session);
 });
 root.addEventListener('change',async e=>{
- if(e.target.id==='ml'){st.ml=e.target.value;st.mn=24;const l=st.ml;document.getElementById('mtr').innerHTML='<p class="cd">A abrir o catálogo…</p>';try{await mtCat(l)}catch(x){console.error(x)}if(st.ml===l&&st.view==='montra')paint();return}
  if(e.target.id==='fm'){st.fm=e.target.value;paint();return}
  if(e.target.id==='days'){st.days=+e.target.value;try{st.series=await rpc('admin_series',{p_days:st.days})}catch(x){console.error(x);toast(errTxt(x))}paint()}
 });
-let qT;root.addEventListener('input',e=>{if(e.target.id==='mq'){st.mq=e.target.value;st.mn=24;clearTimeout(qT);qT=setTimeout(()=>{const r=document.getElementById('mtr');if(r)r.innerHTML=mtRes()},180);return}if(e.target.id!=='uq')return;st.uq=e.target.value;st.uo=0;clearTimeout(qT);qT=setTimeout(refresh,250)});
+let qT;root.addEventListener('input',e=>{if(e.target.id==='mq'){st.mq=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{const r=document.getElementById('mtr');if(r)r.innerHTML=mtLista()},120);return}if(e.target.id!=='uq')return;st.uq=e.target.value;st.uo=0;clearTimeout(qT);qT=setTimeout(refresh,250)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav-open'))navOpen(false)});
 function navOpen(v){document.body.classList.toggle('nav-open',v);const m=document.getElementById('mn');if(m)m.setAttribute('aria-expanded',v);if(v){const a=document.querySelector('#side a');if(a)a.focus()}else if(m)m.focus()}
 root.addEventListener('click',async e=>{
@@ -715,8 +760,8 @@ root.addEventListener('click',async e=>{
  if(t.id==='mn'){navOpen(!document.body.classList.contains('nav-open'));return}
  if(t.id==='mx'){navOpen(false);return}
  if(t.matches('.side a[href^="#"]')&&t.hash===location.hash){navOpen(false);return}
- if(t.id==='mtmais'){st.mn+=48;document.getElementById('mtr').innerHTML=mtRes();return}
- if(d.mta||d.mtd){const on=!!d.mta;await act(t,()=>rpc('admin_montra_set',{p_path:d.mta||d.mtd,p_name:d.n,p_on:on}),on?`${d.n} juntada ao site.`:`${d.n} tirada do site.`);return}
+ if('mto' in d){st.mp.add=0;st.mp.q=d.mto?st.mq:'';mtp.showModal();mtAbre(st.mp.l,'#mtpt');return}
+ if(d.mtd){await act(t,()=>rpc('admin_montra_set',{p_path:d.mtd,p_name:d.n,p_on:false}),`${d.n} tirada do site.`);return}
  if(d.f){st.filter=d.f;paint();return}
  if(d.rf){st.rf=d.rf;if(t.tagName==='BUTTON')paint();return}
  if(d.pf){st.pf=d.pf;st.pn=20;paint();return}
