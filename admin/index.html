@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Admin · Virtual Cardshow</title>
 <meta name="theme-color" content="#0B0B1E">
-<link rel="icon" href="../icones/admin-favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="../icones/admin-favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../icones/admin-touch-icon.png?v=3">
+<link rel="icon" href="../icones/admin-favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="../icones/admin-favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icones/admin-touch-icon.png?v=4">
 <meta name="apple-mobile-web-app-title" content="VC Admin">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -48,25 +48,23 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .btn:disabled{opacity:.5;cursor:default}
 
 /* logótipo horizontal, igual ao da navbar do site */
-@property --p{syntax:'<percentage>';inherits:true;initial-value:0%}
-.fm{position:relative;width:96px;height:78px}
-.fm span{position:absolute;bottom:0;width:44px;height:62px;background:var(--s1);border-radius:8px;display:flex;align-items:center;justify-content:center}
-.fm span::before,.fm i::before,.fm i::after{content:'';position:absolute;box-sizing:border-box;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;background-position:var(--p) var(--p);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.fm span::before{inset:0;border-radius:8px;padding:2px}
-.fm span:nth-child(1){left:9px;rotate:-14deg}.fm span:nth-child(2){right:9px;rotate:13deg;z-index:1}.fm span:not(:nth-child(3)) i,.fm span:not(:nth-child(3))::after{display:none}.fm span:nth-child(3){left:50%;margin-left:-24px;width:48px;height:68px;bottom:4px;z-index:2}
-.fm i{position:relative;box-sizing:border-box;width:22px;height:22px;display:block}
-.fm span::after{content:'';position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;background-position:var(--p) var(--p);-webkit-mask:linear-gradient(#000,#000) left/29% 2px no-repeat,linear-gradient(#000,#000) right/29% 2px no-repeat;mask:linear-gradient(#000,#000) left/29% 2px no-repeat,linear-gradient(#000,#000) right/29% 2px no-repeat}
-.fm i::before{inset:0;border-radius:50%;padding:2px}
-.fm i::after{width:42%;height:42%;left:29%;top:29%;border-radius:50%;padding:2px}
-@keyframes floatsm{0%,100%{translate:0 0}50%{translate:0 -5px}}.fm span{animation:floatsm 4s ease-in-out infinite}.fm span:nth-child(1){animation-delay:var(--d,0s)}.fm span:nth-child(2){animation-delay:calc(var(--d,0s) - 1.3s)}.fm span:nth-child(3){animation-delay:calc(var(--d,0s) - 2.6s)}@media (prefers-reduced-motion:reduce){.fm span{animation:none}}
-.logo{display:inline-flex;align-items:center;gap:12px;color:#fff;animation:lp 5s ease-in-out var(--d,0s) infinite alternate}
-.logo .hm{flex:none;width:60px;height:48px;position:relative}
-.logo .hm .fm{position:absolute;left:0;top:0;transform:scale(.62);transform-origin:0 0}
+/* Logótipo: sala com seis mesas. .ab = abertura (uma vez); .ldg = a carregar; sem classe fica parado */
+.ms{display:block;overflow:visible;height:100%;width:auto}
+.ms path{fill:#5A5AC0}.ms path:first-child{fill:#32326C}
+.ms .oc path{fill:#38E8FF}.ms .oc path:first-child{fill:#1F828F}.ms .ol path{fill:#D7FF3E}.ms .ol path:first-child{fill:#788F23}.ms .op path{fill:#FF4FD8}.ms .op path:first-child{fill:#8F2C79}
+.ab .ms g{animation:mcai .5s cubic-bezier(.22,1,.36,1) both}.ab .ms .oc,.ab .ms .ol,.ab .ms .op{animation:mcai .5s cubic-bezier(.22,1,.36,1) both,msal .42s ease-in-out both}
+.ab .ms path:last-child{animation:mluz .2s linear both}.ab .ms path:first-child{animation:mluz2 .2s linear both}
+.ab .ms .n0{animation-delay:calc(.1s + var(--e,0s)),calc(1.25s + var(--e,0s))}.ab .ms .n1{animation-delay:calc(.23s + var(--e,0s))}.ab .ms .n2{animation-delay:calc(.36s + var(--e,0s)),calc(1.69s + var(--e,0s))}.ab .ms .n3{animation-delay:calc(.26s + var(--e,0s))}.ab .ms .n4{animation-delay:calc(.39s + var(--e,0s)),calc(1.47s + var(--e,0s))}.ab .ms .n5{animation-delay:calc(.52s + var(--e,0s))}
+.ab .ms .n0 path{animation-delay:calc(1.25s + var(--e,0s))}.ab .ms .n4 path{animation-delay:calc(1.47s + var(--e,0s))}.ab .ms .n2 path{animation-delay:calc(1.69s + var(--e,0s))}
+@keyframes mcai{from{translate:0 -35px;opacity:0}60%{opacity:1}}@keyframes msal{50%{transform:translateY(-12px)}}@keyframes mluz{from{fill:#5A5AC0}}@keyframes mluz2{from{fill:#32326C}}
+.ldg{display:flex;flex-direction:column;align-items:center;gap:18px;padding:64px 0;animation:ldgi .2s .35s both}.ldg .ms{height:56px}.ldg .oc,.ldg .ol,.ldg .op{animation:mcar 1.8s ease-in-out infinite}.ldg .ol{animation-delay:.36s}.ldg .op{animation-delay:.72s}
+@keyframes ldgi{from{opacity:0}}@keyframes mcar{0%,36%,100%{transform:none}18%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.ab .ms *,.ab .ms g,.ldg,.ldg g{animation:none!important}}
+.logo{display:inline-flex;align-items:center;gap:12px;color:#fff}
+.logo .hm{display:flex;align-items:center;flex:none;height:48px}.logo .hm .ms{height:38px}
 .logo .lt{display:flex;flex-direction:column;gap:5px}
 .logo .lv{font:500 11px var(--display);letter-spacing:.32em;line-height:1}
-.logo b{font:700 21px var(--display);letter-spacing:.1em;line-height:1;color:transparent;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;background-position:var(--p) var(--p)}
-@keyframes lp{to{--p:100%}}
-@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+.logo b{font:700 21px var(--display);letter-spacing:.1em;line-height:1;color:#fff}
 
 /* shell */
 .shell{display:grid;grid-template-columns:256px minmax(0,1fr);height:100vh}
@@ -312,7 +310,10 @@ const P={grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" he
  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 /* o menu é redesenhado a cada ação: o atraso negativo mantém a animação no ponto em que ia */
-const logo=()=>`<span class="logo" role="img" aria-label="Virtual Cardshow" style="--d:-${(performance.now()/1000%60).toFixed(2)}s"><span class="hm" aria-hidden="true"><span class="fm"><span><i></i></span><span><i></i></span><span><i></i></span></span></span><span class="lt" aria-hidden="true"><span class="lv">VIRTUAL</span><b>CARDSHOW</b></span></span>`;
+const MESAS='<svg class="ms" viewBox="0 0 134.6 100" aria-hidden="true"><g class="n2 op"><path d="M65.7 11.9L65.7 6.7L65.9 6.1L66.3 5.5L66.9 4.9L67.7 4.5L68.6 4.1L80.5 0.3L81.5 0.1L82.5 0L83.5 0L84.6 0.1L85.6 0.3L86.5 0.7L87.3 1.1L88 1.6L101.8 14.6L102.3 15.2L102.7 15.9L102.9 16.7L102.8 17.4L101.9 22.7L101.6 23.4L101 24.1L100.3 24.6L99.5 25L86.9 29.8L85.8 30.1L84.7 30.3L83.5 30.3L82.3 30.1L81.2 29.8L80.2 29.3L79.3 28.8L78.6 28.1L66.3 13.9L65.9 13.3L65.7 12.6Z"/><path d="M80.5 0.3L81.5 0.1L82.5 0L83.5 0L84.6 0.1L85.6 0.3L86.5 0.7L87.3 1.1L88 1.6L101.8 14.6L102.3 15.2L102.7 15.9L102.9 16.7L102.8 17.4L102.5 18.1L102 18.7L101.3 19.3L100.4 19.7L87.5 24.4L86.4 24.8L85.2 24.9L84 24.9L82.8 24.7L81.6 24.4L80.6 24L79.7 23.4L79 22.8L66.4 8.6L65.9 8L65.7 7.4L65.7 6.7L65.9 6.1L66.3 5.5L66.9 4.9L67.7 4.5L68.6 4.1Z"/></g><g class="n1"><path d="M34.9 17.3L35 16.5L35.3 15.8L35.9 15.1L36.6 14.5L37.5 14L38.5 13.6L51.9 9.4L52.9 9.1L54 9L55.1 9L56.2 9.2L57.2 9.4L58.2 9.8L58.9 10.3L59.5 10.8L71.7 25.4L72.2 26.1L72.5 26.9L72.5 27.8L72.3 33.1L72.1 33.9L71.7 34.7L71 35.4L70.2 36L69.2 36.5L54.9 41.9L53.7 42.3L52.5 42.4L51.2 42.4L50 42.3L48.9 41.9L47.9 41.4L47 40.8L46.4 40L36 24L35.7 23.3L35.6 22.6Z"/><path d="M51.9 9.4L52.9 9.1L54 9L55.1 9L56.2 9.2L57.2 9.4L58.2 9.8L58.9 10.3L59.5 10.8L71.7 25.4L72.2 26.1L72.5 26.9L72.5 27.8L72.3 28.6L71.9 29.4L71.2 30.1L70.3 30.7L69.3 31.2L54.7 36.6L53.4 36.9L52.1 37.1L50.9 37.1L49.6 36.9L48.4 36.5L47.4 36L46.5 35.4L45.9 34.6L35.3 18.7L35 18L34.9 17.3L35 16.5L35.3 15.8L35.9 15.1L36.6 14.5L37.5 14L38.5 13.6Z"/></g><g class="n0 oc"><path d="M0 29.2L0 28.4L0.3 27.6L0.9 26.8L1.6 26L2.5 25.3L3.6 24.8L4.7 24.3L19.8 19.6L20.9 19.3L22.1 19.1L23.3 19.1L24.4 19.3L25.4 19.6L26.3 20L27.1 20.5L27.6 21.2L37.7 37.6L38 38.5L38.2 39.4L38.9 44.7L38.8 45.7L38.4 46.6L37.8 47.5L37 48.3L36 49L34.8 49.6L18.5 55.7L17.2 56.1L15.8 56.3L14.5 56.3L13.2 56.1L12.1 55.7L11.1 55.1L10.3 54.4L9.8 53.5L1.9 35.4L0.2 30Z"/><path d="M19.8 19.6L20.9 19.3L22.1 19.1L23.3 19.1L24.4 19.3L25.4 19.6L26.3 20L27.1 20.5L27.6 21.2L37.7 37.6L38 38.5L38.2 39.4L38 40.3L37.7 41.3L37 42.2L36.2 43L35.1 43.7L33.9 44.2L17.2 50.4L15.8 50.8L14.4 51L13 51L11.7 50.8L10.5 50.4L9.5 49.8L8.7 49.1L8.2 48.2L0.2 30L0 29.2L0 28.4L0.3 27.6L0.9 26.8L1.6 26L2.5 25.3L3.6 24.8L4.7 24.3Z"/></g><g class="n5"><path d="M88.6 38.3L89.3 33L89.4 32.1L89.8 31.3L90.4 30.6L91.2 30L92.2 29.5L105.3 24.5L106.3 24.2L107.5 24L108.7 24L110 24.2L111.2 24.5L112.3 24.9L113.3 25.5L114.2 26.2L132.7 43.6L133.5 44.5L134.1 45.5L134.5 46.5L134.6 47.5L134.3 48.4L132.3 53.8L131.8 54.6L131.1 55.4L130.2 55.9L116.3 62.5L115.1 62.9L113.8 63.1L112.4 63.1L111 62.9L109.6 62.5L108.3 61.9L107.2 61.1L106.3 60.2L89.7 40.9L89.1 40.1L88.7 39.2Z"/><path d="M105.3 24.5L106.3 24.2L107.5 24L108.7 24L110 24.2L111.2 24.5L112.3 24.9L113.3 25.5L114.2 26.2L132.7 43.6L133.5 44.5L134.1 45.5L134.5 46.5L134.6 47.5L134.3 48.4L133.9 49.3L133.1 50L132.2 50.6L118 57.2L116.7 57.6L115.4 57.9L113.9 57.9L112.5 57.6L111 57.2L109.7 56.6L108.6 55.8L107.6 54.9L90.4 35.6L89.8 34.7L89.4 33.9L89.3 33L89.4 32.1L89.8 31.3L90.4 30.6L91.2 30L92.2 29.5Z"/></g><g class="n4 ol"><path d="M54.9 47.3L55 46.3L55.3 45.3L55.8 44.4L56.6 43.5L57.6 42.9L58.7 42.3L73.7 36.6L74.8 36.2L76.1 36.1L77.4 36.1L78.7 36.3L79.9 36.6L81 37.1L82 37.8L82.8 38.5L99.5 58.5L100.3 59.5L100.7 60.7L100.9 61.8L100.8 63L99.7 68.2L99.3 69.3L98.6 70.3L97.7 71.2L96.6 71.8L80.6 79.4L79.3 79.9L77.8 80.2L76.3 80.2L74.8 79.9L73.4 79.4L72.2 78.7L71.1 77.8L70.2 76.7L55.9 54.6L55.4 53.6L55.2 52.6Z"/><path d="M73.7 36.6L74.8 36.2L76.1 36.1L77.4 36.1L78.7 36.3L79.9 36.6L81 37.1L82 37.8L82.8 38.5L99.5 58.5L100.3 59.5L100.7 60.7L100.9 61.8L100.8 63L100.4 64.1L99.8 65.1L98.8 66L97.7 66.6L81.2 74.3L79.8 74.8L78.3 75L76.7 75L75.2 74.8L73.7 74.3L72.4 73.5L71.3 72.6L70.4 71.5L55.6 49.3L55.1 48.3L54.9 47.3L55 46.3L55.3 45.3L55.8 44.4L56.6 43.5L57.6 42.9L58.7 42.3Z"/></g><g class="n3"><path d="M15.2 62.8L15.5 61.6L16 60.5L16.8 59.4L17.8 58.4L19 57.6L20.3 57L37.5 50.4L38.8 50L40.2 49.8L41.6 49.8L42.9 50L44.2 50.5L45.3 51L46.2 51.8L46.9 52.7L61 75.8L61.6 77L61.9 78.3L62 83.4L62 84.7L61.6 86.1L61 87.3L60.2 88.5L59 89.5L57.7 90.3L39 99.1L37.4 99.7L35.8 100L34.2 100L32.6 99.7L31.2 99.1L30 98.3L29 97.2L28.3 96L17.1 70.3L15.6 65L15.2 63.9Z"/><path d="M37.5 50.4L38.8 50L40.2 49.8L41.6 49.8L42.9 50L44.2 50.5L45.3 51L46.2 51.8L46.9 52.7L61 75.8L61.6 77L61.9 78.3L61.9 79.7L61.6 81L60.9 82.3L60 83.5L58.9 84.5L57.5 85.3L38.1 94.3L36.5 94.9L34.8 95.2L33.1 95.2L31.5 94.9L30 94.3L28.7 93.4L27.7 92.3L27 91.1L15.6 65L15.2 63.9L15.2 62.8L15.5 61.6L16 60.5L16.8 59.4L17.8 58.4L19 57.6L20.3 57Z"/></g></svg>';let logoT=performance.now();/* a abertura toca uma vez; se a página se redesenhar a meio, continua onde ia */
+const logoAb=()=>{const e=(performance.now()-logoT)/1000;return e<2.3?` ab" style="--e:-${e.toFixed(2)}s`:''};
+const aCarregar=(t='A carregar…')=>`<div class="ldg" role="status">${MESAS}<span class="cd">${t}</span></div>`;
+const logo=()=>`<span class="logo" role="img" aria-label="Virtual Cardshow"><span class="hm${logoAb()}" aria-hidden="true">${MESAS}</span><span class="lt" aria-hidden="true"><span class="lv">VIRTUAL</span><b>CARDSHOW</b></span></span>`;
 const KIND={sugestao:'Sugestão',erro:'Erro',denuncia:'Denúncia',outro:'Outro'};
 const PLAN={col:['Colecionador','#A9A8D0'],ven:['Vendedor','#38E8FF'],dea:['Dealer','#FFC857']};
 const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',avaliacoes:'Avaliações',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',financas:'Finanças',registo:'Registo'};
@@ -415,7 +416,7 @@ const avt=u=>`<span class="av" style="background:${PLAN[u.plan||'col'][1]}" aria
 const planB=u=>`<span class="badge ${u.plan}">${u.trial?'Dealer em teste':PLAN[u.plan][0]}</span>`;
 const suspB=u=>u.suspended?`<span class="badge susp">${u.susp_auto?'Suspensa automaticamente':'Suspensa'}</span>`:'';
 const tabs=(list,cur,attr,label)=>`<div class="tabs" role="group" aria-label="${label}">${list.map(([k,l,n])=>`<button class="tab" data-${attr}="${k}" aria-pressed="${cur===k}">${l}${n?` (${n})`:''}</button>`).join('')}</div>`;
-const loading=()=>st.fail?`<div class="empty"><p>${esc(st.fail)}</p><button class="btn" id="again" style="margin-top:12px">Tentar outra vez</button></div>`:'<p class="cd" role="status">A carregar…</p>';
+const loading=()=>st.fail?`<div class="empty"><p>${esc(st.fail)}</p><button class="btn" id="again" style="margin-top:12px">Tentar outra vez</button></div>`:aCarregar();
 const head=(t,p)=>`<div class="title"><div><h1 tabindex="-1">${t}</h1><p>${p}</p></div></div>`;
 function sysLine(m){const i=m.body.indexOf(':'),k=m.body.slice(0,i),v=m.body.slice(i+1),c=m.card?` (${esc(m.card)})`:'',n=esc(m.by);
  return {offer:`${n} fez uma oferta de ${eurS(v)}${c}`,accept:`${n} aceitou a oferta de ${eurS(v)}${c}`,reject:`${n} recusou a oferta de ${eurS(v)}${c}`,ship:`${n} confirmou o envio${v?', código '+esc(v):''}${c}`,addr:`${n} indicou a morada de envio${c}`,received:`${n} confirmou a receção${c}`}[k]||esc(m.body)}
