@@ -1,0 +1,26 @@
+name: Apresentação em PDF
+# publica a pasta apresentacao/ em virtualcardshow-apresentacao.pages.dev (só neste ramo; não mexe no site)
+on:
+  push:
+    branches: [claude/project-thread-0eujyz]
+    paths: [apresentacao/**, .github/workflows/apresentacao.yml]
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar para o Cloudflare Pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 9ad5773ad03255266d727abd754ca6bc
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          P: virtualcardshow-apresentacao
+        run: |
+          npx --yes wrangler@4 pages project create "$P" --production-branch main || true
+          npx --yes wrangler@4 pages deploy apresentacao --project-name "$P" --branch main --commit-dirty=true
+          for i in $(seq 12); do curl -sf "https://$P.pages.dev/" | grep -q 'Descarregar PDF' && break; sleep 10; done
+          R=$(for f in "" virtual-cardshow-apresentacao.pdf og.jpg 12.webp; do curl -s -o /dev/null -w "/$f %{http_code} %{content_type} %{size_download}; " "https://$P.pages.dev/$f"; done)
+          echo "::notice title=apresentacao::$R"
+          curl -s "https://$P.pages.dev/virtual-cardshow-apresentacao.pdf" | cmp - apresentacao/virtual-cardshow-apresentacao.pdf
