@@ -48,7 +48,7 @@ button{cursor:pointer}
 .pill{background:rgba(56,232,255,.16);color:#8FF1FF}
 .chip[data-act=fonly][aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--ink)}
 .tg>.tile:nth-child(3n+1):hover{border-color:var(--pink)}.tg>.tile:nth-child(3n+2):hover{border-color:var(--cyan)}.tg>.tile:nth-child(3n):hover{border-color:var(--lime)}
-.card:not(:where(#pp .card:not(a,button))):hover{border-color:rgba(255,79,216,.6)}
+.card:not(:where(#pp .card:not(a,button),.mc)):hover{border-color:rgba(255,79,216,.6)}
 .ctag{background:rgba(255,79,216,.22);color:#FFC2F4}
 .tile.hit .ctag{background:var(--ink);color:var(--lime)}
 .field:focus{border-color:var(--cyan)}
@@ -209,7 +209,7 @@ body{background:var(--bg)}
 .strip{overflow:hidden;white-space:nowrap;background:var(--lime);color:var(--ink);padding:16px 0;margin:16px 0;rotate:-1.2deg;border-radius:6px}
 .strip div{display:inline-block;animation:slide 24s linear infinite;font:700 22px var(--display)}
 .shine{position:relative;overflow:hidden}
-.card{transition:transform .2s,border-color .2s}.card:not(:where(#pp .card:not(a,button))):hover{transform:translateY(-4px);border-color:rgba(215,255,62,.6)}
+.card{transition:transform .2s,border-color .2s}.card:not(:where(#pp .card:not(a,button),.mc)):hover{transform:translateY(-4px);border-color:rgba(215,255,62,.6)}
 .plan.dealp{border-color:#FFC857!important}.plan{position:relative;display:flex;flex-direction:column;gap:18px;padding:40px 36px;border-radius:28px;border:2px solid var(--line);color:#fff}
 .sr{position:absolute;left:-9999px}
 .cmp{width:100%;min-width:560px;border-collapse:collapse}
