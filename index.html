@@ -716,7 +716,7 @@ function agoTxt(ts){const m=Math.floor((Date.now()-ts)/6e4);if(m<1)return 'agora
 const lastIn=o=>Math.max(...o.map(y=>y.i.ts||0));
 /* Pesquisa e últimas cartas à venda, para quem tem sessão iniciada */
 function findSec(){
- const L=[...cartasBase()].map(([cid,o])=>({cid,o:o.filter(x=>x.s.id!==ME)})).filter(x=>x.o.length).map(x=>({...x,k:lastIn(x.o)})).sort((a,b)=>b.k-a.k).slice(0,4);
+ const L=[...cartasBase()].map(([cid,o])=>({cid,o,k:lastIn(o)})).sort((a,b)=>b.k-a.k).slice(0,4);
  return `<section class="fnd" aria-labelledby="fndh"><div class="fnl"><h2 id="fndh">Que carta procuras hoje?</h2><p>Escreve o nome e vê que mesas a têm.</p>
  <form data-form="homeq" class="hf"><label for="hq" class="sr">Procura por carta ou mesa</label><input id="hq" class="field" placeholder="Procura por carta ou mesa" autocomplete="off"><button class="btn pri">Procurar</button></form>
  <div class="fnk"><a href="#sala">Explorar a sala</a><a href="#cartas">Todas as cartas</a></div></div>
