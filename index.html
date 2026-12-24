@@ -90,7 +90,7 @@ button{cursor:pointer}
 @keyframes ldgi{from{opacity:0}}@keyframes mcar{0%,36%,100%{transform:none}18%{transform:translateY(-12px)}}
 @media (prefers-reduced-motion:reduce){.ab .ms *,.ab .ms g,.ldg,.ldg g{animation:none!important}}
 #ftr .flt{display:flex;flex-direction:column;align-items:center;gap:6px}#ftr .flv{font:500 11px var(--display);letter-spacing:.32em;line-height:1;color:#fff;margin-right:-.32em}
-#ftr .flogo b{font:700 21px var(--display);letter-spacing:.1em;line-height:1;text-align:center;color:transparent;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;background-position:var(--p) var(--p)}
+#ftr .flogo b{font:700 21px var(--display);letter-spacing:.1em;line-height:1;text-align:center;color:#fff}
 #ftr h4::after{content:'';display:block;width:40px;height:3px;border-radius:3px;margin-top:8px;background:var(--pink)}#ftr h4{margin:0 0 6px;font:700 14px var(--display);color:#fff;letter-spacing:.04em;text-transform:uppercase}
 #ftr a{color:var(--text);font-size:14px;min-height:32px;display:inline-flex;align-items:center;text-decoration:none}#ftr a:hover{text-decoration:underline}
 .info h2{margin:28px 0 8px;font-size:22px}.info h3{margin:20px 0 6px;font-size:17px;color:var(--cyan)}.info p,.info li{line-height:1.7;color:#DCDAF5;max-width:720px}.info ul{padding-left:22px;display:flex;flex-direction:column;gap:6px}
@@ -116,7 +116,7 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
 .logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .logo .lt{display:flex;flex-direction:column;gap:5px}
 .logo .lv{font:500 11px var(--display);letter-spacing:.32em;line-height:1}
-.logo b{font:700 21px var(--display);letter-spacing:.1em;line-height:1;color:transparent;background:linear-gradient(135deg,#D7FF3E,#38E8FF,#FF4FD8,#D7FF3E);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;background-position:var(--p) var(--p)}
+.logo b{font:700 21px var(--display);letter-spacing:.1em;line-height:1;color:#fff}
 @property --p{syntax:'<percentage>';inherits:true;initial-value:0%}
 @property --q{syntax:'<percentage>';inherits:false;initial-value:0%}
 :root{--ease-out:cubic-bezier(.23,1,.32,1)}
@@ -2135,7 +2135,7 @@ function heroStage(){const card=(c,g)=>`<div class="hc ${c}" style="background:$
  <div class="hch k1"><span class="hk" style="background:var(--lime)"></span>0% comissão</div><div class="hch k2"><span class="hk" style="background:var(--pink)"></span>Gere a tua mesa, vende as tuas cartas</div><div class="hch k3"><span class="hk" style="background:var(--cyan)"></span>Soluções à medida da tua coleção</div><div class="hch k4"><span class="hk" style="background:var(--violet)"></span>Fala diretamente com o vendedor</div><div class="hch k5"><span class="hk" style="background:#FFC857"></span>3 planos: colecionador, vendedor ou dealer</div></div></div>${floorPlan()}${chatScene()}</div>`}
 document.addEventListener('pointermove',e=>{const r=document.querySelector('.hrig');if(!r||!(e.target.closest&&e.target.closest('.hero')))return;const b=r.parentNode.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/(b.width*.7))),dy=Math.max(-1,Math.min(1,(e.clientY-b.top-b.height/2)/(b.height*.9)));r.classList.add('hov');[r,...document.querySelectorAll('.hv2,.hv3')].forEach(t=>{t.style.setProperty('--ry',(dx*16)+'deg');t.style.setProperty('--rx',(-dy*11)+'deg');t.style.setProperty('--sx',(50+dx*50)+'%')})});
 (()=>{/* Bordas a ~15 imagens/s e logótipo/textos a metade, só nos elementos visíveis; as cenas do início param quando não se veem. */
- const PS='.logo,.flogo,.nvh .nvt,.nvb .sstar,.nav .me,.gt,.ban:not(.custom)',HS='.hstage:not(.off) .hv:not(.off) .hrig:not(.hov) .hc',QS='.hero,.cph,.cp,.card.gb,.infoc,.tile.holo,.tile.holo .tav',ON=new Set,seen=new WeakSet;
+ const PS='.nvh .nvt,.nvb .sstar,.nav .me,.gt,.ban:not(.custom)',HS='.hstage:not(.off) .hv:not(.off) .hrig:not(.hov) .hc',QS='.hero,.cph,.cp,.card.gb,.infoc,.tile.holo,.tile.holo .tav',ON=new Set,seen=new WeakSet;
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)ON.add(x.target);else{ON.delete(x.target);if(!x.target.isConnected){io.unobserve(x.target);seen.delete(x.target)}}}));
  const pos=(t,d)=>((1-Math.cos(Math.PI*t/d))*50).toFixed(2)+'%';
  const svg=(v,on)=>v.querySelectorAll('svg').forEach(g=>{if(g.pauseAnimations&&g.animationsPaused()===on)on?g.unpauseAnimations():g.pauseAnimations()});
