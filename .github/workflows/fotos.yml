@@ -2,7 +2,7 @@ name: Fotos das cartas
 # corre quando muda tools/fotos/pedido.txt: "teste 40" copia só uma amostra, "tudo" copia e publica
 on:
   push:
-    branches-ignore: [main]
+    branches: [main]
     paths: [tools/fotos/pedido.txt]
 env:
   CLOUDFLARE_ACCOUNT_ID: 9ad5773ad03255266d727abd754ca6bc
