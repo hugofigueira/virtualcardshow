@@ -28,8 +28,8 @@ def ler(u, tentativas=3):
         time.sleep(2 * (i + 1))
     raise OSError('sem resposta')
 def carta(t):
-    l, ref, k, foto = t
-    f = f'{l}/{ref}/{nome(k)}.webp'
+    l, ref, k, foto, v = t  # v: versão da foto, muda o nome do ficheiro quando a foto é trocada
+    f = f'{l}/{ref}/{nome(k)}{f"-{v}" if v else ""}.webp'
     try:
         if not AMOSTRA:
             try:  # já copiada antes: reaproveita
@@ -50,7 +50,7 @@ def gravar(f, a, b):
         os.makedirs(os.path.dirname(f'{OUT}/{p}'), exist_ok=True)
         with open(f'{OUT}/{p}', 'wb') as h: h.write(d)
 plano = json.load(open('cartas/fotos.json'))
-T = [(l, ref, k, c[3]) for l in plano for d in [json.load(open(f'cartas/{l}.json'))] for ref, n in plano[l].items() if n == PROJ for k, c in d.get(ref, {}).items() if c[3]]
+T = [(l, ref, k, c[3], c[4] if len(c) > 4 else 0) for l in plano for d in [json.load(open(f'cartas/{l}.json'))] for ref, n in plano[l].items() if n == PROJ for k, c in d.get(ref, {}).items() if c[3]]
 if AMOSTRA: T = T[::max(1, len(T) // AMOSTRA)]
 t0 = time.time()
 with cf.ThreadPoolExecutor(10) as p: falhas = [x for x in p.map(carta, T) if x]
