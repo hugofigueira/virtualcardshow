@@ -280,6 +280,12 @@ dialog .acts{justify-content:flex-end}
 @media (max-width:460px){#out{width:44px;padding:0}#out span{position:absolute;left:-9999px}}
 @media (max-width:760px),(pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* cartas do site */
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px 14px;list-style:none;margin:0;padding:0}
+.mg li{min-width:0;display:flex;flex-direction:column;gap:6px;position:relative}.mg img{width:100%;aspect-ratio:8/11;object-fit:cover;border-radius:7px;background:rgba(255,255,255,.08);display:block}
+.mg b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}.mg .s{font-size:12px;color:var(--mute);overflow-wrap:anywhere}.mg .btn{width:100%;margin-top:auto}
+.mbox{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:28px}.mbox h2,.mh2{margin:0 0 14px}
+.mbf{display:grid;grid-template-columns:200px 1fr;gap:12px;margin-bottom:16px}.mbf label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}@media (max-width:640px){.mbf{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -316,12 +322,12 @@ const aCarregar=(t='A carregar…')=>`<div class="ldg" role="status">${MESAS}<sp
 const logo=()=>`<span class="logo" role="img" aria-label="Virtual Cardshow"><span class="hm${logoAb()}" aria-hidden="true">${MESAS}</span><span class="lt" aria-hidden="true"><span class="lv">VIRTUAL</span><b>CARDSHOW</b></span></span>`;
 const KIND={sugestao:'Sugestão',erro:'Erro',denuncia:'Denúncia',outro:'Outro'};
 const PLAN={col:['Colecionador','#A9A8D0'],ven:['Vendedor','#38E8FF'],dea:['Dealer','#FFC857']};
-const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',avaliacoes:'Avaliações',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',financas:'Finanças',registo:'Registo'};
+const VIEWS={painel:'Dashboard',contactos:'Contactos',denuncias:'Denúncias',cartas:'Cartas reportadas',avaliacoes:'Avaliações',utilizadores:'Utilizadores',utilizador:'Utilizador',subscricoes:'Subscrições',financas:'Finanças',registo:'Registo',montra:'Cartas do site'};
 const RARS=['Common','Uncommon','Rare','Rare Holo','Fixed','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Mega Attack Rare','Mega Ultra Rare','ACE SPEC Rare','Shiny Rare','Shiny Ultra Rare','Black White Rare','Futuristic Rare','Art Rare','Special Art Rare','Super Rare','Character Rare','Character Super Rare','Shiny Super Rare','Triple Rare','Secret Rare','Radiant Rare','Amazing Rare','Shining Rare','Prism Rare','Trainer Rare','Rare PRIME','LEGEND','Pikachu Rare','Classic Collection','Promo','Black Star Promo'];
-const ACT={suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta',esconder_avaliacao:'Avaliação escondida',mostrar_avaliacao:'Avaliação visível de novo',manter_avaliacao:'Avaliação reportada mantida',responder_contacto:'Contacto respondido'};
+const ACT={montra_juntar:'Carta juntada ao site',montra_tirar:'Carta tirada do site',suspensao_auto:'Conta suspensa automaticamente',suspender:'Conta suspensa',levantar_suspensao:'Suspensão levantada',arquivar_denuncias:'Denúncias arquivadas',ver_conversa:'Conversa consultada',guardar_carta:'Carta guardada',carta_resolvido:'Carta marcada como resolvida',carta_ignorado:'Carta ignorada',carta_aberto:'Carta reaberta',esconder_avaliacao:'Avaliação escondida',mostrar_avaliacao:'Avaliação visível de novo',manter_avaliacao:'Avaliação reportada mantida',responder_contacto:'Contacto respondido'};
 const ERR={resposta_invalida:'Escreve a resposta.',ja_respondido:'Este contacto já tem resposta.',sem_email:'Este contacto não deixou email.',avaliacao_inexistente:'Esta avaliação já não existe.',sem_permissao:'Esta conta não tem acesso ao admin.',falta_motivo:'Escreve o motivo da suspensão.',utilizador_inexistente:'Esta conta já não existe.',faltam_dados:'Preenche o nome da carta.',foto_nao_permitida:'Esse endereço de foto não é aceite. Usa uma foto do TCGdex, CardTrader, Limitless, pokemontcg.io, Serebii, artofpkm ou pokemon-card.com.',sem_denuncia:'Só podes ver conversas denunciadas.'};
 const errTxt=e=>{const m=String(e&&e.message||'');return ERR[m]||(/image_url/.test(m)?ERR.foto_nao_permitida:'Não foi possível concluir. Verifica a ligação e tenta outra vez.')};
-const st={view:'painel',uid:null,stats:null,series:[],days:30,recent:[],contacts:[],filter:'nova',err:'',user:null,
+const st={view:'painel',mt:null,mq:'',ml:'en',mc:{},mn:24,uid:null,stats:null,series:[],days:30,recent:[],contacts:[],filter:'nova',err:'',user:null,
  reports:null,rf:'rever',conv:{},users:null,uq:'',uf:'todos',uo:0,person:null,subs:null,sf:'pagar',revs:null,vf:'todas',vn:50,fin:null,fm:'',pf:'todos',pn:20,cards:null,cf:'aberto',edit:null,log:null,fail:''};
 const eur=n=>n.toFixed(2).replace('.',',')+'€';
 function ago(iso){const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));if(m<1)return 'agora mesmo';if(m<60)return `há ${m} min`;const h=Math.round(m/60);if(h<24)return `há ${h} h`;const d=Math.round(h/24);return d===1?'ontem':`há ${d} dias`}
@@ -569,6 +575,22 @@ function cardsHTML(){
 /* ---------- registo ---------- */
 function logHTML(){return head('Registo','As últimas 100 ações feitas no admin e as suspensões automáticas.')+(!st.log?loading():st.log.length?`<div class="tw">${logRows(st.log,true)}</div>`:'<div class="empty">Ainda não há ações registadas.</div>')}
 
+/* ---------- cartas do site: as que decoram as páginas informativas ---------- */
+const MTL={en:'Inglês',jp:'Japonês',cn:'Chinês simplificado',tw:'Chinês tradicional'},nz=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let mtF={},mtN={};
+const mtUrl=p=>{const [l,r]=p.split('/'),n=(mtF[l]||{})[r];return n?`https://vcardshow-fotos-${n}.pages.dev/m/${p}.webp`:''};
+const mtJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error('catalogo');return r.json()});
+async function mtCat(l){if(!mtF.en)[mtF,mtN]=await Promise.all([mtJ('../cartas/fotos.json'),mtJ('../cartas/sets.json')]);if(st.mc[l])return;
+ const d=await mtJ(`../cartas/${l}.json`),L=[];for(const [ref,cs] of Object.entries(d)){if(!(mtF[l]||{})[ref])continue;const sn=(mtN[l]||{})[ref]||ref;for(const [k,c] of Object.entries(cs))if(c[3])L.push({p:`${l}/${ref}/${k.replace(/[^A-Za-z0-9-]/g,x=>'_'+x.charCodeAt(0).toString(16))}${c[4]?'-'+c[4]:''}`,n:c[1],s:sn,num:c[0],q:nz(`${c[1]} ${sn} ${ref} ${c[0]} ${k}`)})}st.mc[l]=L}
+const mtSet=p=>{const [l,r]=p.split('/');return ((mtN[l]||{})[r]||r)+' · '+p.split('/')[2]};
+const mtCard=(p,n,sub,b)=>`<li><img src="${esc(mtUrl(p))}" alt="" loading="lazy" decoding="async"><b>${esc(n)}</b><span class="s">${esc(sub)}</span>${b}</li>`;
+function mtRes(){const L=st.mc[st.ml],w=nz(st.mq).split(/\s+/).filter(Boolean);if(!L)return '<p class="cd">Não foi possível abrir o catálogo. Carrega em Atualizar.</p>';if(nz(st.mq).trim().length<2)return '<p class="cd">Escreve o nome da carta. Podes juntar o set ou o número, por exemplo "umbreon prismatic" ou "charizard 199".</p>';
+ const a=L.filter(c=>w.every(x=>c.q.includes(x))),on=new Set(st.mt.map(c=>c.path));
+ return a.length?`<ul class="mg">${a.slice(0,st.mn).map(c=>mtCard(c.p,c.n,c.s+' · '+c.num,on.has(c.p)?'<button class="btn sm" disabled>Já está</button>':`<button class="btn sm pri" data-mta="${esc(c.p)}" data-n="${esc(c.n)}" aria-label="Juntar ${esc(c.n)}, ${esc(c.s)} ${esc(c.num)}">Juntar</button>`)).join('')}</ul>${a.length>st.mn?`<button class="btn" id="mtmais" style="margin-top:16px">Mostrar mais (${a.length-st.mn})</button>`:''}`:'<p class="cd">Nenhuma carta encontrada neste idioma.</p>'}
+function montraHTML(){const h=head('Cartas do site','Cartas que decoram a página inicial e os Planos. O site sorteia-as desta lista em cada visita.');if(!st.mt)return h+loading();
+ return h+`<section class="mbox"><h2 class="ct">Juntar cartas</h2><div class="mbf"><label for="ml">Idioma<select class="fsel" id="ml">${Object.entries(MTL).map(([k,v])=>`<option value="${k}" ${st.ml===k?'selected':''}>${v}</option>`).join('')}</select></label><label for="mq">Procurar<input id="mq" type="search" autocomplete="off" value="${esc(st.mq)}" placeholder="Nome, set ou número"></label></div><div id="mtr" aria-live="polite">${mtRes()}</div></section>
+ <h2 class="ct mh2">Na lista (${st.mt.length})</h2>${st.mt.length&&st.mt.length<30?'<p class="cd" style="margin:0 0 14px">Com menos de 30 cartas, algumas aparecem repetidas na mesma página.</p>':''}${st.mt.length?`<ul class="mg">${st.mt.map(c=>mtCard(c.path,c.name,mtSet(c.path),`<button class="btn sm" data-mtd="${esc(c.path)}" data-n="${esc(c.name)}" aria-label="Tirar ${esc(c.name)}, ${esc(mtSet(c.path))}">Tirar</button>`)).join('')}</ul>`:'<div class="empty">A lista está vazia. O site usa a seleção inicial de 82 cartas.</div>'}`}
+
 function loginHTML(){return `<main class="login"><form class="lbox" id="lf">${logo()}<h1>Entrar no admin</h1>
 <label>Email<input type="email" id="em" autocomplete="username" required></label>
 <label>Palavra-passe<input type="password" id="pw" autocomplete="current-password" required></label>
@@ -584,13 +606,13 @@ function shell(inner){
  <div class="sg">${ni('painel','Dashboard','grid')}</div>
  <div class="sg">${ni('contactos','Contactos','msg',nc)}${ni('denuncias','Denúncias','flag',nr)}${ni('cartas','Cartas reportadas','layers',nk)}${ni('avaliacoes','Avaliações','star',nv)}</div>
  <div class="sg">${ni('utilizadores','Utilizadores','users')}${ni('subscricoes','Subscrições','card',S.past_due||0)}${ni('financas','Finanças','euro')}</div>
- <div class="sg">${ni('registo','Registo','log')}</div>
+ <div class="sg">${ni('montra','Cartas do site','layers')}${ni('registo','Registo','log')}</div>
  <div class="sf"><a class="ni" href="../" target="_blank" rel="noopener">${ic('ext')}<span>Abrir o site</span></a>
  <a class="ni" href="https://dashboard.stripe.com/" target="_blank" rel="noopener">${ic('ext')}<span>Stripe</span></a></div></nav><button class="scrim" id="mx" tabindex="-1" aria-label="Fechar menu"></button>
  <div class="panel"><header class="hd"><div class="hl"><button class="btn icon ghost menu" id="mn" aria-label="Menu" aria-controls="side" aria-expanded="${document.body.classList.contains('nav-open')}">${ic('menu')}</button><div class="crumb"><span>Admin</span><span aria-hidden="true">/</span><b>${VIEWS[st.view]}</b></div></div>
  <div class="hr"><button class="btn icon" id="rf" aria-label="Atualizar">${ic('refresh')}</button><button class="btn icon bell" id="bl" popovertarget="bp" aria-label="Por tratar: ${nt}" title="Por tratar">${ic('bell')}${nt?`<span class="cnt" aria-hidden="true">${nt>99?'99+':nt}</span>`:''}</button><div id="bp" popover role="dialog" aria-label="Por tratar">${bellHTML(S)}</div><span class="vsep"></span><button class="btn sm" id="out">${ic('out')}<span>Sair</span></button></div></header>
  <main class="content" id="content">${inner}</main></div></div>`}
-const HTML={painel:painelHTML,contactos:contactsHTML,denuncias:reportsHTML,cartas:cardsHTML,utilizadores:usersHTML,utilizador:personHTML,subscricoes:subsHTML,financas:finHTML,avaliacoes:reviewsHTML,registo:logHTML};
+const HTML={painel:painelHTML,contactos:contactsHTML,denuncias:reportsHTML,cartas:cardsHTML,utilizadores:usersHTML,utilizador:personHTML,subscricoes:subsHTML,financas:finHTML,avaliacoes:reviewsHTML,registo:logHTML,montra:montraHTML};
 /* a página é redesenhada por inteiro: guarda e repõe o foco no mesmo controlo */
 function focusKey(){const e=document.activeElement;if(!e||!root.contains(e))return null;if(e.tagName==='H1')return {q:'h1'};if(e.id)return {q:'#'+CSS.escape(e.id),s:e.selectionStart};
  const d=[...e.attributes].filter(x=>x.name.startsWith('data-')||x.name==='href').map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('');return d?{q:e.tagName+d}:null}
@@ -610,6 +632,7 @@ function paint(toTop){
 let tT;function toast(m){const t=document.getElementById('toast');t.textContent=m;clearTimeout(tT);tT=setTimeout(()=>t.textContent='',5000)}
 const rpc=async(n,a)=>{const {data,error}=await SB.rpc(n,a);if(error)throw error;return data};
 const LOAD={
+ montra:async()=>{const [r]=await Promise.all([rpc('admin_montra'),mtCat(st.ml).catch(()=>{})]);return ()=>{st.mt=r||[]}},
  painel:async()=>{const [a,b,c,o]=await Promise.all([rpc('admin_series',{p_days:st.days}),rpc('admin_users',{p_limit:6}),rpc('admin_contacts'),rpc('admin_online').catch(()=>null)]);return ()=>{st.online=o;st.series=a||[];st.recent=b?b.rows:[];st.contacts=c||[]}},
  contactos:async()=>{const c=await rpc('admin_contacts');return ()=>{st.contacts=c||[]}},
  denuncias:async()=>{const r=await rpc('admin_reports');return ()=>{st.reports=r||[]}},
@@ -677,10 +700,11 @@ root.addEventListener('submit',async e=>{
  await afterLogin(data.session);
 });
 root.addEventListener('change',async e=>{
+ if(e.target.id==='ml'){st.ml=e.target.value;st.mn=24;const l=st.ml;document.getElementById('mtr').innerHTML='<p class="cd">A abrir o catálogo…</p>';try{await mtCat(l)}catch(x){console.error(x)}if(st.ml===l&&st.view==='montra')paint();return}
  if(e.target.id==='fm'){st.fm=e.target.value;paint();return}
  if(e.target.id==='days'){st.days=+e.target.value;try{st.series=await rpc('admin_series',{p_days:st.days})}catch(x){console.error(x);toast(errTxt(x))}paint()}
 });
-let qT;root.addEventListener('input',e=>{if(e.target.id!=='uq')return;st.uq=e.target.value;st.uo=0;clearTimeout(qT);qT=setTimeout(refresh,250)});
+let qT;root.addEventListener('input',e=>{if(e.target.id==='mq'){st.mq=e.target.value;st.mn=24;clearTimeout(qT);qT=setTimeout(()=>{const r=document.getElementById('mtr');if(r)r.innerHTML=mtRes()},180);return}if(e.target.id!=='uq')return;st.uq=e.target.value;st.uo=0;clearTimeout(qT);qT=setTimeout(refresh,250)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav-open'))navOpen(false)});
 function navOpen(v){document.body.classList.toggle('nav-open',v);const m=document.getElementById('mn');if(m)m.setAttribute('aria-expanded',v);if(v){const a=document.querySelector('#side a');if(a)a.focus()}else if(m)m.focus()}
 root.addEventListener('click',async e=>{
@@ -691,6 +715,8 @@ root.addEventListener('click',async e=>{
  if(t.id==='mn'){navOpen(!document.body.classList.contains('nav-open'));return}
  if(t.id==='mx'){navOpen(false);return}
  if(t.matches('.side a[href^="#"]')&&t.hash===location.hash){navOpen(false);return}
+ if(t.id==='mtmais'){st.mn+=48;document.getElementById('mtr').innerHTML=mtRes();return}
+ if(d.mta||d.mtd){const on=!!d.mta;await act(t,()=>rpc('admin_montra_set',{p_path:d.mta||d.mtd,p_name:d.n,p_on:on}),on?`${d.n} juntada ao site.`:`${d.n} tirada do site.`);return}
  if(d.f){st.filter=d.f;paint();return}
  if(d.rf){st.rf=d.rf;if(t.tagName==='BUTTON')paint();return}
  if(d.pf){st.pf=d.pf;st.pn=20;paint();return}
