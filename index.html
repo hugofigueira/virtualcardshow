@@ -2182,8 +2182,10 @@ async function loadMsgs(){
   const bkc={};[...dl.data,...ms.data].forEach(x=>{if(x.items&&x.bundle_key)bkc[x.bundle_key]=bcid(x)});
   const convs=cv.data.map(c=>{
    const other=c.user_a===ME?c.user_b:c.user_a,o=sel(other),list=bym[c.id]||[],lr=rdm[c.id]||0,byc={};
-   (dbc[c.id]||[]).forEach(d=>{const k=bcid(d),t=Date.parse(d.updated_at);if(!byc[k]||byc[k].t<=t)byc[k]={key:d.id,cid:k,...bitsOf(d),mine:d.seller_id===ME,price:d.price!=null?Number(d.price):null,stock:d.stock_id,t,deal:{id:d.id,amt:Number(d.amount),status:(d.status==='enviado'&&d.received_at)?'recebida':d.status,by:d.by_role,track:d.track||'',addr:d.ship_addr||null,...(d.give?{give:d.give.map(x=>({s:x.s,c:String(x.c),e:x.e,p:Number(x.p)})),cash:Number(d.cash),addr2:d.addr2,track2:d.track2||'',ss:!!d.sent_s,sb:!!d.sent_b,gs:!!d.got_s,gb:!!d.got_b}:{}),rat:d.received_at?Date.parse(d.received_at):0,rev:rvm[d.id]}}});
-   list.forEach(m=>{if(m.kind!=='card')return;const k=bcid(m),t=Date.parse(m.created_at);if(byc[k]){if(byc[k].t<t&&!byc[k].deal)byc[k].t=t;return}
+   /* a mesma carta pode voltar a ser negociada: o negócio concluído dá lugar ao novo, mas fica à parte se ainda falta avaliar */
+   const fim=x=>x.deal&&x.deal.status==='recebida',guarda=(k,x)=>{if(x&&fim(x)&&!x.mine&&!x.deal.rev)byc[k+'~'+x.deal.id]=x};
+   (dbc[c.id]||[]).slice().sort((a,b)=>Date.parse(a.updated_at)-Date.parse(b.updated_at)).forEach(d=>{const k=bcid(d),t=Date.parse(d.updated_at);guarda(k,byc[k]);byc[k]={key:d.id,cid:k,...bitsOf(d),mine:d.seller_id===ME,price:d.price!=null?Number(d.price):null,stock:d.stock_id,t,deal:{id:d.id,amt:Number(d.amount),status:(d.status==='enviado'&&d.received_at)?'recebida':d.status,by:d.by_role,track:d.track||'',addr:d.ship_addr||null,...(d.give?{give:d.give.map(x=>({s:x.s,c:String(x.c),e:x.e,p:Number(x.p)})),cash:Number(d.cash),addr2:d.addr2,track2:d.track2||'',ss:!!d.sent_s,sb:!!d.sent_b,gs:!!d.got_s,gb:!!d.got_b}:{}),rat:d.received_at?Date.parse(d.received_at):0,rev:rvm[d.id]}}});
+   list.forEach(m=>{if(m.kind!=='card')return;const k=bcid(m),t=Date.parse(m.created_at);const x0=byc[k];if(x0){const novo=x0.t<t&&(x0.deal?fim(x0)||(x0.deal.status==='recusada'&&x0.mine!==(m.sender_id!==ME)):x0.mine!==(m.sender_id!==ME));if(!novo){if(x0.t<t&&!x0.deal)x0.t=t;return}guarda(k,x0)}
     const ow=m.sender_id===ME?other:ME,so=sel(ow),it=so&&so.stock.find(i=>i.sid===m.stock_id);const bb=bitsOf(m);if(bb.bits)bb.bits.forEach((x,n)=>{const q=so&&so.stock.find(i=>i.sid===m.items[n].s);if(q)x.p=q.preco});byc[k]={key:'c'+k,cid:k,...bb,mine:m.sender_id!==ME,price:bb.bits?Math.round(bb.bits.reduce((a,x)=>a+x.p,0)*100)/100:it?it.preco:null,stock:m.stock_id,t}});
    const items=Object.values(byc).sort((a,b)=>a.t-b.t);
    const cv0={id:c.id,sid:other,who:o?o.n:'Utilizador',items,
@@ -2264,7 +2266,7 @@ async function openChatLive(d,aside){
  if(d.cid)CURSEL[data]='c'+d.cid;
  await loadMsgs();
  const c=st.convs.find(x=>x.id===data);
- if(c&&d.cid){const k=c.items.findIndex(i=>i.cid===String(d.cid));if(k>=0){c.cur=k;CURSEL[data]=c.items[k].key}}
+ if(c&&d.cid){const k=c.items.map(i=>i.cid).lastIndexOf(String(d.cid));if(k>=0){c.cur=k;CURSEL[data]=c.items[k].key}}
  st.card=null;st.pick=null;
  if(aside){st.open=data;render();return}
  st.thread=data;st.mopen=true;markReadLive(data);
@@ -2477,7 +2479,7 @@ const trCtt=x=>x?` · CTT <a class="trk" href="https://www.ctt.pt/feapl_2/app/op
 function tradeDeal(c,form){
  const d=c.deal,l=trOf(c.items[c.cur]),w=esc(c.who),id=c.id,cx=n=>n.length===1?'a carta':'as cartas',bt=(a,t,p)=>`<button type="button" class="btn${p?' pri':''}" data-act="${a}" data-id="${id}">${t}</button>`;
  const box=(cl,h,b)=>`<div class="deal trd ${cl}"><b>${trIc(22)}<span>${h}</span></b>${trView(l)}${trListas(l,'t'+id+c.cur)}${b}</div>`;
- if(d.status==='pendente')return (d.by==='seller')!==!!c.mine?box('pd',w+' propõe uma troca',`<div class="dact">${bt('oacc','Aceitar troca',1)}${bt('trade','Negociar')}${bt('orej','Recusar')}</div>`):box('pg','Troca proposta',`<span class="note">A aguardar a resposta de ${w}.</span>`);
+ if(d.status==='pendente')return (d.by==='seller')!==!!c.mine?box('pd',w+' propõe uma troca',`<div class="dact">${bt('oacc','Aceitar troca',1)}${bt('trade','Negociar')}${bt('orej','Recusar')}</div>`):box('pg','Troca proposta',`<span class="note">A aguardar a resposta de ${w}.</span>${c.mine?'':`<div class="dact">${bt('trade','Alterar troca')}</div>`}`);
  if(d.status==='recusada')return box('no','Troca recusada',c.mine?'':st.reo===id?`<span class="note">Podes fazer uma oferta em dinheiro.</span>${form}`:`<div class="dact">${bt('trade','Propor outra troca',1)}${bt('reoffer','Oferecer dinheiro')}</div>`);
  if(d.status==='recebida')return box('ok','Troca concluída ✓',(c.mine?'':revForm(c))+'<span class="note">Esta conversa fica arquivada 7 dias depois.</span>');
  const A=trActs(l),li=(q,x,on)=>`<li${on?' class="on"':''}><b>${q}</b><span>${x}</span></li>`;
