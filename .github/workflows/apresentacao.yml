@@ -20,7 +20,9 @@ jobs:
         run: |
           npx --yes wrangler@4 pages project create "$P" --production-branch main || true
           npx --yes wrangler@4 pages deploy apresentacao --project-name "$P" --branch main --commit-dirty=true
-          for i in $(seq 12); do curl -sf "https://$P.pages.dev/" | grep -q 'Descarregar PDF' && break; sleep 10; done
+          # só passa quando todos os ficheiros online são iguais aos da pasta
+          for i in $(seq 24); do M=""; for f in apresentacao/*; do n=$(basename "$f"); [ "$n" = index.html ] && n=""; curl -s "https://$P.pages.dev/$n" | cmp -s - "$f" || M="$M $f"; done; [ -z "$M" ] && break; sleep 5; done
+          echo "::notice title=diferentes::${M:-nenhum}"
           R=$(for f in "" virtual-cardshow-apresentacao.pdf og.jpg 12.webp; do curl -s -o /dev/null -w "/$f %{http_code} %{content_type} %{size_download}; " "https://$P.pages.dev/$f"; done)
           echo "::notice title=apresentacao::$R"
-          curl -s "https://$P.pages.dev/virtual-cardshow-apresentacao.pdf" | cmp - apresentacao/virtual-cardshow-apresentacao.pdf
+          [ -z "$M" ]
